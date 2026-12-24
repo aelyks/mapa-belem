@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa turístico de Belém</title>
+<meta name="description" content="Mapa interativo de todos os bairros oficiais de Belém do Pará, agrupados pelos oito distritos administrativos, com as ilhas, ruas e rios reais. Traz 162 pontos em dezesseis categorias, com igrejas históricas, museus, teatros, centros de convenções, comida regional, bares, cinemas, praças, praias e balneários, estádios, hotéis de rede, hostels, agências de viagem e terminais fluviais, que podem ser destacadas por botões, com ficha curta ao tocar. Dá para tocar num distrito ou bairro para enquadrá-lo e ver a área. Visual de carta topográfica com cores por distrito.">
+<style>@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fontes/overpass-400.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fontes/overpass-600.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fontes/overpass-800.woff2) format('woff2')}</style>
+<link rel="stylesheet" href="leaflet.css">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#bfe3ee,#123544);--land:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--soft:light-dark(#4d5f68,#9fb3ba);
+--brown:light-dark(#a8551b,#e0925a);--mag:#d6127e;--park:light-dark(#dcebc9,#183326);--sq:light-dark(#ecebe0,#1a2b33);
+--road:light-dark(#ffffff,#2b4552);--casing:light-dark(#d3d0c2,#06121a);--major:light-dark(#f6d9a8,#5c4a2e);--mask:light-dark(#e4e1d3,#071319);--d0:light-dark(#a8551b,#e0925a);--d1:light-dark(#2f7d6d,#6cc3ae);--d2:light-dark(#7a4ea3,#b495d8);--d3:light-dark(#b0861a,#e2bf5c);--d4:light-dark(#3d6fb0,#86aee6);--d5:light-dark(#b23a5a,#e58aa3);--d6:light-dark(#5f7a1e,#a8c46a);--d7:light-dark(#2d8aa8,#7cc8e0);--panel:light-dark(#fbfbf2,#0d1c24);--line:light-dark(#d9d6c6,#24404c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--land);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+aside{overflow-y:auto;padding:24px max(20px,env(safe-area-inset-left,0px)) 20px 20px;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:18px}
+h1{font-weight:800;font-size:clamp(32px,4vw,42px);line-height:1.05;margin:0}
+p{margin:0}
+.lead{color:var(--soft)}
+#map{height:100%;background:var(--land)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+h3{font-size:15px;margin:0 0 8px;font-weight:800}
+#list{display:grid;gap:16px}
+.hood i.g2{border-color:var(--olive);background:color-mix(in srgb,var(--olive) 18%,transparent)}
+.hood b{font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:10px}
+button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.hood{width:100%;min-height:46px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;text-align:left;padding:10px 14px;background:transparent;border:1.5px solid var(--line)}
+.hood i{grid-row:span 2;width:18px;height:18px;border-radius:4px;border:2px solid var(--c,var(--brown));background:color-mix(in srgb,var(--c,var(--brown)) 18%,transparent);flex:none}
+.dist{width:100%;min-height:52px;text-align:left;padding:10px 14px;margin-bottom:8px;background:color-mix(in srgb,var(--c) 14%,transparent);border:0;border-left:6px solid var(--c);border-radius:6px;display:grid}
+.dist b{font-size:19px;font-weight:800;line-height:1.15}.dist small{color:var(--soft);font-size:14px}
+.dist[aria-pressed=true]{outline:2px solid var(--mag)}
+#list section{display:grid}
+.dlbl{font:800 14px/1.1 Overpass,sans-serif;color:var(--ink);white-space:nowrap;transform:translate(-50%,-50%);text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 6px var(--land);pointer-events:none}
+.lbl{transform:translate(-50%,-50%)}
+.hood b{font-weight:600;line-height:1.2}
+.hood small{color:var(--soft);font-size:14px}
+.hood[aria-pressed=true]{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 8%,transparent)}
+.hood[aria-pressed=true] i{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 25%,transparent)}
+#all{min-height:44px;padding:8px 14px;background:var(--ink);color:var(--land);border:0;font-weight:600;justify-self:start}
+.legend{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--brown);padding-left:10px}
+#info{min-height:3em}
+#info h2{font-size:22px;margin:0 0 2px;font-weight:800}
+.next{font-size:14px;color:var(--soft);margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}
+.next b{color:var(--ink)}
+#load{position:absolute;inset:0;display:grid;place-items:center;z-index:1000;color:var(--soft);pointer-events:none}
+.lbl{font:800 15px/1 Overpass,sans-serif;color:var(--brown);white-space:nowrap;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 6px var(--land);text-align:center;pointer-events:none}
+.lbl.ctx{font-weight:600;font-size:13px;color:var(--soft)}
+.lbl.g2{color:var(--olive)}
+.lbl.isl{font-style:italic;font-weight:700}
+.lbl.on{color:var(--mag)}
+.rlbl{font:700 12px Overpass,sans-serif;color:var(--ink);white-space:nowrap;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 5px var(--land);pointer-events:none}
+.plbl{font:italic 700 13px Overpass,sans-serif;color:light-dark(#3f6b2a,#9fd08a);white-space:nowrap;transform:translate(-50%,-50%);text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
+.small .lbl{font-size:12px}.small .lbl.ctx{display:none}
+.wlbl{font:italic 600 15px Overpass,sans-serif;letter-spacing:.12em;text-shadow:0 0 3px var(--sea),0 0 3px var(--sea);color:light-dark(#3d7f96,#7fb8cc);white-space:nowrap;pointer-events:none}
+.leaflet-container{font-family:Overpass,sans-serif;background:var(--land)}
+.rose{color:var(--ink);background:color-mix(in srgb,var(--panel) 80%,transparent);border-radius:50%;padding:4px;line-height:0;pointer-events:none}
+.glbl{font:600 11px/1 Overpass,sans-serif;color:var(--ink);white-space:nowrap;background:color-mix(in srgb,var(--panel) 85%,transparent);padding:2px 4px;border-radius:3px;pointer-events:none}
+.gy{transform:translate(4px,-50%)}.gx{transform:translate(-50%,4px)}
+.leaflet-control-scale-line{background:color-mix(in srgb,var(--panel) 85%,transparent);color:var(--ink);border-color:var(--ink);font:600 12px Overpass,sans-serif}
+.leaflet-tooltip{font:600 13px Overpass,sans-serif;background:var(--ink);color:var(--land);border:0;box-shadow:none}
+.leaflet-tooltip:before{display:none}
+.htip{font-weight:400;line-height:1.35}.htip b{font-weight:800}
+.leaflet-bar a{background:var(--panel);color:var(--ink);border-color:var(--line);width:40px;height:40px;line-height:40px}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--panel) 85%,transparent)!important;color:var(--soft)}
+.leaflet-control-attribution a{color:var(--ink)}
+main{position:relative;height:100%}
+@media(max-width:700px){
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:58% minmax(0,1fr)}
+ main{order:-1}
+ aside{border-right:0;border-top:1px solid var(--line);padding:16px;gap:14px}
+ h1{font-size:30px}
+ ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.pt{--pc:var(--p-m);position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:20px;height:20px;cursor:pointer}
+.pt i{display:grid;place-items:center;width:11px;height:11px;border-radius:50%;background:var(--pc);border:1.5px solid #fff;box-shadow:0 0 2px #0009}
+.pt svg{display:none}
+.pt.big{width:28px;height:28px}.pt.big i{width:24px;height:24px}.pt.big svg{display:block}
+.pt svg,.cat svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.leaflet-marker-icon:hover .pt i,.pt.on i{background:var(--mag)}
+.leaflet-marker-icon:focus-visible{outline:0}.leaflet-marker-icon:focus-visible .pt i{outline:3px solid var(--mag);outline-offset:2px}
+:root{--p-m:#8f4312;--p-u:#234f93;--p-i:#6a3b94;--p-c:#96284a;--p-v:#2c6432;--p-r:#856000;--p-n:#0b6875;--p-e:#5d6b13;--p-h:#4b5563;--p-t:#10233a;--p-k:#3b3486;--p-b:#7a1f0f;--p-a:#0a5c8a;--p-o:#4a2545;--p-g:#2f4f4f;--p-l:#5a4632}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px 6px 8px;border-radius:22px;background:transparent;border:1.5px solid var(--line);font-size:15px}
+.chip i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pc)}.chip svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chip.all{padding-left:14px}
+.chip[aria-pressed=true]{background:var(--pc,var(--ink));border-color:var(--pc,var(--ink));color:#fff;font-weight:600}.chip.all[aria-pressed=true]{color:var(--land)}
+.pt.dim:not(.on) i{opacity:.35;width:8px;height:8px}.leaflet-marker-icon:hover .pt.dim i{opacity:1}
+.cat{border-top:1px solid var(--line)}.cat:last-child{border-bottom:1px solid var(--line)}
+.cat summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;font-weight:600}
+.cat summary i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pc);flex:none}
+.cat summary small{margin-left:auto;color:var(--soft);font-size:14px;font-weight:400}
+.cat summary:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.cat ul{grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 8px 34px}
+.pbtn{width:100%;min-height:44px;text-align:left;background:transparent;border:0;padding:6px 8px;border-radius:6px}
+.pbtn:hover,.pbtn[aria-pressed=true]{background:color-mix(in srgb,var(--mag) 10%,transparent)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--ink)}
+.leaflet-popup-content{font:15px/1.45 Overpass,sans-serif;margin:14px 16px}
+.leaflet-popup-content b{display:block;font-size:18px;font-weight:800;line-height:1.2;padding-right:14px}.leaflet-popup-content small{display:block;color:var(--soft);font-size:14px;margin:2px 0 6px}
+.leaflet-container a.leaflet-popup-close-button{color:var(--ink);width:32px;height:32px;line-height:32px}
+h2.sec{font-size:22px;font-weight:800;margin:0 0 8px}
+</style>
+</head>
+<body>
+<aside>
+ <div>
+  <h1>Bairros de Belém</h1>
+  <p class="lead">Os 71 bairros oficiais do IBGE, separados pelos oito distritos administrativos, e as ilhas. Toque num distrito, bairro ou ponto turístico para ir até ele.</p>
+ </div>
+ <section aria-labelledby="hp"><h2 class="sec" id="hp">Pontos turísticos e serviços</h2><p class="lead" id="hf" style="margin-bottom:8px">Escolha um ou mais tipos para destacar no mapa.</p><div class="chips" id="chips" role="group" aria-labelledby="hf"></div><div id="cats"></div></section>
+ <h2 class="sec" style="margin-bottom:-8px">Distritos e bairros</h2>
+ <div id="list"></div>
+ <button id="all" type="button">Ver Belém inteira</button>
+ <div id="info" aria-live="polite"></div>
+ <p class="legend"><svg width="40" height="8" aria-hidden="true"><line x1="0" y1="4" x2="40" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="10 5 2 5"/></svg> Limite municipal de Belém (IBGE)</p>
+ <p class="note">Alguns bairros aparecem no IBGE em mais de um distrito. Nesses casos, o bairro foi colocado num só distrito, a conferir: Batista Campos, Cidade Velha, Marco, São Brás e Umarizal em Belém; Canudos, Cremação, Curió-Utinga, Guamá e Jurunas no Guamá; Marambaia no Entroncamento; Mangueirão no Bengui; Tenoné em Icoaraci.</p>
+ <p class="note">O Comércio não é um bairro oficial no IBGE: a área comercial fica dentro dos limites da Campina, perto do Ver-o-Peso.</p>
+ <div class="next">
+  <p><b>Etapa 2 de 4:</b> pontos turísticos.</p>
+  <p>Próximas: busca e fichas com horários, roteiros a pé.</p>
+ </div>
+</aside>
+<main>
+ <div id="map" role="application" aria-label="Mapa dos bairros de Belém"></div>
+ <div id="load">Carregando mapa… <span id="pct"></span></div>
+</main>
+<script src="leaflet.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DESC={
+ 'Ilha dos Papagaios':'Pequena ilha de várzea na Baía do Guajará, dormitório de uma grande população de papagaios-do-mangue. No OpenStreetMap aparece como Ilha dos Patos.',
+ 'Cidade Velha':'Onde a cidade foi fundada, em 1616: Forte do Presépio, Catedral da Sé, casario colonial e Mangal das Garças.',
+ 'Campina':'Coração comercial e histórico: Ver-o-Peso, Estação das Docas, Theatro da Paz e o comércio de rua.',
+ 'Reduto':'Antiga área de fábricas e galpões junto ao porto, vizinha da Campina, com casarões do ciclo da borracha.',
+ 'Batista Campos':'Bairro residencial e arborizado, em volta da Praça Batista Campos.',
+ 'Nazaré':'Bairro da Basílica de Nazaré, centro das celebrações do Círio, com avenidas de mangueiras.',
+ 'Umarizal':'Bairro de bares e restaurantes, com a Doca de Souza Franco na divisa com o Reduto.',
+ 'São Brás':'Porta de entrada de quem chega por terra: Mercado de São Brás e o terminal rodoviário.',
+ 'Jurunas':'Bairro popular e antigo à beira do Rio Guamá, vizinho da Cidade Velha.',
+ 'Cremação':'Bairro residencial entre Batista Campos, São Brás e o Guamá.',
+ 'Condor':'Bairro à beira do Rio Guamá, entre o Jurunas e o Guamá.',
+ 'Guamá':'Bairro populoso à beira do Rio Guamá, vizinho da Terra Firme e da UFPA.',
+ 'Canudos':'Bairro pequeno entre São Brás, Marco e Terra Firme.',
+ 'Fátima':'Bairro pequeno entre Umarizal, São Brás e Pedreira.',
+ 'Marco':'O nome vem do marco da primeira légua patrimonial. Abriga o Bosque Rodrigues Alves.',
+ 'Pedreira':'Conhecido como bairro do samba e do amor.',
+ 'Telégrafo':'À beira da baía, o nome vem de uma antiga estação de telégrafo sem fio.',
+ 'Sacramenta':'Bairro ao norte da Pedreira e do Telégrafo.',
+ 'Barreiro':'Bairro à beira da baía, ao norte do Telégrafo.',
+ 'Terra Firme':'Nome oficial no IBGE: Montese (Terra Firme). Fica entre o Guamá, Canudos e o Marco.',
+ 'Universitário':'Abriga o campus Guamá da UFPA, à beira do Rio Guamá.',
+ 'Curió-Utinga':'O maior bairro do mapa, ocupado em boa parte pelo Parque Estadual do Utinga.',
+ 'Souza':'Abriga o Parque da Cidade. Fica logo fora da Primeira Légua, vizinho do Marco.',
+ 'Val-de-Cães':'Bairro do Aeroporto Internacional de Belém, à beira da Baía do Guajará.',
+ 'Ilha do Combu':'Em frente ao centro, do outro lado do Rio Guamá. Conhecida pelos restaurantes à beira do rio e pela produção de cacau e chocolate.',
+ 'Ilha do Murutucu':'Ilha vizinha ao Combu, na margem sul do Rio Guamá.',
+ 'Ilha Grande':'Ilha na margem sul do Rio Guamá, a leste do Murutucu.',
+ 'Ilha da Barra':'Ilha pequena na Baía do Guajará.',
+ 'Ilha Longa':'Ilha pequena na Baía do Guajará.',
+ 'Ilha Jararaca':'Ilha na Baía do Guajará, a caminho de Cotijuba.',
+ 'Ilha Jararaquinha':'Ilha pequena vizinha da Jararaca.',
+ 'Ilha Mirim':'Ilha na Baía do Guajará, perto de Cotijuba.',
+ 'Ilha Cotijuba':'Ilha de praias de rio, onde não circulam carros particulares. Acesso por barco.',
+ 'Ilha de Caratateua':'Também chamada de Outeiro. Ligada ao continente por ponte, com praias de rio.'
+};
+const DIST={'Belém':'DABEL','Guamá':'DAGUA','Sacramenta':'DASAC','Entroncamento':'DAENT','Bengui':'DABEN','Icoaraci':'DAICO','Outeiro':'DAOUT','Mosqueiro':'DAMOS'};
+const CATS={m:['Mercados e orla','<path d="M2.5 7h11l-1.3 6H3.8zM5 7l2-4M11 7 9 3"/>'],r:['Comida regional','<path d="M2.5 8h11a5.5 5.5 0 0 1-11 0zM6 5.5c-1-1 1-1.6 0-3M10 5.5c-1-1 1-1.6 0-3"/>'],u:['Museus e ciência','<path d="M2.5 6 8 2.5 13.5 6zM4 6v6M8 6v6M12 6v6M2.5 13.2h11"/>'],i:['Igrejas históricas','<path d="M8 2v12M4.5 5.8h7"/>'],c:['Casarões, ruínas e cultura','<path d="M3 13.5V7l5-4 5 4v6.5zM6.5 13.5V10h3v3.5"/>'],o:['Teatros','<path d="M3 3.500c3.300 1 6.700 1 10 0v4.500c0 3-2.300 5-5 5.700C5.300 13 3 11 3 8zM5.500 7h1.500M9 7h1.500M6 9.800c1.300 1 2.700 1 4 0"/>'],n:['Praias e balneários','<path d="M2 7c1.5-1.6 2.5-1.6 4 0s2.500 1.600 4 0 2.500-1.600 4 0M2 11c1.500-1.600 2.500-1.600 4 0s2.500 1.600 4 0 2.500-1.600 4 0"/>'],v:['Praças e áreas verdes','<path d="M8 14V8M8 10.5a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>'],g:['Centros de convenções','<path d="M2.500 4h11v6.500h-11zM8 10.500v1.500M5.500 13.500 8 11.500l2.500 2M5.500 8.300V7M8 8.300V6M10.500 8.300V7"/>'],e:['Estádios e arenas','<path d="M5 2.500h6v4a3 3 0 0 1-6 0zM5 3.500H2.800c0 2 .8 3 2.400 3.200M11 3.500h2.200c0 2-.8 3-2.400 3.200M8 9.500v3.500M5.500 13.300h5"/>'],h:['Hotéis de rede','<path d="M2.500 3.500v9.500M2.500 11h11v2M13.500 11V8.500a2 2 0 0 0-2-2H7V11M4.700 8.300h.1"/>'],l:['Hostels','<path d="M3 2.500v11M13 2.500v11M3 6.500h10M3 11.500h10M5 4.700h2.500M5 9.700h2.500"/>'],t:['Terminais fluviais','<path d="M2.500 9.500h11l-1.800 3.500H4.300zM8 9.500V2.500l4 4.500H8"/>'],k:['Cinemas','<path d="M2.5 4h11v8h-11zM5 4v8M11 4v8M2.5 6.7H5M2.5 9.300H5M11 6.700h2.500M11 9.300h2.500"/>'],b:['Bares e cervejarias','<path d="M3.500 5.500h7v8h-7zM10.500 7.500h2v4h-2M3.500 5.500c0-3 2-3 3.500-2 1.500-1 3.500-.5 3.500 2M6 8v3M8.200 8v3"/>'],a:['Agências de viagem','<path d="M2.500 5.500h11v7.500h-11zM6 5.500V3h4v2.500M2.500 9h11"/>']};
+const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":"Mercado e feira à beira da baía, o cartão-postal da cidade. O conjunto inclui o Mercado de Ferro e o Solar da Beira."},
+ {"c":"m","n":"Estação das Docas","p":[-1.44861,-48.50013],"b":"Campina","t":"Antigos armazéns do porto transformados em espaço de restaurantes, lojas e eventos, com vista para a baía."},
+ {"c":"m","n":"Porto Futuro II","p":[-1.44588,-48.49808],"b":"Campina","t":"Cinco armazéns do porto restaurados para a COP 30, com gastronomia, orla, Caixa Cultural e Parque da Bioeconomia."},
+ {"c":"m","n":"Mercado de São Brás","p":[-1.45142,-48.46836],"b":"São Brás","t":"Mercado histórico restaurado, com lojas, bares e restaurantes."},
+ {"c":"m","n":"Ver-o-Rio","p":[-1.43558,-48.49331],"b":"Umarizal","t":"Área de lazer na orla, à beira da Baía do Guajará."},
+ {"c":"u","n":"Forte do Presépio","p":[-1.45426,-48.50527],"b":"Cidade Velha","t":"Fortificação ligada à fundação de Belém, em 1616. Hoje é museu."},
+ {"c":"u","n":"Casa das Onze Janelas","p":[-1.455,-48.50577],"b":"Cidade Velha","t":"Casarão histórico à beira da baía, no conjunto Feliz Lusitânia, ligado à arte contemporânea."},
+ {"c":"u","n":"Museu de Arte Sacra","p":[-1.45485,-48.50441],"b":"Cidade Velha","t":"Funciona na Igreja de Santo Alexandre e no antigo Palácio Episcopal, no conjunto Feliz Lusitânia."},
+ {"c":"u","n":"Museu do Círio","p":[-1.45503,-48.50434],"b":"Cidade Velha","t":"Exposição sobre o Círio de Nazaré, na Rua Padre Champagnat. Posição aproximada."},
+ {"c":"u","n":"Museu do Estado do Pará","p":[-1.45623,-48.50323],"b":"Cidade Velha","t":"Instalado no Palácio Lauro Sodré, antiga sede do governo."},
+ {"c":"u","n":"Museu de Arte de Belém","p":[-1.4558,-48.50202],"b":"Cidade Velha","t":"Instalado no Palácio Antônio Lemos, sede histórica da prefeitura."},
+ {"c":"u","n":"Museu da Imagem e do Som","p":[-1.4536,-48.49117],"b":"Nazaré","t":"Funciona no Palacete Faciola, na Av. Nazaré com a Tv. Dr. Moraes. Posição aproximada, na esquina."},
+ {"c":"u","n":"Museu das Amazônias","p":[-1.447,-48.49836],"b":"Campina","t":"Museu sobre ciência, arte e culturas amazônicas, num armazém do Porto Futuro II. Em junho de 2026, estava fechado temporariamente para visitação."},
+ {"c":"u","n":"Espaço São José Liberto","p":[-1.46418,-48.4958],"b":"Jurunas","t":"Antigo convento e presídio que hoje abriga o Museu de Gemas do Pará e o polo joalheiro."},
+ {"c":"i","n":"Catedral da Sé","p":[-1.45623,-48.50475],"b":"Cidade Velha","t":"Catedral Metropolitana de Belém, de onde sai a procissão do Círio de Nazaré."},
+ {"c":"i","n":"Basílica de Nazaré","p":[-1.45258,-48.48099],"b":"Nazaré","t":"Santuário de Nossa Senhora de Nazaré e ponto de chegada do Círio."},
+ {"c":"i","n":"Igreja das Mercês","p":[-1.45064,-48.50117],"b":"Campina","t":"Igreja histórica no bairro comercial, em frente à Praça das Mercês. Em novembro de 2026, ainda estava em restauração."},
+ {"c":"i","n":"Igreja de Santana","p":[-1.45157,-48.49879],"b":"Campina","t":"Igreja do século XVIII na Rua Padre Prudêncio. Posição aproximada."},
+ {"c":"o","n":"Theatro da Paz","p":[-1.45303,-48.49368],"b":"Campina","t":"Teatro inaugurado em 1878, símbolo da época da borracha."},
+ {"c":"c","n":"Palacete Bolonha","p":[-1.45197,-48.49088],"b":"Nazaré","t":"Residência construída entre 1905 e 1908 na atual Av. Governador José Malcher."},
+ {"c":"c","n":"Palacete Pinho","p":[-1.46102,-48.50486],"b":"Cidade Velha","t":"Casarão de 1897 na Rua Dr. Assis."},
+ {"c":"c","n":"Solar Barão do Guajará","p":[-1.45549,-48.50412],"b":"Cidade Velha","t":"Solar do século XIX, sede do Instituto Histórico e Geográfico do Pará."},
+ {"c":"v","n":"Praça da República","p":[-1.45176,-48.49475],"b":"Campina","t":"Praça arborizada em volta do Theatro da Paz."},
+ {"c":"v","n":"Praça Batista Campos","p":[-1.46008,-48.48988],"b":"Batista Campos","t":"Praça com lagos, pontes e coretos."},
+ {"c":"v","n":"Praça do Relógio","p":[-1.45401,-48.50353],"b":"Cidade Velha","t":"Nome popular da Praça Siqueira Campos, por causa do relógio no centro."},
+ {"c":"v","n":"Mangal das Garças","p":[-1.46509,-48.50577],"b":"Cidade Velha","t":"Parque à beira do Rio Guamá, com aves, borboletário e torre-mirante."},
+ {"c":"v","n":"Parque Cemitério da Soledade","p":[-1.45729,-48.48966],"b":"Batista Campos","t":"Cemitério do século XIX transformado em parque."},
+ {"c":"v","n":"Museu Goeldi","p":[-1.453,-48.4765],"b":"São Brás","t":"Parque Zoobotânico do Museu Paraense Emílio Goeldi, com animais e plantas da Amazônia."},
+ {"c":"i","n":"Igreja do Carmo","p":[-1.45877,-48.50592],"b":"Cidade Velha","t":"Uma das igrejas mais antigas da cidade, fundada em 1626. O prédio atual foi concluído em 1784."},
+ {"c":"i","n":"Convento dos Mercedários","p":[-1.45031,-48.50092],"b":"Campina","t":"Convento fundado em 1640, ao lado da Igreja das Mercês. Em novembro de 2026, os dois ainda estavam em restauração."},
+ {"c":"i","n":"Igreja do Rosário dos Homens Pretos","p":[-1.45262,-48.49726],"b":"Campina","t":"Igreja da Campina ligada à devoção da população negra, com origem numa capela de 1682."},
+ {"c":"m","n":"Porto do Açaí","p":[-1.47625,-48.49337],"b":"Jurunas","t":"Porto do Jurunas, na Av. Bernardo Sayão, onde desembarca o açaí vindo das ilhas."},
+ {"c":"m","n":"Feira do Açaí","p":[-1.45368,-48.50441],"b":"Cidade Velha","t":"Feira à beira da baía, ao lado do Forte do Presépio e do Ver-o-Peso, com venda de açaí na madrugada."},
+ {"c":"m","n":"Portal da Amazônia","p":[-1.47051,-48.50496],"b":"Jurunas","t":"Orla à beira do Rio Guamá, entre o Jurunas e a Cidade Velha, com ciclovia e espaço para caminhada."},
+ {"c":"m","n":"Orla de Icoaraci","p":[-1.29727,-48.48959],"b":"Cruzeiro","t":"Orla com restaurantes e barracas. A reconstrução da Orla do Cruzeiro foi autorizada em janeiro de 2026."},
+ {"c":"m","n":"Feira de Artesanato do Paracuri","p":[-1.29651,-48.48993],"b":"Cruzeiro","t":"Feira na orla de Icoaraci, conhecida pela cerâmica de inspiração marajoara."},
+ {"c":"r","n":"Point do Açaí","p":[-1.44859,-48.49858],"b":"Campina","t":"Açaí com peixe e comida paraense, no Boulevard Castilhos França, 744."},
+ {"c":"r","n":"Lá em Casa","p":[-1.44859,-48.5002],"b":"Campina","t":"Cozinha paraense na Estação das Docas, com pratos como o pato no tucupi."},
+ {"c":"r","n":"Sorveteria Cairu","p":[-1.44887,-48.50042],"b":"Campina","t":"Sorvetes de frutas regionais, como cupuaçu e bacuri. Esta é a unidade da Estação das Docas."},
+ {"c":"r","n":"Casa do Saulo das Onze Janelas","p":[-1.45519,-48.50595],"b":"Cidade Velha","t":"Cozinha amazônica contemporânea, ao lado da Casa das Onze Janelas."},
+ {"c":"r","n":"Manjar das Garças","p":[-1.46475,-48.5058],"b":"Cidade Velha","t":"Restaurante de bufê dentro do Mangal das Garças."},
+ {"c":"r","n":"Ver o Açaí","p":[-1.43726,-48.48825],"b":"Umarizal","t":"Culinária paraense, com maniçoba, tacacá e filhote. Unidade da Tv. Dom Pedro I, 599."},
+ {"c":"r","n":"Amazônia na Cuia","p":[-1.445,-48.48001],"b":"Umarizal","t":"Comida paraense servida em cuias, na Rua Domingos Marreiros."},
+ {"c":"r","n":"Remanso do Peixe","p":[-1.43233,-48.46466],"b":"Marco","t":"Peixes regionais, com destaque para a moqueca de filhote. Fica no Conjunto Celso Malcher, 64."},
+ {"c":"r","n":"Remanso do Bosque","p":[-1.42763,-48.45692],"b":"Marco","t":"Cozinha paraense autoral, na Tv. Perebebuí, 2350, perto do Bosque Rodrigues Alves."},
+ {"c":"r","n":"Saldosa Maloca","p":[-1.48984,-48.46099],"b":"Ilha do Combu","t":"Restaurante à beira do rio na Ilha do Combu. O acesso é por barco."},
+ {"c":"r","n":"Filha do Combu","p":[-1.49423,-48.46099],"b":"Ilha do Combu","t":"Produção artesanal de chocolate com cacau da Ilha do Combu. O acesso é por barco. Posição aproximada."},
+ {"c":"v","n":"Bosque Rodrigues Alves","p":[-1.43025,-48.45645],"b":"Marco","t":"Jardim botânico com floresta nativa no meio da cidade, na Av. Almirante Barroso."},
+ {"c":"v","n":"Parque Estadual do Utinga","p":[-1.42422,-48.445],"b":"Curió-Utinga","t":"Unidade de conservação com trilhas, lagos, ciclovia e o Igarapé do Yuna. O ponto marca a área de entrada, na Av. João Paulo II."},
+ {"c":"v","n":"Parque da Cidade","p":[-1.41587,-48.45974],"b":"Souza","t":"Parque no terreno do antigo aeroporto, com lazer, gastronomia e artesanato."},
+ {"c":"u","n":"Planetário do Pará","p":[-1.38398,-48.43785],"b":"Mangueirão","t":"Centro de ciências da UEPA com sessões de planetário, na Av. Augusto Montenegro."},
+ {"c":"n","n":"Praia do Vai-Quem-Quer","p":[-1.2211,-48.552],"b":"Ilha Cotijuba","t":"Praia de rio na Ilha de Cotijuba. O acesso à ilha é por barco."},
+ {"c":"n","n":"Praia do Farol de Cotijuba","p":[-1.26626,-48.5625],"b":"Ilha Cotijuba","t":"Praia de rio na Ilha de Cotijuba, no lado sul. O acesso à ilha é por barco."},
+ {"c":"n","n":"Praia do Amor","p":[-1.25242,-48.46136],"b":"São João do Outeiro","t":"Praia de rio em Outeiro, na Ilha de Caratateua, ligada ao continente por ponte."},
+ {"c":"n","n":"Praia do Farol de Mosqueiro","p":[-1.13419,-48.46515],"b":"Farol","t":"Praia de água doce na Ilha de Mosqueiro."},
+ {"c":"n","n":"Praia do Chapéu Virado","p":[-1.13193,-48.45692],"b":"Chapéu Virado","t":"Uma das praias tradicionais da Ilha de Mosqueiro."},
+ {"c":"n","n":"Praia do Murubira","p":[-1.12117,-48.44364],"b":"Murubira","t":"Praia de água doce na Ilha de Mosqueiro, com orla e barracas."},
+ {"c":"n","n":"Praia do Paraíso","p":[-1.07284,-48.3937],"b":"Caruara","t":"Praia mais afastada, no norte da Ilha de Mosqueiro."},
+ {"c":"e","n":"Mangueirão","p":[-1.38117,-48.44393],"b":"Mangueirão","t":"Estádio Estadual Jornalista Edgar Proença, inaugurado em 1978. É o maior estádio do Pará."},
+ {"c":"e","n":"Mangueirinho","p":[-1.38263,-48.43942],"b":"Mangueirão","t":"Arena Guilherme Paraense, ginásio climatizado ao lado do Mangueirão, para esportes e shows."},
+ {"c":"n","n":"Parque dos Igarapés","p":[-1.33735,-48.438],"b":"Coqueiro","t":"Parque com piscina de água natural corrente, arvorismo e tirolesa, na Tv. WE 12, 1000."},
+ {"c":"n","n":"Balneário da Cacimba","p":[-1.34259,-48.44872],"b":"Coqueiro","t":"Banho de igarapé no Conjunto Satélite, na WE 7, 58."},
+ {"c":"n","n":"Floresta Clube","p":[-1.4537,-48.42526],"b":"Curió-Utinga","t":"Balneário com piscinas e restaurante, na Rua Fazenda Velha, perto da estrada da Ceasa."},
+ {"c":"n","n":"Balneário Curuperé","p":[-1.27275,-48.47212],"b":"São João do Outeiro","t":"Piscina natural e restaurante em Outeiro, na Rua do Amor, 10."},
+ {"c":"t","n":"Terminal Hidroviário de Belém","p":[-1.44088,-48.49476],"b":"Reduto","t":"Terminal da Av. Marechal Hermes, com barcos para o Marajó (Soure, Salvaterra, Camará, Ponta de Pedras) e Macapá."},
+ {"c":"t","n":"Terminal da Tamandaré","p":[-1.46187,-48.50587],"b":"Cidade Velha","t":"Terminal da Cidade Velha, no fim da Rua Dr. Assis, com barcos para Barcarena e Cotijuba. Posição aproximada."},
+ {"c":"t","n":"Terminal Ruy Barata","p":[-1.47627,-48.47538],"b":"Condor","t":"Terminal da Praça Princesa Isabel, na Condor, de onde saem os barcos para a Ilha do Combu."},
+ {"c":"t","n":"Terminal Hidroviário de Icoaraci","p":[-1.29917,-48.48989],"b":"Cruzeiro","t":"Terminal turístico entregue em outubro de 2025, com barcos para Cotijuba e Marajó."},
+ {"c":"t","n":"Balsa Icoaraci–Camará","p":[-1.3011,-48.4902],"b":"Cruzeiro","t":"Embarque da balsa para o Porto de Camará, no Marajó."},
+ {"c":"t","n":"Trapiche de Cotijuba","p":[-1.27083,-48.5571],"b":"Ilha Cotijuba","t":"Ponto de chegada e saída dos barcos na Ilha de Cotijuba."},
+ {"c":"t","n":"Trapiche de Mosqueiro","p":[-1.16459,-48.47255],"b":"Vila","t":"Trapiche na Vila, perto da Praça da Matriz."},
+ {"c":"h","n":"Tivoli Maiorana Belém","p":[-1.44833,-48.49805],"b":"Campina","t":"Rede Tivoli. Fica no antigo prédio da Receita Federal, perto da Estação das Docas."},
+ {"c":"h","n":"Vila Galé Collection Amazônia","p":[-1.44301,-48.49644],"b":"Reduto","t":"Rede Vila Galé. Ocupa armazéns do porto no complexo Porto Futuro."},
+ {"c":"h","n":"Grand Mercure Belém do Pará","p":[-1.45279,-48.48925],"b":"Nazaré","t":"Rede Accor. Av. Nazaré, 375."},
+ {"c":"h","n":"Radisson Belém","p":[-1.4548,-48.48906],"b":"Nazaré","t":"Marca Radisson, administrado pela Atlantica. Av. Comandante Brás de Aguiar, 321."},
+ {"c":"h","n":"Mercure Belém Boulevard","p":[-1.44626,-48.48353],"b":"Umarizal","t":"Rede Accor. Tv. Dom Romualdo de Seixas, 1560."},
+ {"c":"h","n":"ibis Styles Belém Nazaré","p":[-1.45222,-48.48777],"b":"Nazaré","t":"Rede Accor. Av. Nazaré, 569."},
+ {"c":"h","n":"ibis Styles Belém Batista Campos","p":[-1.45676,-48.49389],"b":"Batista Campos","t":"Rede Accor. Tv. Presidente Pernambuco, 116."},
+ {"c":"h","n":"ibis Styles Belém do Pará","p":[-1.45723,-48.49148],"b":"Batista Campos","t":"Rede Accor. Av. Gentil Bittencourt, 85."},
+ {"c":"h","n":"ibis Styles Belém Hangar","p":[-1.4246,-48.45807],"b":"Marco","t":"Rede Accor. Av. Duque de Caxias, 1538, perto do Hangar Centro de Convenções."},
+ {"c":"h","n":"ibis budget Belém","p":[-1.44889,-48.46938],"b":"São Brás","t":"Rede Accor. Av. José Bonifácio, 244, em São Brás."},
+ {"c":"h","n":"ibis Belém Aeroporto","p":[-1.40185,-48.47167],"b":"Maracangalha","t":"Rede Accor. Av. Júlio César, 1675."},
+ {"c":"h","n":"Transamerica Executive Aeroporto","p":[-1.39047,-48.48115],"b":"Val-de-Cães","t":"Rede Atlantica. Junto ao Aeroporto Internacional de Belém."},
+ {"c":"h","n":"Go Inn Belém","p":[-1.45183,-48.49883],"b":"Campina","t":"Marca Go Inn. Rua Senador Manoel Barata, 532, no comércio."},
+ {"c":"h","n":"Bristol Umarizal","p":[-1.43963,-48.48414],"b":"Umarizal","t":"Rede Bristol. Tv. Dom Pedro I, 1104."},
+ {"c":"h","n":"Bristol Marambaia","p":[-1.40888,-48.44614],"b":"Souza","t":"Rede Bristol. Tem centro de convenções para até 700 pessoas. Av. Pedro Álvares Cabral, 9031."},
+ {"c":"m","n":"Porto da Palha","p":[-1.47399,-48.4719],"b":"Condor","t":"Porto e feira à beira do Guamá, conhecido pelo açaí que chega das ilhas. Em dezembro de 2025, a ponte de acesso caiu, e não encontrei notícia da reconstrução."},
+ {"c":"r","n":"Boulevard da Gastronomia","p":[-1.44929,-48.50073],"b":"Campina","t":"Corredor de restaurantes e bares em casarões do Boulevard Castilhos França, entre a Av. Presidente Vargas e a Tv. Frutuoso Guimarães. Ponto no meio do trecho."},
+ {"c":"c","n":"Centur","p":[-1.45678,-48.4865],"b":"Batista Campos","t":"Centro Cultural e Turístico Tancredo Neves, sede da Fundação Cultural do Pará. Av. Gentil Bittencourt, 650."},
+ {"c":"k","n":"Cine Olympia","p":[-1.45377,-48.49384],"b":"Campina","t":"Cinema de 1912, tido como o mais antigo do Brasil, ao lado do Theatro da Paz. Em novembro de 2026, ainda estava fechado para reforma."},
+ {"c":"k","n":"Cine Líbero Luxardo","p":[-1.4563,-48.4861],"b":"Batista Campos","t":"Cinema de arte de 1986, dentro do Centur, com 98 lugares. Av. Gentil Bittencourt, 650."},
+ {"c":"k","n":"Cine Ópera","p":[-1.4521,-48.48238],"b":"Nazaré","t":"Cinema de rua de 1961, perto da Basílica, ainda em atividade. Desde 1985, a programação é adulta."},
+ {"c":"k","n":"Antigo Cine Palácio","p":[-1.4507,-48.49685],"b":"Campina","t":"Funcionou de 1959 aos anos 1990 no térreo do Edifício Palácio do Rádio. A fachada foi mantida, e hoje é uma igreja evangélica."},
+ {"c":"k","n":"Antigos cines Nazaré e Iracema","p":[-1.45186,-48.48226],"b":"Nazaré","t":"Dois cinemas de rua da Av. Nazaré, vendidos em 2007 a uma rede de lojas. Posição aproximada."},
+ {"c":"k","n":"Cine Alexandrino Moreira","p":[-1.45309,-48.48098],"b":"Nazaré","t":"Sala pública aberta em 2026 na Casa das Artes, ao lado da Basílica de Nazaré."},
+ {"c":"k","n":"Cine Estação","p":[-1.44844,-48.49927],"b":"Campina","t":"Sessões de cinema no teatro da Estação das Docas."},
+ {"c":"b","n":"Cervejaria Cabôca","p":[-1.44961,-48.50011],"b":"Campina","t":"Cervejaria artesanal num casarão restaurado. Blvd. Castilhos França, 550."},
+ {"c":"b","n":"Amazon Beer","p":[-1.44933,-48.50082],"b":"Campina","t":"Cervejaria da Estação das Docas, com cervejas de ingredientes regionais."},
+ {"c":"b","n":"Bar do Parque","p":[-1.4531,-48.49417],"b":"Campina","t":"Bar de 1904 na Praça da República, ao lado do Theatro da Paz."},
+ {"c":"b","n":"Meu Garoto","p":[-1.44969,-48.49614],"b":"Campina","t":"Boteco famoso pela cachaça de jambu. Rua Senador Manoel Barata, 928."},
+ {"c":"b","n":"Palafita","p":[-1.45583,-48.50641],"b":"Cidade Velha","t":"Bar e restaurante sobre a baía. Rua Siqueira Mendes, 264."},
+ {"c":"b","n":"Açaí Biruta","p":[-1.45646,-48.50497],"b":"Cidade Velha","t":"Bar da Cidade Velha, na Tv. Félix Roque, 356."},
+ {"c":"b","n":"Mormaço","p":[-1.4637,-48.50598],"b":"Cidade Velha","t":"Bar e casa de shows à beira do rio, na Passagem Carneiro da Rocha."},
+ {"c":"b","n":"Casa do Gilson","p":[-1.46949,-48.47904],"b":"Condor","t":"Casa tradicional de samba e choro. Tv. Padre Eutíquio, 3172."},
+ {"c":"b","n":"Espaço Cultural Apoena","p":[-1.4423,-48.46917],"b":"Marco","t":"Bar com carimbó e música ao vivo. Av. Duque de Caxias, 450."},
+ {"c":"b","n":"Bar The Beatles","p":[-1.46517,-48.49848],"b":"Jurunas","t":"Boteco que vai até tarde. Rua Cesário Alvim, 660."},
+ {"c":"b","n":"Cosanostra Café","p":[-1.45515,-48.48828],"b":"Nazaré","t":"Bar e café com música. Tv. Benjamin Constant, 1499."},
+ {"c":"b","n":"Azo Drinks","p":[-1.45352,-48.48862],"b":"Nazaré","t":"Bar de coquetéis. Tv. Benjamin Constant, 1321."},
+ {"c":"b","n":"Muamba Bar","p":[-1.45246,-48.48107],"b":"Nazaré","t":"Coquetéis com ingredientes locais. Av. Gov. Magalhães Barata, 62."},
+ {"c":"b","n":"Manga Jambu","p":[-1.44219,-48.48784],"b":"Umarizal","t":"Coquetéis com ingredientes amazônicos, no Umarizal. Posição aproximada."},
+ {"c":"b","n":"Cervejaria Uriboca","p":[-1.44131,-48.48525],"b":"Umarizal","t":"Cervejaria pequena, de poucas torneiras. Rua Bernal do Couto, 579."},
+ {"c":"b","n":"Roxy Bar","p":[-1.44122,-48.48965],"b":"Umarizal","t":"Bar e restaurante conhecido do Umarizal. Av. Senador Lemos, 231."},
+ {"c":"a","n":"Valeverde Turismo – Estação das Docas","p":[-1.45005,-48.50124],"b":"Campina","t":"Loja da Estação das Docas. Blvd. Castilhos França, 707."},
+ {"c":"a","n":"Valeverde Turismo – Alcindo Cacela","p":[-1.4374,-48.4793],"b":"Umarizal","t":"Av. Alcindo Cacela, 104."},
+ {"c":"a","n":"Turvicam","p":[-1.45234,-48.49557],"b":"Campina","t":"Câmbio e turismo. Av. Presidente Vargas, 640."},
+ {"c":"a","n":"Turvicam Aeroporto","p":[-1.38978,-48.47975],"b":"Val-de-Cães","t":"Câmbio e turismo no aeroporto. Av. Júlio César, s/n, loja 26."},
+ {"c":"a","n":"Gekos Receptivo","p":[-1.45234,-48.49094],"b":"Nazaré","t":"Agência de turismo receptivo. Tv. Dr. Moraes, 21, sala 202."},
+ {"c":"a","n":"Amazon Star Turismo","p":[-1.45058,-48.49182],"b":"Nazaré","t":"No Hotel Le Massilia. Rua Henrique Gurjão, 236."},
+ {"c":"a","n":"CVC Braz de Aguiar","p":[-1.45468,-48.48801],"b":"Nazaré","t":"Av. Comandante Brás de Aguiar, 431, loja 1."},
+ {"c":"a","n":"CVC Boulevard","p":[-1.44611,-48.4892],"b":"Reduto","t":"No Boulevard Shopping. Av. Visconde de Souza Franco, 776."},
+ {"c":"a","n":"CVC Pátio Belém","p":[-1.45789,-48.49543],"b":"Batista Campos","t":"No Shopping Pátio Belém. Tv. Padre Eutíquio, 1078."},
+ {"c":"a","n":"Famtur Turismo","p":[-1.44286,-48.4825],"b":"Umarizal","t":"Rua Diogo Móia, 740."},
+ {"c":"a","n":"D'Hages Turismo","p":[-1.41625,-48.47915],"b":"Sacramenta","t":"No It Center. Av. Senador Lemos, 3153."},
+ {"c":"a","n":"Azul Viagens","p":[-1.37013,-48.44641],"b":"Parque Verde","t":"Loja na região do Parque Shopping, na Rod. Augusto Montenegro."},
+ {"c":"i","n":"Igreja de Santo Alexandre","p":[-1.45473,-48.50445],"b":"Cidade Velha","t":"Antiga igreja jesuítica de São Francisco Xavier, do século XVII. Abriga o Museu de Arte Sacra."},
+ {"c":"i","n":"Igreja de São João Batista","p":[-1.45743,-48.50267],"b":"Cidade Velha","t":"Pequena igreja histórica da Cidade Velha, perto do Fórum Cível."},
+ {"c":"i","n":"Capela da Ordem Terceira do Carmo","p":[-1.45872,-48.50606],"b":"Cidade Velha","t":"Capela histórica ao lado da Igreja do Carmo."},
+ {"c":"i","n":"Igreja da Santíssima Trindade","p":[-1.45624,-48.49395],"b":"Batista Campos","t":"Igreja erguida em 1814, na Praça Barão do Rio Branco."},
+ {"c":"i","n":"Capela de Santo Antônio","p":[-1.44833,-48.49667],"b":"Campina","t":"Capela do antigo convento franciscano, perto do Hospital da Ordem Terceira. A origem é de 1627."},
+ {"c":"i","n":"Capela Pombo","p":[-1.45279,-48.49995],"b":"Campina","t":"Capela particular da segunda metade do século XVIII, hoje da UFPA. Em outubro de 2025, ainda estava em restauro. Tv. Campos Sales, 290."},
+ {"c":"i","n":"Igreja Santo Antônio de Lisboa","p":[-1.45871,-48.49006],"b":"Batista Campos","t":"Paróquia católica na Rua dos Tamoios, em Batista Campos."},
+ {"c":"o","n":"Teatro Margarida Schivasappa","p":[-1.4567,-48.48601],"b":"Batista Campos","t":"Teatro do Centur, inaugurado em 1987, com cerca de 527 lugares. Av. Gentil Bittencourt, 650."},
+ {"c":"o","n":"Teatro Waldemar Henrique","p":[-1.45251,-48.49487],"b":"Campina","t":"Teatro experimental aberto em 1979, na Praça da República. Av. Presidente Vargas, 645."},
+ {"c":"o","n":"Teatro Maria Sylvia Nunes","p":[-1.4485,-48.49918],"b":"Campina","t":"Teatro da Estação das Docas, no Blvd. Castilhos França."},
+ {"c":"o","n":"Teatro Estação Gasômetro","p":[-1.4534,-48.47321],"b":"São Brás","t":"Antigo galpão inglês de ferro da Companhia de Gás do Pará, remontado no Parque da Residência. Hoje é um teatro de cerca de 400 lugares."},
+ {"c":"o","n":"Teatro Cláudio Barradas","p":[-1.44021,-48.48665],"b":"Umarizal","t":"Teatro universitário da UFPA, aberto em 2009. Rua Cônego Jerônimo Pimentel, 546."},
+ {"c":"o","n":"Teatro do Sesi","p":[-1.42886,-48.45292],"b":"Marco","t":"Antigo Teatro Gabriel Hermes, de 1984, reaberto em 2017, com 417 lugares. Av. Almirante Barroso, 2540."},
+ {"c":"o","n":"Teatro Resolve","p":[-1.41625,-48.47915],"b":"Sacramenta","t":"Teatro do Shopping It Center. Av. Senador Lemos, 3153."},
+ {"c":"o","n":"Casa Teatro Cuíra","p":[-1.45823,-48.50407],"b":"Cidade Velha","t":"Sede do grupo Cuíra, na Cidade Velha. Rua Dr. Malcher, 287."},
+ {"c":"o","n":"Teatro Casa Saulo Sisnando","p":[-1.45675,-48.48519],"b":"Nazaré","t":"Espaço de teatro independente. Tv. Quintino Bocaiúva, 2003."},
+ {"c":"o","n":"Centro Cultural Atores em Cena","p":[-1.45278,-48.48869],"b":"Nazaré","t":"Escola e espaço de teatro. Av. Nazaré, 435."},
+ {"c":"o","n":"Cineteatro do CCBEU","p":[-1.45871,-48.49296],"b":"Batista Campos","t":"Auditório do Centro Cultural Brasil-Estados Unidos. Tv. Padre Eutíquio, 1309."},
+ {"c":"o","n":"Casarão do Boneco","p":[-1.46226,-48.4966],"b":"Batista Campos","t":"Espaço cultural dedicado ao teatro de bonecos. Av. 16 de Novembro, 815."},
+ {"c":"c","n":"Parque da Residência","p":[-1.45189,-48.47334],"b":"São Brás","t":"Antiga residência oficial dos governadores do Pará, hoje sede da Secult. Tem orquidário e a Praça do Trem, com um vagão antigo. Av. Gov. Magalhães Barata, 830."},
+ {"c":"v","n":"Porto Futuro I","p":[-1.44213,-48.49459],"b":"Reduto","t":"Parque urbano aberto em 2020 no Reduto, com playground, espelhos d’água e quiosques. Rua Belém, s/n."},
+ {"c":"g","n":"Hangar Centro de Convenções","p":[-1.4217,-48.45665],"b":"Souza","t":"Principal centro de convenções da cidade, com 24 mil m² em dois pavilhões. Av. Dr. Freitas, s/n."},
+ {"c":"g","n":"Centro de Eventos Benedito Nunes","p":[-1.47509,-48.45553],"b":"Universitário","t":"Centro de eventos da UFPA, no campus do Guamá."},
+ {"c":"g","n":"Centenário Centro de Convenções","p":[-1.38716,-48.4343],"b":"Mangueirão","t":"Centro de convenções da Assembleia de Deus. Rod. Augusto Montenegro, 1802."},
+ {"c":"i","n":"Capela da Ordem Terceira de São Francisco","p":[-1.44833,-48.49694],"b":"Campina","t":"Capela junto ao antigo convento de Santo Antônio e ao Hospital da Ordem Terceira. Tv. Frei Gil de Vila Nova."},
+ {"c":"i","n":"Capela da Soledade","p":[-1.45722,-48.48972],"b":"Batista Campos","t":"Capela central do Cemitério da Soledade, de 1850, restaurada. Hoje abriga o memorial do parque. Av. Serzedelo Corrêa, 514."},
+ {"c":"c","n":"Ruínas do Engenho Murutucu","p":[-1.44639,-48.42778],"b":"Curió-Utinga","t":"Antigo engenho tombado pelo Iphan, com as ruínas da capela de Nossa Senhora da Conceição, de 1711. Fica na mata, perto da Estrada da Ceasa. Confirme o acesso antes de ir."},
+ {"c":"i","n":"Igreja dos Capuchinhos","p":[-1.4564,-48.47008],"b":"Guamá","t":"Paróquia São Francisco de Assis, tombada pelo Estado. Tv. Castelo Branco, 1541."},
+ {"c":"i","n":"Capela de São Pedro","p":[-1.2275,-48.36889],"b":"Ilha de São Pedro","t":"Capela do século XIX numa ilha do norte de Belém, listada como bem de interesse histórico. Visitação não confirmada."},
+ {"c":"l","n":"Local Hostel Belém","p":[-1.44968,-48.49135],"b":"Reduto","t":"Um dos mais bem avaliados da cidade. Tv. Benjamin Constant, 798."},
+ {"c":"l","n":"Base Hostel","p":[-1.45522,-48.49353],"b":"Batista Campos","t":"Perto da Praça da República. Rua Gama Abreu, 138."},
+ {"c":"l","n":"Ôvibe Party Hostel","p":[-1.45407,-48.48865],"b":"Nazaré","t":"Hostel de perfil festivo, com muitas avaliações. Tv. Benjamin Constant, 1374."},
+ {"c":"l","n":"Ruta Amazônica Hostel","p":[-1.45226,-48.48806],"b":"Nazaré","t":"Tv. Rui Barbosa, 1208. Posição aproximada."},
+ {"c":"l","n":"Antonieta Hostel","p":[-1.45171,-48.48814],"b":"Nazaré","t":"Av. Governador José Malcher, 592."},
+ {"c":"l","n":"Belém Hostel","p":[-1.45002,-48.49543],"b":"Campina","t":"Rua Ó de Almeida, 624."},
+ {"c":"l","n":"Hostel Amazônia","p":[-1.45043,-48.49596],"b":"Campina","t":"Rua Ó de Almeida, 548."},
+ {"c":"l","n":"Hangar House Hostel","p":[-1.42653,-48.45948],"b":"Marco","t":"Perto do Hangar Centro de Convenções. Av. Duque de Caxias, 1384."},
+ {"c":"l","n":"Jambu Hostel","p":[-1.46544,-48.46309],"b":"Guamá","t":"Tv. Liberato de Castro, 263."}];
+const DORDER=Object.keys(DIST);
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const css=()=>{const p=document.createElement('i');document.body.appendChild(p);const o={};
+ for(const k of['mask','sea','land','brown','mag','park','sq','road','casing','major','soft','ink','d0','d1','d2','d3','d4','d5','d6','d7']){p.style.color=`var(--${k})`;o[k]=getComputedStyle(p).color}
+ p.remove();return o};
+let C=css();
+const map=L.map('map',{zoomControl:false,preferCanvas:true,maxZoom:19,zoomSnap:.25,attributionControl:true,maxBoundsViscosity:1});
+map.attributionControl.setPrefix(false).addAttribution('Bairros e distritos: IBGE 2022 · Limite municipal: IBGE 2024, via <a href="https://github.com/ipeaGIT/geobr">geobr</a> · Ruas e rios: <a href="https://overturemaps.org">Overture Maps</a> · © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>');
+map.setView([-1.44,-48.47],13);
+const R=L.canvas({padding:.3});
+const L_={},state={sel:null};let ITEMS=[];
+const W=z=>Math.max(.4,(z-11.5)*0.8);
+const rankW=[4,3.2,2.6,2,1.3,1,.6,.7];
+const lab=(ll,cls,t,extra='')=>L.marker(ll,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="${cls}" ${extra}>${esc(t)}</div>`,iconSize:[0,0]})}).addTo(map);
+
+function draw(d){
+ const box=L.latLngBounds(d.box);state.box=box;
+ map.setMaxBounds(box.pad(.02));
+ const fitMin=()=>map.setMinZoom(Math.max(9,map.getBoundsZoom(box,false)-.25));fitMin();state.fitMin=fitMin;
+ L_.water=L.polygon(d.water,{renderer:R,stroke:false,fillOpacity:1,interactive:false}).addTo(map);
+ L_.park=L.polygon(d.lu.p||[],{renderer:R,stroke:false,fillOpacity:1,interactive:false}).addTo(map);
+ L_.sq=L.polygon(d.lu.s||[],{renderer:R,stroke:false,fillOpacity:1,interactive:false}).addTo(map);
+ L_.rw=L.polyline(d.rw,{renderer:R,interactive:false,lineCap:'butt'}).addTo(map);
+ ITEMS=[...d.hoods.map(h=>({...h,id:slug(h.n),t:DESC[h.n]||`Bairro do distrito ${h.d} (${DIST[h.d]}).`,k:'b'})),
+  ...d.isl.map(h=>({...h,id:slug(h.n),t:DESC[h.n]||'Ilha do município de Belém.',k:'i'})),
+  ...d.dists.map(h=>({...h,id:'distrito-'+slug(h.n),t:`Distrito Administrativo ${h.n==='Belém'?'de Belém':h.n==='Bengui'||h.n==='Entroncamento'||h.n==='Outeiro'||h.n==='Mosqueiro'?'do '+h.n:'da '+h.n} (${DIST[h.n]}), com ${d.hoods.filter(x=>x.d===h.n).length} bairros.`,k:'d'}))];
+ for(const it of ITEMS)if(it.k!=='d'){it.fill=L.polygon(it.g,{renderer:R,stroke:false,fillOpacity:.12}).addTo(map);it.fill.on('click',()=>select(it.id));
+  it.fill.bindTooltip(it.k==='b'?`<b>${esc(it.n)}</b><br>Distrito ${esc(it.d)} · ${DIST[it.d]}`:`<b>${esc(it.n)}</b>`,{sticky:true,direction:'top',offset:[0,-8],className:'htip'});
+  it.fill.on('mouseover',()=>{state.hov=it.id;style()});it.fill.on('mouseout',()=>{if(state.hov===it.id){state.hov=null;style()}})}
+ const by={};
+ for(const[k,ni,c]of d.streets)(by[k]=by[k]||[]).push([d.names[ni],c]);
+ L_.st=[];
+ for(const k of[7,6,5,4,3,2,1,0]){const rows=by[k]||[];L_.st.push({k,role:'c',l:L.polyline(rows.map(r=>r[1]),{renderer:R,interactive:false,lineCap:'round',lineJoin:'round',dashArray:k==6?'2 4':null}).addTo(map)})}
+ for(const k of[7,5,4,3,2,1,0]){const rows=by[k]||[];
+  if(k<=3)for(const[n,c]of rows){const l=L.polyline(c,{renderer:R,lineCap:'round',lineJoin:'round'}).addTo(map);if(n)l.bindTooltip(esc(n),{sticky:true,direction:'top',offset:[0,-6]});L_.st.push({k,role:'f',l})}
+  else L_.st.push({k,role:'f',l:L.polyline(rows.map(r=>r[1]),{renderer:R,interactive:false,lineCap:'round'}).addTo(map)})}
+ for(const it of ITEMS){it.line=L.polygon(it.g,{renderer:R,fill:false,interactive:false}).addTo(map);
+}
+ L_.wl=(d.wlab||[]).map(w=>({...w,m:L.marker(w.c[0],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="wlbl">${esc(w.n)}</div>`,iconSize:[0,0]})}).addTo(map)}));
+ L_.muni=L.polyline(d.muni||[],{renderer:R,interactive:false,dashArray:'10 5 2 5',lineCap:'butt'}).addTo(map);
+ const b=d.box;L_.mask=L.polygon([[[-90,-180],[-90,180],[90,180],[90,-180]],[[b[0][0],b[0][1]],[b[1][0],b[0][1]],[b[1][0],b[1][1]],[b[0][0],b[1][1]]]],{renderer:R,fillOpacity:1,weight:1.5,interactive:false}).addTo(map);
+ state.d=d;
+ const btn=it=>`<li><button class="hood" type="button" id="b-${it.id}" aria-pressed="false"><i style="--c:var(--d${DORDER.indexOf(it.d)})"></i><b>${esc(it.n)}</b><small>${it.a.toLocaleString('pt-BR')} km²</small></button></li>`;
+ const srt=a=>[...a].sort((x,y)=>x.n.localeCompare(y.n,'pt')).map(btn).join('');
+ $('list').innerHTML=DORDER.map((dn,i)=>{const dd=ITEMS.find(x=>x.k==='d'&&x.n===dn);return `<section><button class="dist" type="button" id="b-${dd.id}" aria-pressed="false" style="--c:var(--d${i})"><b>${esc(dn)}</b><small>${DIST[dn]} · ${ITEMS.filter(x=>x.k==='b'&&x.d===dn).length} bairros · ${dd.a.toLocaleString('pt-BR')} km²</small></button><ul>${srt(ITEMS.filter(x=>x.k==='b'&&x.d===dn))}</ul></section>`}).join('')+`<section><h3>Outras ilhas</h3><ul>${srt(ITEMS.filter(x=>x.k==='i'))}</ul></section>`;
+ for(const it of ITEMS)$('b-'+it.id).onclick=()=>select(state.sel===it.id?null:it.id);
+ $('all').onclick=()=>select(null);
+ drawPts();style();route();drawGrid();placeW();
+}
+function style(){
+ if(!L_.water)return;
+ const z=map.getZoom(),w=W(z),s=ITEMS.find(x=>x.id===state.sel);
+ L_.water.setStyle({fillColor:C.sea});L_.rw.setStyle({color:C.soft,weight:Math.max(2,(z-11)*3),opacity:.6});
+ L_.park.setStyle({fillColor:C.park});L_.sq.setStyle({fillColor:C.sq});
+ for(const x of L_.st)if(x.role==='f'&&x.k<=3)x.l.options.interactive=z>=16;
+ for(const x of L_.st){const bw=rankW[x.k]*w;
+  if(x.role==='c')x.l.setStyle({color:x.k===6?C.soft:C.casing,weight:x.k===6?Math.max(1,w*.5):bw+2,opacity:x.k===6?(z>=16?.7:0):x.k>=4&&z<12.5?0:1});
+  else x.l.setStyle({color:x.k<=2?C.major:C.road,weight:bw,opacity:(x.k===7&&z<15)||(x.k>=4&&z<12.5)?0:1});}
+ for(const it of ITEMS){
+  const on=it.id===state.sel||(s&&s.k==='d'&&it.d===s.n&&it.k==='b'),col=it.k==='i'?C.brown:C['d'+DORDER.indexOf(it.d||it.n)];
+  const hv=it.id===state.hov;
+  if(it.k==='d')it.line.setStyle({color:it.id===state.sel?C.mag:C.ink,weight:it.id===state.sel?2:1.1,opacity:it.id===state.sel?.9:.45});
+  else{it.line.setStyle({color:on||hv?C.mag:col,weight:on?1.6:hv?1.4:.6,opacity:on||hv?.9:.45});it.fill.setStyle({fillColor:on||hv?C.mag:col,fillOpacity:on?.2:hv?.18:s?.05:.12})}
+ }
+ for(const it of ITEMS)if(it.k==='d')it.line.bringToFront();
+ L_.muni.setStyle({color:C.ink,weight:z<12?1.6:2.2,opacity:.8});L_.muni.bringToFront();
+ L_.mask.setStyle({fillColor:C.mask,color:C.ink});L_.mask.bringToFront();
+ if(s&&s.k!=='d')s.line.bringToFront();
+ const hi=ITEMS.find(x=>x.id===state.hov);if(hi)hi.line.bringToFront();
+ document.querySelectorAll('[data-id]').forEach(e=>{const it=ITEMS.find(x=>x.id===e.dataset.id);e.classList.toggle('on',it.id===state.sel);
+  e.style.display=it.k==='d'?(z<12.5?'':'none'):(z<12.5&&it.id!==state.sel)||(it.a<0.9&&z<13.5&&it.id!==state.sel)?'none':''});
+}
+function select(id,fromHash){
+ state.sel=id;const it=ITEMS.find(x=>x.id===id);
+ for(const x of ITEMS)$('b-'+x.id).setAttribute('aria-pressed',x.id===id);
+ const dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:.8;
+ if(it){map.flyToBounds(it.line.getBounds(),{padding:[30,30],duration:dur});
+  $('info').innerHTML=`<h2>${esc(it.n)}</h2><p>${esc(it.t)}</p><p class="lead">${it.k==='b'?'Distrito '+esc(it.d)+' · ':''}Área aproximada: ${it.a.toLocaleString('pt-BR')} km²</p>`;
+  $('b-'+id).scrollIntoView({block:'nearest'});}
+ else{map.flyToBounds(state.box,{padding:[10,10],duration:dur});$('info').innerHTML='';}
+ if(!fromHash){const h=id?'#'+id:'';if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search)}
+ style();
+}
+function route(){const id=location.hash.slice(1),pt=PTS.find(p=>p.id===id);if(pt){if(state.pt!==id)goPt(pt);return}if(ITEMS.some(f=>f.id===id))select(id,true);else{state.sel=null;style()}}
+
+// pontos turísticos
+const ico=c=>`<svg viewBox="0 0 16 16" aria-hidden="true">${CATS[c][1]}</svg>`;
+function drawPts(){
+ for(const p of PTS){p.id='ponto-'+slug(p.n);
+  p.m=L.marker(p.p,{riseOnHover:true,riseOffset:2000,icon:L.divIcon({className:'',html:`<div class="pt" style="--pc:var(--p-${p.c})"><i>${ico(p.c)}</i></div>`,iconSize:[0,0]})}).addTo(map);
+  p.el=p.m.getElement().firstChild;p.m.getElement().setAttribute('aria-label',p.n);
+  p.m.bindTooltip(`<b>${esc(p.n)}</b>`,{direction:'top',offset:[0,-14],className:'htip'});
+  p.m.bindPopup(`<b>${esc(p.n)}</b><small>${CATS[p.c][0]} · ${esc(p.b)}</small>${esc(p.t)}`,{maxWidth:260,minWidth:200,offset:[0,-6]});
+  p.m.on('popupopen',()=>{state.pt=p.id;p.m.closeTooltip();markPt();history.replaceState(null,'','#'+p.id)});
+  p.m.on('popupclose',()=>{if(state.pt===p.id){state.pt=null;markPt();if(location.hash==='#'+p.id)history.replaceState(null,'',state.sel?'#'+state.sel:location.pathname+location.search)}});}
+ $('cats').innerHTML=Object.entries(CATS).map(([k,[n]])=>{const a=PTS.filter(p=>p.c===k);return `<details class="cat" style="--pc:var(--p-${k})"><summary><i>${ico(k)}</i>${n}<small>${a.length}</small></summary><ul>${a.map(p=>`<li><button class="pbtn" type="button" id="b-${p.id}" aria-pressed="false">${esc(p.n)}</button></li>`).join('')}</ul></details>`}).join('');
+ for(const p of PTS)$('b-'+p.id).onclick=()=>goPt(p);
+ $('chips').innerHTML=`<button class="chip all" type="button" id="f-todos">Todos</button>`+Object.entries(CATS).map(([k,[n]])=>`<button class="chip" type="button" id="f-${k}" style="--pc:var(--p-${k})"><i>${ico(k)}</i>${n}</button>`).join('');
+ $('f-todos').onclick=()=>{HL.clear();markHL()};
+ for(const k in CATS)$('f-'+k).onclick=()=>{HL.has(k)?HL.delete(k):HL.add(k);if(HL.size===Object.keys(CATS).length)HL.clear();markHL()};
+ markHL();
+ sizePts();
+}
+// tipos em destaque; vazio = todos
+const HL=new Set(),lit=p=>!HL.size||HL.has(p.c);
+function markHL(){$('f-todos').setAttribute('aria-pressed',!HL.size);for(const k in CATS)$('f-'+k).setAttribute('aria-pressed',HL.has(k));for(const p of PTS)p.el.classList.toggle('dim',!lit(p));sizePts()}
+function markPt(){for(const p of PTS){const on=p.id===state.pt;p.el.classList.toggle('on',on);$('b-'+p.id).setAttribute('aria-pressed',on)}}
+function goPt(p){const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;map.closePopup();map.once('moveend',()=>p.m.openPopup());map.setView(p.p,Math.max(map.getZoom(),17),{animate:!calm});}
+// ícone cheio só onde cabe; de perto, todos. Quem se sobrepõe na tela é afastado e fica lado a lado (p.p guarda o lugar real)
+function sizePts(){const z=map.getZoom(),big=[],N=[],cap=z<13?6:z<14?14:40;
+ for(const p of PTS){if(!p.el)continue;const o=map.project(p.p,z),on=lit(p),ok=on&&(z>=16||(z>=13&&big.every(b=>b.distanceTo(o)>25)));
+  if(ok)big.push(o);p.el.classList.toggle('big',ok);p.m.setZIndexOffset(!on?-1000:ok?0:1000);
+  if(on)N.push({p,o,x:o.x,y:o.y,r:ok?13:6.5});else putPt(p,p.p)}
+ for(let k=0,mv=1;mv&&k<80;k++){mv=0;
+  for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],m=a.r+b.r;let dx=b.x-a.x,dy=b.y-a.y;
+   if(Math.abs(dx)>=m||Math.abs(dy)>=m)continue;let d=Math.hypot(dx,dy);if(d>m-.2)continue;
+   const e=m-d;if(d<2){dx=1;dy=0;d=1}
+   const w=a.r===b.r?.5:a.r>b.r?0:1;a.x-=dx/d*e*w;a.y-=dy/d*e*w;b.x+=dx/d*e*(1-w);b.y+=dy/d*e*(1-w);mv=1}
+  for(const n of N){const dx=n.x-n.o.x,dy=n.y-n.o.y,d=Math.hypot(dx,dy);if(d>cap){n.x=n.o.x+dx/d*cap;n.y=n.o.y+dy/d*cap}}}
+ for(const n of N)putPt(n.p,n.x===n.o.x&&n.y===n.o.y?n.p.p:map.unproject([n.x,n.y],z))}
+// move o ícone (e a ficha aberta) sem arrastar o mapa
+function putPt(p,ll){if(p.m.getLatLng().equals(ll,1e-7))return;const o=p.m.getPopup().options,ap=o.autoPan;o.autoPan=false;p.m.setLatLng(ll);o.autoPan=ap}
+map.on('zoomend',sizePts);
+
+// grade geográfica, rosa dos ventos e escala
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.control.scale({metric:true,imperial:false,position:'bottomleft',maxWidth:160}).addTo(map);
+const Rose=L.Control.extend({options:{position:'topright'},onAdd(){const d=L.DomUtil.create('div','rose');d.setAttribute('aria-label','Rosa dos ventos: norte para cima');d.innerHTML=`<svg viewBox="-50 -50 100 100" width="84" height="84" aria-hidden="true">
+<circle r="30" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+<circle r="34" fill="none" stroke="currentColor" stroke-width=".6" opacity=".35"/>
+<g opacity=".55">${[45,135,225,315].map(a=>`<path transform="rotate(${a})" d="M0-24 L4-4 L0 0 Z" fill="currentColor"/><path transform="rotate(${a})" d="M0-24 L-4-4 L0 0 Z" fill="none" stroke="currentColor" stroke-width=".8"/>`).join('')}</g>
+${[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0-36 L6-6 L0 0 Z" fill="${a===0?'var(--mag)':'currentColor'}"/><path transform="rotate(${a})" d="M0-36 L-6-6 L0 0 Z" fill="var(--panel)" stroke="${a===0?'var(--mag)':'currentColor'}" stroke-width="1"/>`).join('')}
+<text y="-39" text-anchor="middle" font-size="12" font-weight="800" fill="var(--mag)">N</text>
+<text x="43" y="4" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">L</text>
+<text y="48" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">S</text>
+<text x="-43" y="4" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">O</text></svg>`;return d}});
+new Rose().addTo(map);
+const gridR=L.svg({padding:.1}),grid=L.layerGroup().addTo(map);
+const dms=(v,ax)=>{const h=ax==='lat'?(v<0?'S':'N'):(v<0?'O':'L');let t=Math.abs(v),dg=Math.floor(t+1e-9),mf=(t-dg)*60,m=Math.floor(mf+1e-6),sc=Math.round((mf-m)*60);if(sc===60){sc=0;m++}if(m===60){m=0;dg++}return `${dg}°${String(m).padStart(2,'0')}′${sc?String(sc).padStart(2,'0')+'″':''} ${h}`};
+function drawGrid(){
+ grid.clearLayers();if(!state.box)return;
+ const z=map.getZoom(),st=(z<11.5?5:z<12.5?2:z<14?1:z<15.5?.5:.25)/60;
+ const b=map.getBounds().intersects(state.box)?L.latLngBounds([[Math.max(map.getBounds().getSouth(),state.box.getSouth()),Math.max(map.getBounds().getWest(),state.box.getWest())],[Math.min(map.getBounds().getNorth(),state.box.getNorth()),Math.min(map.getBounds().getEast(),state.box.getEast())]]):null;
+ if(!b)return;
+ const col=getComputedStyle($('map')).getPropertyValue('--gridc')||'#13242e';
+ for(let la=Math.ceil(b.getSouth()/st)*st;la<=b.getNorth();la+=st){grid.addLayer(L.polyline([[la,b.getWest()],[la,b.getEast()]],{renderer:gridR,color:C.ink,weight:.8,opacity:.35,dashArray:'6 4',interactive:false}));
+  if(map.latLngToContainerPoint([la,b.getWest()]).y>24)grid.addLayer(L.marker([la,b.getWest()],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="glbl gy">${dms(la,'lat')}</div>`,iconSize:[0,0]})}))}
+ for(let lo=Math.ceil(b.getWest()/st)*st;lo<=b.getEast();lo+=st){grid.addLayer(L.polyline([[b.getSouth(),lo],[b.getNorth(),lo]],{renderer:gridR,color:C.ink,weight:.8,opacity:.35,dashArray:'6 4',interactive:false}));
+  if(map.latLngToContainerPoint([b.getNorth(),lo]).x>100)grid.addLayer(L.marker([b.getNorth(),lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="glbl gx">${dms(lo,'lon')}</div>`,iconSize:[0,0]})}))}
+}
+function placeW(){
+ if(!L_.wl)return;const vb=map.getBounds(),ctr=map.getCenter(),z=map.getZoom();
+ const inner=L.latLngBounds([[vb.getSouth()+(vb.getNorth()-vb.getSouth())*.05,vb.getWest()+(vb.getEast()-vb.getWest())*.08],[vb.getNorth()-(vb.getNorth()-vb.getSouth())*.08,vb.getEast()-(vb.getEast()-vb.getWest())*.08]]);
+ for(const w of L_.wl){let best=null,bd=1e9;for(const c of w.c){const ll=L.latLng(c[0],c[1]);if(!inner.contains(ll))continue;const dd=ll.distanceTo(ctr);if(dd<bd){bd=dd;best=c}}
+  const el=w.m.getElement()&&w.m.getElement().firstChild;if(!el)continue;
+  if(!best){el.style.display='none';continue}
+  w.m.setLatLng([best[0],best[1]]);el.style.display='';el.style.transform=`translate(-50%,-50%) rotate(${best[2]}deg)`;el.style.fontSize=(z<11.5?13:z<14?15:17)+'px'}
+}
+map.on('moveend zoomend',()=>{drawGrid();placeW()});
+addEventListener('hashchange',route);
+map.on('zoomend',style);
+const re=()=>{C=css();style();drawGrid()};
+new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);
+const mo=new ResizeObserver(()=>{map.invalidateSize();state.fitMin&&state.fitMin()});mo.observe($('map'));
+
+(async()=>{
+ try{
+  const r=await fetch('data.json');const rd=r.body.getReader();const parts=[];let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('pct').textContent=Math.round(n/1024)+' KB'}
+  const d=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+  draw(d);$('load').remove();
+ }catch(e){$('load').textContent='Não foi possível carregar o mapa.';console.error(e)}
+})();
+}
+</script>
+</body>
+</html>
