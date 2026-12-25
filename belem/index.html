@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 224 locais em dezessete categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA), com trajeto e paradas. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 238 locais em dezessete categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA), com trajeto e paradas. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
 <style>@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fontes/overpass-400.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fontes/overpass-600.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fontes/overpass-800.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -296,6 +296,20 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"v","n":"Praça da Trindade","p":[-1.4559,-48.49405],"b":"Batista Campos","t":"Praça da Igreja da Santíssima Trindade."},
  {"c":"v","n":"Horto Municipal","p":[-1.45811,-48.4871],"b":"Batista Campos","t":"Praça Milton Trindade, área verde de 1897 tombada pelo município. Entrada pela Rua dos Mundurucus."},
  {"c":"v","n":"Largo do Redondo","p":[-1.45214,-48.48635],"b":"Nazaré","t":"Pequeno largo na Av. Nazaré, parada do roteiro da Estrada de Nazaré."},
+ {"c":"u","n":"Museu Memória de Nazaré","p":[-1.45327,-48.48171],"b":"Nazaré","t":"Memorial do Círio, com exposição sobre a devoção a Nossa Senhora de Nazaré. Fica ao lado da Casa de Plácido, no Centro Social de Nazaré."},
+ {"c":"u","n":"Museu de Arte Urbana de Belém (MAUB)","p":[-1.43661,-48.49373],"b":"Umarizal","t":"Museu a céu aberto com grandes murais no complexo Ver-o-Rio, aberto em 2024. Gratuito."},
+ {"c":"u","n":"Campus de Pesquisa do Museu Goeldi","p":[-1.45111,-48.44576],"b":"Universitário","t":"Unidade científica do Museu Goeldi, separada do parque zoobotânico. Confirme se há visitação antes de ir. Av. Perimetral, 1901."},
+ {"c":"c","n":"Marco do Tratado de Tordesilhas","p":[-1.45538,-48.50377],"b":"Cidade Velha","t":"Marco na área da Praça Dom Pedro II, ligado à antiga divisão de terras entre Portugal e Espanha. Posição do guia da Carta Amazônia."},
+ {"c":"c","n":"Ladeira do Castelo","p":[-1.45425,-48.50469],"b":"Cidade Velha","t":"Rua histórica ao lado do Forte do Presépio, que desce até a Feira do Açaí. Reaberta em junho de 2025, depois de uma reforma."},
+ {"c":"c","n":"Sesc Ver-o-Peso","p":[-1.44992,-48.50022],"b":"Campina","t":"Antigo Sesc Boulevard, centro de cultura e turismo em dois casarões. Boulevard Castilhos França, 522 e 523."},
+ {"c":"c","n":"Centro Cultural da Justiça Eleitoral","p":[-1.45613,-48.50065],"b":"Campina","t":"Casarão histórico com exposições sobre a Justiça Eleitoral e de artistas locais. Rua João Diogo."},
+ {"c":"c","n":"Coletivo Aparelho","p":[-1.45996,-48.50563],"b":"Cidade Velha","t":"Espaço de arte no Mercado do Porto do Sal. Abre em eventos, como o Projeto Circular. Rua São Boaventura."},
+ {"c":"c","n":"Casa do Fauno","p":[-1.44826,-48.49185],"b":"Reduto","t":"Espaço cultural do Reduto, com música, feiras e oficinas. Rua Aristides Lobo, 1061."},
+ {"c":"c","n":"Casa Preta Amazônia","p":[-1.25776,-48.46231],"b":"São João do Outeiro","t":"Espaço de cultura negra, agroecologia e tecnologia na Ilha de Caratateua, fundado em 2008. Posição aproximada; combine a visita antes."},
+ {"c":"p","n":"Assembleia Paraense (Sede Social)","p":[-1.45294,-48.49494],"b":"Campina","t":"Clube social que recebe exposições em edições do Projeto Circular. Av. Presidente Vargas, 762."},
+ {"c":"p","n":"Usina da Paz Jurunas/Condor","p":[-1.47445,-48.48544],"b":"Condor","t":"Complexo público com cursos, esporte, cultura e serviços. Tv. Quintino Bocaiúva, s/n."},
+ {"c":"p","n":"Escola Bosque (Funbosque)","p":[-1.26257,-48.46846],"b":"São João do Outeiro","t":"Fundação municipal de educação ambiental na Ilha de Caratateua. Av. Nossa Senhora da Conceição."},
+ {"c":"r","n":"Retiro da Sé","p":[-1.45572,-48.50441],"b":"Cidade Velha","t":"Restaurante da Cidade Velha, perto da Catedral da Sé. Rua Dr. Malcher, 21."},
  {"c":"c","n":"Conservatório Carlos Gomes","p":[-1.4551,-48.48391],"b":"Nazaré","t":"Hoje Instituto Estadual Carlos Gomes, escola de música fundada em 1895. Ocupa esta sede, tombada pelo Estado, desde 1945. Av. Gentil Bittencourt, 977."},
  {"c":"c","n":"Caixa d'água de São Brás","p":[-1.45103,-48.4694],"b":"São Brás","t":"Reservatório de ferro do fim do século XIX, tombado e hoje desativado. Fica junto ao Mercado de São Brás."},
  {"c":"a","n":"Amazônia Aventura","p":[-1.42422,-48.445],"b":"Curió-Utinga","t":"Empresa de ecoturismo com base principal no Parque Estadual do Utinga: trilhas, rapel, tirolesa, boia cross e aluguel de bicicletas. O ponto marca a área de entrada do parque."},
