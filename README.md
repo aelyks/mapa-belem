@@ -1,21 +1,22 @@
-# Mapa turístico de Belém
+# Mapas de Belém
 
-Mapa interativo dos bairros de Belém do Pará, com 163 pontos turísticos e serviços em 16 categorias.
+A página inicial lista os mapas, cada um com minimapa e título. O primeiro é o **Mapa turístico de Belém**, em `belem/`: mapa interativo dos bairros de Belém do Pará, com 163 pontos turísticos e serviços em 16 categorias.
 
 ## Colocar o mapa em outra página
 
 Depois de ativar o GitHub Pages, cole este código na página do site:
 
 ```html
-<iframe src="https://aelyks.github.io/mapa-belem/" title="Mapa turístico de Belém" loading="lazy"
+<iframe src="https://aelyks.github.io/mapa-belem/belem/" title="Mapa turístico de Belém" loading="lazy"
   style="width:100%;height:85vh;min-height:640px;border:0"></iframe>
 ```
 
 ## Arquivos
 
-- `index.html`: a página e a lista de pontos
-- `data.json`: bairros, ruas, rios e limites
-- `leaflet.js`, `leaflet.css` e `fontes/`: biblioteca do mapa e fonte
+- `index.html`: a página inicial, com a lista de mapas
+- `belem/index.html`: o mapa turístico e a lista de pontos
+- `belem/data.json`: bairros, ruas, rios e limites
+- `belem/leaflet.js`, `belem/leaflet.css` e `belem/fontes/`: biblioteca do mapa e fonte
 
 ## Créditos
 
@@ -25,4 +26,4 @@ Leaflet e a fonte Overpass têm licenças próprias, incluídas no repositório.
 
 ## Fotos
 
-As fotos dos locais, na pasta `fotos/`, vêm do Wikimedia Commons, foram reduzidas e mantêm a licença original. O autor e a licença de cada uma aparecem na ficha do local, com link para a página da foto.
+As fotos dos locais, na pasta `belem/fotos/`, vêm do Wikimedia Commons, foram reduzidas e mantêm a licença original. O autor e a licença de cada uma aparecem na ficha do local, com link para a página da foto.
