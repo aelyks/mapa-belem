@@ -331,22 +331,58 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"l","n":"Hostel Amazônia","p":[-1.45043,-48.49596],"b":"Campina","t":"Rua Ó de Almeida, 548."},
  {"c":"l","n":"Hangar House Hostel","p":[-1.42653,-48.45948],"b":"Marco","t":"Perto do Hangar Centro de Convenções. Av. Duque de Caxias, 1384."},
  {"c":"l","n":"Jambu Hostel","p":[-1.46544,-48.46309],"b":"Guamá","t":"Tv. Liberato de Castro, 263."}];
-// fotos de licença livre do Wikimedia Commons: arquivo, autor, licença, endereço da licença, página da foto
+// fotos de licença livre do Wikimedia Commons: arquivo, autor, licença, endereço da licença, página da foto, ano
 const FOTOS={
- "Estação das Docas":["estacao-das-docas.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_das_Docas_Bel%C3%A9m_Par%C3%A1_2023-8690.jpg"],
- "Ver-o-Rio":["ver-o-rio.jpg", "Ancalibor2019", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Ver_o_Rio.jpg"],
- "Forte do Presépio":["forte-do-presepio.jpg", "Túllio Franca", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Forte_do_Castelo_em_Bel%C3%A9m-Par%C3%A1.jpg"],
- "Casa das Onze Janelas":["casa-das-onze-janelas.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Casa_das_Onze_Janelas_Bel%C3%A9m_Par%C3%A1_2023-7864.jpg"],
- "Museu de Arte Sacra":["museu-de-arte-sacra.jpg", "Celso Abreu", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_Sacra_de_Bel%C3%A9m_-_Par%C3%A1_-_Brasil_(4)_(8477537560).jpg"],
- "Museu de Arte de Belém":["museu-de-arte-de-belem.jpg", "Jcornelius", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_town_hall,_Par%C3%A1,_2018.jpg"],
- "Catedral da Sé":["catedral-da-se.jpg", "Sintegrity", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_Bel%C3%A9m_2024.jpg"],
- "Basílica de Nazaré":["basilica-de-nazare.jpg", "Fernando Santos Cunha Filho", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Nossa_Senhora_de_Nazar%C3%A9..jpg"],
- "Igreja das Mercês":["igreja-das-merces.jpg", "Celso Roberto de Abreu Silva", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Belem-Merces2.jpg"],
- "Theatro da Paz":["theatro-da-paz.jpg", "Celso Roberto de Abreu Silva", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Belem-TeatroPaz1.jpg"],
- "Palacete Bolonha":["palacete-bolonha.jpg", "Celso Roberto de Abreu Silva", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Belem-PalaceteBolonha.jpg"],
- "Palacete Pinho":["palacete-pinho.jpg", "Socorrosimonetti", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Palacete_Pinho,_Im%C3%B3vel_situado_%C3%A0_Rua_Dr._Assis_n%C2%BA_587.JPG"],
- "Solar Barão do Guajará":["solar-barao-do-guajara.jpg", "JLPizzol", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Fachada_do_Solar_do_Bar%C3%A3o_de_Guajar%C3%A1.jpg"],
- "Praça da República":["praca-da-republica.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Rep%C3%BAblica_Bel%C3%A9m_Par%C3%A1_2023-8001.jpg"]};
+ "Estação das Docas":["estacao-das-docas.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_das_Docas_Bel%C3%A9m_Par%C3%A1_2023-8690.jpg", "2023"],
+ "Ver-o-Rio":["ver-o-rio.jpg", "Ancalibor2019", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Ver_o_Rio.jpg", "2019"],
+ "Forte do Presépio":["forte-do-presepio.jpg", "Túllio Franca", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Forte_do_Castelo_em_Bel%C3%A9m-Par%C3%A1.jpg", "2018"],
+ "Casa das Onze Janelas":["casa-das-onze-janelas.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Casa_das_Onze_Janelas_Bel%C3%A9m_Par%C3%A1_2023-7864.jpg", "2023"],
+ "Museu de Arte Sacra":["museu-de-arte-sacra.jpg", "Celso Abreu", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_Sacra_de_Bel%C3%A9m_-_Par%C3%A1_-_Brasil_(4)_(8477537560).jpg", "2013"],
+ "Museu de Arte de Belém":["museu-de-arte-de-belem.jpg", "Jcornelius", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_town_hall,_Par%C3%A1,_2018.jpg", "2018"],
+ "Catedral da Sé":["catedral-da-se.jpg", "Sintegrity", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_Bel%C3%A9m_2024.jpg", "2024"],
+ "Basílica de Nazaré":["basilica-de-nazare.jpg", "Fernando Santos Cunha Filho", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Nossa_Senhora_de_Nazar%C3%A9..jpg", "2014"],
+ "Igreja das Mercês":["igreja-das-merces.jpg", "Celso Roberto de Abreu Silva", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Belem-Merces2.jpg", "2009"],
+ "Theatro da Paz":["theatro-da-paz.jpg", "Celso Roberto de Abreu Silva", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Belem-TeatroPaz1.jpg", "2008"],
+ "Palacete Bolonha":["palacete-bolonha.jpg", "Celso Roberto de Abreu Silva", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Belem-PalaceteBolonha.jpg", "2008"],
+ "Palacete Pinho":["palacete-pinho.jpg", "Socorrosimonetti", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Palacete_Pinho,_Im%C3%B3vel_situado_%C3%A0_Rua_Dr._Assis_n%C2%BA_587.JPG", "2013"],
+ "Solar Barão do Guajará":["solar-barao-do-guajara.jpg", "JLPizzol", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Fachada_do_Solar_do_Bar%C3%A3o_de_Guajar%C3%A1.jpg", "2012"],
+ "Praça da República":["praca-da-republica.jpg", "Fernando Santos Cunha Filho", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Corredor_Verde_da_Pra%C3%A7a_da_Rep%C3%BAblica_em_Bel%C3%A9m_(PA)..jpg", "2014"],
+ "Museu do Estado do Pará":["museu-do-estado-do-para.jpg", "ExAstra", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Lauro_Sodr%C3%A9_(Museu_do_Estado_do_Par%C3%A1),_Bel%C3%A9m_-_PA,_Brasil,_outubro_de_2023.jpg", "2023"],
+ "Praça do Relógio":["praca-do-relogio.jpg", "Cayambe", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_Pra%C3%A7a_do_Rel%C3%B3gio_Clock_Place_01.jpg", "2009"],
+ "Mangal das Garças":["mangal-das-garcas.jpg", "Celso Abreu", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Mangal_das_Gar%C3%A7as_DSC_8656_(9514030210).jpg", "2013"],
+ "Parque Cemitério da Soledade":["parque-cemiterio-da-soledade.jpg", "Wagner Santana Fotógrafo", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Cemit%C3%A9rio_da_Soledade_2.jpg", "2021"],
+ "Museu Goeldi":["museu-goeldi.jpg", "Boaventuravinicius", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Vit%C3%B3ria_Regia_em_parque_de_Bel%C3%A9m.jpg", "2018"],
+ "Igreja do Carmo":["igreja-do-carmo.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Igreja_do_Carmo_Bel%C3%A9m_Par%C3%A1_2023-7816.jpg", "2023"],
+ "Convento dos Mercedários":["convento-dos-mercedarios.jpg", "JLPizzol", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Av._Castilho_Fran%C3%A7a-10.jpg", "2012"],
+ "Igreja do Rosário dos Homens Pretos":["igreja-do-rosario-dos-homens-pretos.jpg", "Celso Abreu", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:IMG_3793-Igreja_do_Ros%C3%A1rio_(3561807254).jpg", "2009"],
+ "Feira do Açaí":["feira-do-acai.jpg", "Túllio F", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Feira_do_A%C3%A7a%C3%AD_-_Bel%C3%A9m_01.jpg", "2023"],
+ "Bosque Rodrigues Alves":["bosque-rodrigues-alves.jpg", "Marajonida", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Pequeno_lago,_localizado_no_Bosque_Rodrigues_Alves.JPG", "2014"],
+ "Parque Estadual do Utinga":["parque-estadual-do-utinga.jpg", "Túllio F", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Parque_Estadual_do_Utinga_-_Ciclovia.jpg", ""],
+ "Mangueirão":["mangueirao.jpg", "Jorge Andrade", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_Ol%C3%ADmpico_do_Par%C3%A1_-_2.jpg", "2009"],
+ "Mangueirinho":["mangueirinho.jpg", "ViniF1tean", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Arena_Guilherme_Paraense.jpg", "2017"],
+ "Cine Olympia":["cine-olympia.jpg", "Ajmcbarreto", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Cinema_Olympia_(Bel%C3%A9m)_-_1.jpg", "2019"],
+ "Cine Ópera":["cine-opera.jpg", "Sintegrity", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_-_Cine_%C3%93pera_09.jpg", "2025"],
+ "Bar do Parque":["bar-do-parque.jpg", "Fernando Santos Cunha Filho", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Bar_do_Parque._Pra%C3%A7a_a_Rep%C3%BAblica,_Bel%C3%A9m_(PA)..jpg", "2014"],
+ "Igreja de São João Batista":["igreja-de-sao-joao-batista.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Igreja_de_S%C3%A3o_Jo%C3%A3o_Batista_Bel%C3%A9m_Par%C3%A1_2023-7908.jpg", "2023"],
+ "Capela de Santo Antônio":["capela-de-santo-antonio.jpg", "Roberto de vasconcel…", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Igreja_de_santo_antonio_-_panoramio_(2).jpg", ""],
+ "Capela Pombo":["capela-pombo.jpg", "Celso Abreu", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Capela_Pombo_IMG_3679-Capela_Pombo_(3561751026).jpg", "2009"],
+ "Teatro Waldemar Henrique":["teatro-waldemar-henrique.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Teatro_Waldemar_Henrique--Antigo_Museu_Comercial_do_Par%C3%A1_Bel%C3%A9m_Par%C3%A1_2023-2.jpg", "2023"],
+ "Parque da Residência":["parque-da-residencia.jpg", "Gustavo Damasceno", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Parque_da_Resid%C3%AAncia_(1661166867).jpg", "2007"],
+ "Capela da Soledade":["capela-da-soledade.jpg", "Túllio F", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Capela_do_Soledade_-_Cemit%C3%A9rio_de_Nossa_Senhora_da_Soledade_-_Bel%C3%A9m.JPG", "2023"],
+ "Orla de Icoaraci":["orla-de-icoaraci.jpg", "Túllio F", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Orla_de_Icoaraci_-_Bel%C3%A9m_07.jpg", "2023"],
+ "Praia do Farol de Mosqueiro":["praia-do-farol-de-mosqueiro.jpg", "Yuri Ikeda", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Praia_do_Farol,_Mosqueiro,PA.jpg", "2018"],
+ "Terminal Hidroviário de Icoaraci":["terminal-hidroviario-de-icoaraci.jpg", "Túllio F", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Trapiche_de_Icoaraci_-_Bel%C3%A9m_01.jpg", "2023"],
+ "Balsa Icoaraci–Camará":["balsa-icoaracicamara.jpg", "jose donizetti dias", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Porto_de_balsas_em_Icoaraci_Bel%C3%A9m_PA_BR_-_panoramio.jpg", ""],
+ "Feira de Artesanato do Paracuri":["feira-de-artesanato-do-paracuri.jpg", "Bruna Brandão / MTur", "Domínio público", "", "https://commons.wikimedia.org/wiki/File:BrunaBrandao_Icoaraci_Ceramica_Belem_PA_(41056153491).jpg", "2018"],
+ "Teatro Maria Sylvia Nunes":["teatro-maria-sylvia-nunes.jpg", "Ajmcbarreto", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Teatro_Maria_Sylvia_Nunes_-_2.jpg", "2019"],
+ "Igreja dos Capuchinhos":["igreja-dos-capuchinhos.jpg", "arthursmello", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Igreja_dos_Capuchinhos_-_panoramio.jpg", ""],
+ "Teatro do Sesi":["teatro-do-sesi.jpg", "Tribunal de Justica do Estado do Pará", "Domínio público", "", "https://commons.wikimedia.org/wiki/File:Show_P%C3%A9rolas_III_(52160123316).jpg", "2022"],
+ "Planetário do Pará":["planetario-do-para.jpg", "Mácio Ferreira", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Centro_de_Ci%C3%AAncias_e_Planet%C3%A1rio_do_Par%C3%A1.jpg", "2012"],
+ "Praia do Chapéu Virado":["praia-do-chapeu-virado.jpg", "Emanoel Santos", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Praia_de_Mosqueiro-Chap%C3%A9u_Virrado-PA.jpg", "2013"],
+ "Praia do Paraíso":["praia-do-paraiso.jpg", "Swpb", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Praia_do_paraiso.jpg", "2014"],
+ "Praia do Vai-Quem-Quer":["praia-do-vai-quem-quer.jpg", "Lorennbgs", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Prai_do_vai-quem-quer,_Ilha_de_Cotijuba.jpg", "2023"],
+ "Praia do Amor":["praia-do-amor.jpg", "Victorblaskov", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Praia_do_Amor,_Ilha_de_Outeiro,_Bel%C3%A9m-Par%C3%A1-Brasil.jpg", "2019"],
+ "Sorveteria Cairu":["sorveteria-cairu.jpg", "Emerson Pardo", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Cairu_(8540760022).jpg", "2013"]};
 const DORDER=Object.keys(DIST);
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -456,7 +492,7 @@ function route(){const id=location.hash.slice(1),pt=PTS.find(p=>p.id===id);if(pt
 const ico=c=>`<svg viewBox="0 0 16 16" aria-hidden="true">${CATS[c][1]}</svg>`;
 const lk=(u,t)=>/^https?:/.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
 const foto=p=>FOTOS[p.n]?`<img class="ft" src="fotos/${FOTOS[p.n][0]}" alt="Foto: ${esc(p.n)}" width="270" height="170">`:'';
-const credito=p=>{const f=FOTOS[p.n];return f?`<span class="cr">Foto: ${lk(f[4],f[1])} · ${lk(f[3],f[2])}</span>`:''};
+const credito=p=>{const f=FOTOS[p.n];return f?`<span class="cr">Foto: ${lk(f[4],f[1])}${f[5]?', '+f[5]:''} · ${lk(f[3],f[2])}</span>`:''};
 function drawPts(){
  for(const p of PTS){p.id='ponto-'+slug(p.n);
   p.m=L.marker(p.p,{riseOnHover:true,riseOffset:2000,icon:L.divIcon({className:'',html:`<div class="pt" style="--pc:var(--p-${p.c})"><i>${ico(p.c)}</i></div>`,iconSize:[0,0]})}).addTo(map);
