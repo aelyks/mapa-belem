@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 259 locais em dezessete categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA), com trajeto e paradas. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 271 locais em dezessete categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA), com trajeto e paradas. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
 <style>@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fontes/overpass-400.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fontes/overpass-600.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fontes/overpass-800.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -319,7 +319,7 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"u","n":"Campus de Pesquisa do Museu Goeldi","p":[-1.45111,-48.44576],"b":"Universitário","t":"Unidade científica do Museu Goeldi, separada do parque zoobotânico. Confirme se há visitação antes de ir. Av. Perimetral, 1901."},
  {"c":"c","n":"Marco do Tratado de Tordesilhas","p":[-1.45538,-48.50377],"b":"Cidade Velha","t":"Marco na área da Praça Dom Pedro II, ligado à antiga divisão de terras entre Portugal e Espanha. Posição do guia da Carta Amazônia."},
  {"c":"c","n":"Ladeira do Castelo","p":[-1.45425,-48.50469],"b":"Cidade Velha","t":"Rua histórica ao lado do Forte do Presépio, que desce até a Feira do Açaí. Reaberta em junho de 2025, depois de uma reforma."},
- {"c":"c","n":"Sesc Ver-o-Peso","p":[-1.44992,-48.50022],"b":"Campina","t":"Antigo Sesc Boulevard, centro de cultura e turismo em dois casarões. Boulevard Castilhos França, 522 e 523."},
+ {"c":"c","n":"Sesc Ver-o-Peso (Sesc Boulevard)","p":[-1.44992,-48.50022],"b":"Campina","t":"Centro de cultura e turismo em dois casarões. Boulevard Castilhos França, 522 e 523."},
  {"c":"c","n":"Centro Cultural da Justiça Eleitoral","p":[-1.45613,-48.50065],"b":"Campina","t":"Casarão histórico com exposições sobre a Justiça Eleitoral e de artistas locais. Rua João Diogo."},
  {"c":"c","n":"Coletivo Aparelho","p":[-1.45996,-48.50563],"b":"Cidade Velha","t":"Espaço de arte no Mercado do Porto do Sal. Abre em eventos, como o Projeto Circular. Rua São Boaventura."},
  {"c":"c","n":"Casa do Fauno","p":[-1.44826,-48.49185],"b":"Reduto","t":"Espaço cultural do Reduto, com música, feiras e oficinas. Rua Aristides Lobo, 1061."},
@@ -358,7 +358,7 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"h","n":"Bristol Umarizal","p":[-1.43963,-48.48414],"b":"Umarizal","t":"Rede Bristol. Tv. Dom Pedro I, 1104."},
  {"c":"h","n":"Bristol Marambaia","p":[-1.40888,-48.44614],"b":"Souza","t":"Rede Bristol. Tem centro de convenções para até 700 pessoas. Av. Pedro Álvares Cabral, 9031."},
  {"c":"m","n":"Porto da Palha","p":[-1.47399,-48.4719],"b":"Condor","t":"Porto e feira à beira do Guamá, conhecido pelo açaí que chega das ilhas. Em dezembro de 2025, a ponte de acesso caiu, e não encontrei notícia da reconstrução."},
- {"c":"r","n":"Boulevard da Gastronomia","p":[-1.44929,-48.50073],"b":"Campina","t":"Corredor de restaurantes e bares em casarões do Boulevard Castilhos França, entre a Av. Presidente Vargas e a Tv. Frutuoso Guimarães. Ponto no meio do trecho."},
+ {"c":"r","n":"Boulevard da Gastronomia","p":[-1.44916,-48.49929],"b":"Campina","t":"Corredor de restaurantes e bares em casarões do Boulevard Castilhos França, entre a Av. Presidente Vargas e a Tv. Frutuoso Guimarães, em frente à Estação das Docas. Ponto nos casarões junto à Praça dos Estivadores."},
  {"c":"c","n":"Centur","p":[-1.45678,-48.4865],"b":"Batista Campos","t":"Centro Cultural e Turístico Tancredo Neves, sede da Fundação Cultural do Pará. Av. Gentil Bittencourt, 650."},
  {"c":"k","n":"Cine Olympia","p":[-1.45377,-48.49384],"b":"Campina","t":"Cinema de 1912, tido como o mais antigo do Brasil, ao lado do Theatro da Paz. Em novembro de 2026, ainda estava fechado para reforma."},
  {"c":"k","n":"Cine Líbero Luxardo","p":[-1.4563,-48.4861],"b":"Batista Campos","t":"Cinema de arte de 1986, dentro do Centur, com 98 lugares. Av. Gentil Bittencourt, 650."},
@@ -369,6 +369,18 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"k","n":"Cine Estação","p":[-1.44784,-48.49951],"b":"Campina","t":"Sessões de cinema no Teatro Maria Sylvia Nunes, no Armazém 3 da Estação das Docas."},
  {"c":"b","n":"Cervejaria Cabôca","p":[-1.44961,-48.50011],"b":"Campina","t":"Cervejaria artesanal num casarão restaurado. Blvd. Castilhos França, 550."},
  {"c":"b","n":"Amazon Beer","p":[-1.44933,-48.50082],"b":"Campina","t":"Cervejaria da Estação das Docas, com cervejas de ingredientes regionais."},
+ {"c":"v","n":"Parque Linear da Doca","p":[-1.4443,-48.4896],"b":"Reduto","t":"Parque de 1,2 km ao longo do canal da Av. Visconde de Souza Franco, aberto em outubro de 2025, com ciclovia, mirantes, quiosques e área infantil. Ponto no meio do trecho."},
+ {"c":"v","n":"Parque Linear da Tamandaré","p":[-1.4596,-48.5004],"b":"Cidade Velha","t":"Parque de 1,4 km ao longo do canal da Av. Almirante Tamandaré, aberto em 2025, com ciclovia, quiosques, fonte e anfiteatro. Ponto no meio do trecho."},
+ {"c":"b","n":"Espaço Cultural Woodstock","p":[-1.45475,-48.47936],"b":"Nazaré","t":"Bar com música ao vivo, karaokê e cineclube. Alameda Lúcio Amaral, 364."},
+ {"c":"b","n":"Baiúca","p":[-1.44212,-48.48594],"b":"Umarizal","t":"Bar descontraído, com música regional. Rua Bernal do Couto, perto do número 456."},
+ {"c":"b","n":"Espaço Cultural Poraquê","p":[-1.45745,-48.49405],"b":"Batista Campos","t":"Casa com brega ao vivo e aula de dança. Rua dos 48, 42."},
+ {"c":"b","n":"Rebuw Club","p":[-1.44136,-48.48533],"b":"Umarizal","t":"Bar e casa de festas com DJs e música ao vivo, voltado a mulheres e ao público LGBTQIA+. Rua Bernal do Couto, 571."},
+ {"c":"b","n":"Bar do Rubão","p":[-1.4597,-48.50261],"b":"Cidade Velha","t":"Bar tradicional da Cidade Velha, há mais de 20 anos no mesmo endereço, com comida paraense. Tv. Gurupá, 312."},
+ {"c":"b","n":"Boteco do Bacú","p":[-1.463,-48.5007],"b":"Cidade Velha","t":"Boteco da Cidade Velha, participante do Comida di Buteco 2026. Rua Triunvirato, 303."},
+ {"c":"b","n":"Bar Dois Irmãos","p":[-1.46296,-48.50079],"b":"Cidade Velha","t":"Bar da Cidade Velha. Rua Triunvirato, 280."},
+ {"c":"b","n":"NaBêra","p":[-1.46154,-48.50524],"b":"Cidade Velha","t":"Bar na beira do rio, na Cidade Velha, aberto de sexta a domingo. Rua São Boaventura, 268."},
+ {"c":"b","n":"Manga Pub","p":[-1.45474,-48.4873],"b":"Nazaré","t":"Bar de Nazaré, participante do Comida di Buteco 2026. Av. Comandante Brás de Aguiar, 492."},
+ {"c":"b","n":"Caldos & Cia","p":[-1.42878,-48.46853],"b":"Pedreira","t":"Bar e restaurante da Pedreira, participante do Comida di Buteco 2026. Av. Marquês de Herval, 1364."},
  {"c":"b","n":"Bar do Parque","p":[-1.4531,-48.49417],"b":"Campina","t":"Bar de 1904 na Praça da República, ao lado do Theatro da Paz."},
  {"c":"b","n":"Meu Garoto","p":[-1.44969,-48.49614],"b":"Campina","t":"Boteco famoso pela cachaça de jambu. Rua Senador Manoel Barata, 928."},
  {"c":"b","n":"Palafita","p":[-1.45583,-48.50641],"b":"Cidade Velha","t":"Bar e restaurante sobre a baía. Rua Siqueira Mendes, 264."},
