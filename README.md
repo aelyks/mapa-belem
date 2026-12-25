@@ -1,6 +1,6 @@
 # Mapa turístico de Belém
 
-Mapa interativo dos bairros de Belém do Pará, com 162 pontos turísticos e serviços em 16 categorias.
+Mapa interativo dos bairros de Belém do Pará, com 163 pontos turísticos e serviços em 16 categorias.
 
 ## Colocar o mapa em outra página
 

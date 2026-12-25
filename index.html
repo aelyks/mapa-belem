@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 162 locais em dezesseis categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 163 locais em dezesseis categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
 <style>@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fontes/overpass-400.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fontes/overpass-600.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fontes/overpass-800.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -240,6 +240,7 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"t","n":"Balsa Icoaraci–Camará","p":[-1.3011,-48.4902],"b":"Cruzeiro","t":"Embarque da balsa para o Porto de Camará, no Marajó."},
  {"c":"t","n":"Trapiche de Cotijuba","p":[-1.27083,-48.5571],"b":"Ilha Cotijuba","t":"Ponto de chegada e saída dos barcos na Ilha de Cotijuba."},
  {"c":"t","n":"Trapiche de Mosqueiro","p":[-1.16459,-48.47255],"b":"Vila","t":"Trapiche na Vila, perto da Praça da Matriz."},
+ {"c":"h","n":"Atrium Quinta de Pedras","p":[-1.46325,-48.50414],"b":"Cidade Velha","t":"Hotel da Atrium Hotéis num casarão do século XVIII, que já foi orfanato e colégio. Em frente à Praça Carneiro da Rocha. Rua Dr. Assis, 834."},
  {"c":"h","n":"Tivoli Maiorana Belém","p":[-1.44833,-48.49805],"b":"Campina","t":"Rede Tivoli. Fica no antigo prédio da Receita Federal, perto da Estação das Docas."},
  {"c":"h","n":"Vila Galé Collection Amazônia","p":[-1.44301,-48.49644],"b":"Reduto","t":"Rede Vila Galé. Ocupa armazéns do porto no complexo Porto Futuro."},
  {"c":"h","n":"Grand Mercure Belém do Pará","p":[-1.45279,-48.48925],"b":"Nazaré","t":"Rede Accor. Av. Nazaré, 375."},
@@ -394,7 +395,8 @@ const FOTOS={
  "Teatro Margarida Schivasappa":["teatro-margarida-schivasappa.jpg", "Ajmcbarreto", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Teatro_Margarida_Schivasappa_-_1.jpg", "2019"],
  "Portal da Amazônia":["portal-da-amazonia.jpg", "Elilopes", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Portal_da_Amaz%C3%B4nia.jpg", "2020"],
  "Capela da Ordem Terceira do Carmo":["capela-da-ordem-terceira-do-carmo.jpg", "Celso Abreu", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Igreja_do_Carmo_(Bel%C3%A9m)_(9924775665).jpg", "2009"],
- "Ver-o-Peso":["ver-o-peso.jpg", "Mauricio Mercer", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Ver-oPeso-Belem.jpg", "2007"]};
+ "Ver-o-Peso":["ver-o-peso.jpg", "Mauricio Mercer", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Ver-oPeso-Belem.jpg", "2007"],
+ "Atrium Quinta de Pedras":["atrium-quinta-de-pedras.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Rua_Dr_Assis_834_Bel%C3%A9m_Par%C3%A1_2023-8126.jpg", "2023"]};
 const DORDER=Object.keys(DIST);
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
