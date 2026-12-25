@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 241 locais em dezessete categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA), com trajeto e paradas. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 259 locais em dezessete categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA), com trajeto e paradas. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
 <style>@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fontes/overpass-400.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fontes/overpass-600.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fontes/overpass-800.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -220,7 +220,25 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"r","n":"Remanso do Peixe","p":[-1.43233,-48.46466],"b":"Marco","t":"Peixes regionais, com destaque para a moqueca de filhote. Fica no Conjunto Celso Malcher, 64."},
  {"c":"r","n":"Remanso do Bosque","p":[-1.42763,-48.45692],"b":"Marco","t":"Cozinha paraense autoral, na Tv. Perebebuí, 2350, perto do Bosque Rodrigues Alves."},
  {"c":"r","n":"Saldosa Maloca","p":[-1.48984,-48.46099],"b":"Ilha do Combu","t":"Restaurante à beira do rio na Ilha do Combu. O acesso é por barco."},
- {"c":"r","n":"Filha do Combu","p":[-1.49423,-48.46099],"b":"Ilha do Combu","t":"Produção artesanal de chocolate com cacau da Ilha do Combu. O acesso é por barco. Posição aproximada."},
+ {"c":"v","n":"Parque Municipal da Ilha de Mosqueiro","p":[-1.1385,-48.4405],"b":"Ilha de Mosqueiro","t":"Atrativo de ecoturismo: 190 hectares de mata, com trilhas, junto ao Rio Murubira. Posição aproximada. Confirme com a Prefeitura se a visita está aberta."},
+ {"c":"v","n":"Praça Princesa Isabel","p":[-1.47578,-48.47573],"b":"Condor","t":"Praça na beira do Rio Guamá, na Condor, de onde saem os barcos para a Ilha do Combu."},
+ {"c":"r","n":"Casa Combu","p":[-1.49483,-48.48934],"b":"Ilha do Combu","t":"Espaço para passar o dia, com restaurante, à beira do Rio Guamá. O acesso é por barco."},
+ {"c":"r","n":"Kakurí","p":[-1.4934,-48.47906],"b":"Ilha do Combu","t":"Restaurante de frente para Belém, à beira do Rio Guamá. O acesso é por barco."},
+ {"c":"r","n":"Solar da Ilha","p":[-1.48984,-48.46369],"b":"Ilha do Combu","t":"Restaurante com peixes regionais, à beira do Rio Guamá. O acesso é por barco."},
+ {"c":"r","n":"Portas Abertas","p":[-1.4903,-48.462],"b":"Ilha do Combu","t":"Restaurante na entrada do Igarapé do Combu. O acesso é por barco. Posição aproximada."},
+ {"c":"r","n":"Casa Verde Combu","p":[-1.49101,-48.46191],"b":"Ilha do Combu","t":"Restaurante no Igarapé do Combu, com pratos de peixe. O acesso é por barco."},
+ {"c":"r","n":"Nossa Maloca","p":[-1.4914,-48.46202],"b":"Ilha do Combu","t":"Restaurante no Igarapé do Combu. O acesso é por barco."},
+ {"c":"r","n":"Sabor da Ilha","p":[-1.4934,-48.4616],"b":"Ilha do Combu","t":"Restaurante no Igarapé do Combu. O acesso é por barco. Posição aproximada."},
+ {"c":"r","n":"Combu Grill","p":[-1.49547,-48.46133],"b":"Ilha do Combu","t":"Restaurante no Igarapé do Combu. O acesso é por barco."},
+ {"c":"r","n":"Elohim (Restaurante do Tatu)","p":[-1.49579,-48.46126],"b":"Ilha do Combu","t":"Restaurante no Igarapé do Combu. O acesso é por barco."},
+ {"c":"r","n":"Ribeirinho","p":[-1.50531,-48.46287],"b":"Ilha do Combu","t":"Restaurante no Igarapé do Combu. O acesso é por barco."},
+ {"c":"r","n":"Chalé da Ilha","p":[-1.50907,-48.46551],"b":"Ilha do Combu","t":"Restaurante no Igarapé do Combu, com piscina e banho de rio. O acesso é por barco."},
+ {"c":"r","n":"Aho","p":[-1.50971,-48.46562],"b":"Ilha do Combu","t":"Restaurante no Igarapé do Combu. O acesso é por barco."},
+ {"c":"r","n":"Restô da Márcia","p":[-1.51938,-48.45802],"b":"Ilha do Combu","t":"Restaurante no Furo do Benedito, no sul da Ilha do Combu. O acesso é por barco."},
+ {"c":"r","n":"Bar do Boá","p":[-1.49863,-48.44043],"b":"Ilha do Combu","t":"Bar e restaurante no Furo da Paciência. O acesso é por barco."},
+ {"c":"r","n":"Ilha Branca","p":[-1.49616,-48.41631],"b":"Ilha do Murutucu","t":"Bar e restaurante na Ilha do Murutucu. O acesso é por barco."},
+ {"c":"r","n":"A Ilha","p":[-1.50531,-48.404],"b":"Ilha Grande","t":"Bar e restaurante no Furo do Benedito, na Ilha Grande. O acesso é por barco. Posição aproximada."},
+ {"c":"r","n":"Filha do Combu","p":[-1.49994,-48.46117],"b":"Ilha do Combu","t":"Casa de chocolate da Dona Nena, com produção artesanal e cacau da própria ilha. O acesso é por barco."},
  {"c":"v","n":"Bosque Rodrigues Alves","p":[-1.43025,-48.45645],"b":"Marco","t":"Jardim botânico com floresta nativa no meio da cidade, na Av. Almirante Barroso."},
  {"c":"v","n":"Parque Estadual do Utinga","p":[-1.42422,-48.445],"b":"Curió-Utinga","t":"Unidade de conservação com trilhas, lagos, ciclovia e o Igarapé do Yuna. O ponto marca a área de entrada, na Av. João Paulo II."},
  {"c":"v","n":"Parque da Cidade","p":[-1.41587,-48.45974],"b":"Souza","t":"Parque no terreno do antigo aeroporto, com lazer, gastronomia e artesanato."},
