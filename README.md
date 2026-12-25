@@ -22,3 +22,7 @@ Depois de ativar o GitHub Pages, cole este código na página do site:
 Bairros e distritos: IBGE 2022. Limite municipal: IBGE 2024, via [geobr](https://github.com/ipeaGIT/geobr). Ruas e rios: [Overture Maps](https://overturemaps.org) e © [colaboradores do OpenStreetMap](https://www.openstreetmap.org/copyright). Mantenha esses créditos visíveis no mapa.
 
 Leaflet e a fonte Overpass têm licenças próprias, incluídas no repositório.
+
+## Fotos
+
+As fotos dos locais, na pasta `fotos/`, vêm do Wikimedia Commons, foram reduzidas e mantêm a licença original. O autor e a licença de cada uma aparecem na ficha do local, com link para a página da foto.

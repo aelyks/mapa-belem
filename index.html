@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 162 locais em dezesseis categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta. Visual de carta topográfica, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 162 locais em dezesseis categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
 <style>@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fontes/overpass-400.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fontes/overpass-600.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fontes/overpass-800.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -100,6 +100,10 @@ main{position:relative;grid-area:2/2;container-type:size}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--ink)}
 .leaflet-popup-content{font:15px/1.45 Overpass,sans-serif;margin:14px 16px}
 .leaflet-popup-content b{display:block;font-size:18px;font-weight:800;line-height:1.2;padding-right:14px}.leaflet-popup-content small{display:block;color:var(--soft);font-size:14px;margin:2px 0 6px}
+@container (max-width:780px){.leaflet-container:has(.leaflet-popup) .rose{visibility:hidden}}
+.cf .leaflet-popup-content-wrapper{overflow:hidden}.cr a:last-child{white-space:nowrap}.ft{display:block;width:calc(100% + 32px);max-width:none!important;height:170px;object-fit:cover;object-position:50% 30%;margin:-14px -16px 12px;background:var(--line)}
+.cr{display:block;margin-top:8px;font-size:13px;color:var(--soft)}.leaflet-container .cr a{color:var(--soft);text-decoration:underline}
+.leaflet-container .cf a.leaflet-popup-close-button{background:var(--panel);border-radius:50%;top:6px;right:6px}
 .leaflet-container a.leaflet-popup-close-button{color:var(--ink);width:32px;height:32px;line-height:32px}
 </style>
 <script>try{const m=localStorage.getItem('mapa-belem-modo');if(m==='light'||m==='dark')document.documentElement.dataset.modo=m}catch(e){}</script>
@@ -327,6 +331,22 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"l","n":"Hostel Amazônia","p":[-1.45043,-48.49596],"b":"Campina","t":"Rua Ó de Almeida, 548."},
  {"c":"l","n":"Hangar House Hostel","p":[-1.42653,-48.45948],"b":"Marco","t":"Perto do Hangar Centro de Convenções. Av. Duque de Caxias, 1384."},
  {"c":"l","n":"Jambu Hostel","p":[-1.46544,-48.46309],"b":"Guamá","t":"Tv. Liberato de Castro, 263."}];
+// fotos de licença livre do Wikimedia Commons: arquivo, autor, licença, endereço da licença, página da foto
+const FOTOS={
+ "Estação das Docas":["estacao-das-docas.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_das_Docas_Bel%C3%A9m_Par%C3%A1_2023-8690.jpg"],
+ "Ver-o-Rio":["ver-o-rio.jpg", "Ancalibor2019", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Ver_o_Rio.jpg"],
+ "Forte do Presépio":["forte-do-presepio.jpg", "Túllio Franca", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Forte_do_Castelo_em_Bel%C3%A9m-Par%C3%A1.jpg"],
+ "Casa das Onze Janelas":["casa-das-onze-janelas.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Casa_das_Onze_Janelas_Bel%C3%A9m_Par%C3%A1_2023-7864.jpg"],
+ "Museu de Arte Sacra":["museu-de-arte-sacra.jpg", "Celso Abreu", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_Sacra_de_Bel%C3%A9m_-_Par%C3%A1_-_Brasil_(4)_(8477537560).jpg"],
+ "Museu de Arte de Belém":["museu-de-arte-de-belem.jpg", "Jcornelius", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_town_hall,_Par%C3%A1,_2018.jpg"],
+ "Catedral da Sé":["catedral-da-se.jpg", "Sintegrity", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_Bel%C3%A9m_2024.jpg"],
+ "Basílica de Nazaré":["basilica-de-nazare.jpg", "Fernando Santos Cunha Filho", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Nossa_Senhora_de_Nazar%C3%A9..jpg"],
+ "Igreja das Mercês":["igreja-das-merces.jpg", "Celso Roberto de Abreu Silva", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Belem-Merces2.jpg"],
+ "Theatro da Paz":["theatro-da-paz.jpg", "Celso Roberto de Abreu Silva", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Belem-TeatroPaz1.jpg"],
+ "Palacete Bolonha":["palacete-bolonha.jpg", "Celso Roberto de Abreu Silva", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Belem-PalaceteBolonha.jpg"],
+ "Palacete Pinho":["palacete-pinho.jpg", "Socorrosimonetti", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Palacete_Pinho,_Im%C3%B3vel_situado_%C3%A0_Rua_Dr._Assis_n%C2%BA_587.JPG"],
+ "Solar Barão do Guajará":["solar-barao-do-guajara.jpg", "JLPizzol", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Fachada_do_Solar_do_Bar%C3%A3o_de_Guajar%C3%A1.jpg"],
+ "Praça da República":["praca-da-republica.jpg", "Prburley", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Rep%C3%BAblica_Bel%C3%A9m_Par%C3%A1_2023-8001.jpg"]};
 const DORDER=Object.keys(DIST);
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -434,12 +454,15 @@ function route(){const id=location.hash.slice(1),pt=PTS.find(p=>p.id===id);if(pt
 
 // pontos turísticos
 const ico=c=>`<svg viewBox="0 0 16 16" aria-hidden="true">${CATS[c][1]}</svg>`;
+const lk=(u,t)=>/^https?:/.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
+const foto=p=>FOTOS[p.n]?`<img class="ft" src="fotos/${FOTOS[p.n][0]}" alt="Foto: ${esc(p.n)}" width="270" height="170">`:'';
+const credito=p=>{const f=FOTOS[p.n];return f?`<span class="cr">Foto: ${lk(f[4],f[1])} · ${lk(f[3],f[2])}</span>`:''};
 function drawPts(){
  for(const p of PTS){p.id='ponto-'+slug(p.n);
   p.m=L.marker(p.p,{riseOnHover:true,riseOffset:2000,icon:L.divIcon({className:'',html:`<div class="pt" style="--pc:var(--p-${p.c})"><i>${ico(p.c)}</i></div>`,iconSize:[0,0]})}).addTo(map);
   p.el=p.m.getElement().firstChild;p.m.getElement().setAttribute('aria-label',p.n);
   p.m.bindTooltip(`<b>${esc(p.n)}</b>`,{direction:'top',offset:[0,-14],className:'htip'});
-  p.m.bindPopup(`<b>${esc(p.n)}</b><small>${CATS[p.c][0]} · ${esc(p.b)}</small>${esc(p.t)}`,{maxWidth:260,minWidth:200,offset:[0,-6]});
+  p.m.bindPopup(`${foto(p)}<b>${esc(p.n)}</b><small>${CATS[p.c][0]} · ${esc(p.b)}</small>${esc(p.t)}${credito(p)}`,{maxWidth:270,minWidth:FOTOS[p.n]?270:200,offset:[0,-6],className:FOTOS[p.n]?'cf':''});
   p.m.on('popupopen',()=>{state.pt=p.id;p.m.closeTooltip();markPt();history.replaceState(null,'','#'+p.id)});
   p.m.on('popupclose',()=>{if(state.pt===p.id){state.pt=null;markPt();if(location.hash==='#'+p.id)history.replaceState(null,'',state.sel?'#'+state.sel:location.pathname+location.search)}});}
  $('cats').innerHTML=Object.entries(CATS).map(([k,[n]])=>grp('c-'+k,n,`var(--p-${k})`,`<i>${ico(k)}</i>`,PTS.filter(p=>p.c===k).map(p=>`<li><button class="it" type="button" id="b-${p.id}" aria-pressed="false">${esc(p.n)}</button></li>`).join(''))).join('');
