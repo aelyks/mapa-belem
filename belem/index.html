@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 326 locais em dezoito categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Um campo de busca encontra locais, categorias, bairros, ilhas e roteiros. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 330 locais em dezoito categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Um campo de busca encontra locais, categorias, bairros, ilhas e roteiros. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
 <style>@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fontes/overpass-400.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fontes/overpass-600.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fontes/overpass-800.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -286,6 +286,9 @@ const PTS=[{"c":"a","n":"Vida Caboca Turismo","p":[-1.4519,-48.49674],"b":"Campi
  {"c":"n","n":"Praia do Paraíso","p":[-1.07284,-48.3937],"b":"Caruara","t":"Praia mais afastada, no norte da Ilha de Mosqueiro."},
  {"c":"e","n":"Mangueirão","p":[-1.38117,-48.44393],"b":"Mangueirão","t":"Estádio Estadual Jornalista Edgar Proença, inaugurado em 1978. É o maior estádio do Pará."},
  {"c":"e","n":"Mangueirinho","p":[-1.38263,-48.43942],"b":"Mangueirão","t":"Arena Guilherme Paraense, ginásio climatizado ao lado do Mangueirão, para esportes e shows."},
+ {"c":"e","n":"Estádio da Curuzu","p":[-1.44404,-48.46288],"b":"Marco","t":"Estádio Leônidas Castro, a casa do Paysandu. Av. Almirante Barroso, 654."},
+ {"c":"e","n":"Baenão","p":[-1.44516,-48.4661],"b":"Marco","t":"Estádio Evandro Almeida, a casa do Clube do Remo, inaugurado em 1917. Tv. Antônio Baena, 444."},
+ {"c":"e","n":"Estádio do Souza (Tuna Luso)","p":[-1.41875,-48.44547],"b":"Souza","t":"Estádio Francisco Vasques, a casa da Tuna Luso Brasileira. Av. Almirante Barroso."},
  {"c":"n","n":"Parque dos Igarapés","p":[-1.33735,-48.438],"b":"Coqueiro","t":"Parque com piscina de água natural corrente, arvorismo e tirolesa, na Tv. WE 12, 1000."},
  {"c":"n","n":"Balneário da Cacimba","p":[-1.34259,-48.44872],"b":"Coqueiro","t":"Banho de igarapé no Conjunto Satélite, na WE 7, 58."},
  {"c":"n","n":"Floresta Clube","p":[-1.4537,-48.42526],"b":"Curió-Utinga","t":"Balneário com piscinas e restaurante, na Rua Fazenda Velha, perto da estrada da Ceasa."},
@@ -335,6 +338,7 @@ const PTS=[{"c":"a","n":"Vida Caboca Turismo","p":[-1.4519,-48.49674],"b":"Campi
  {"c":"c","n":"Casa da Linguagem","p":[-1.45366,-48.49243],"b":"Nazaré","t":"Casarão que abriga oficinas de leitura, escrita e artes. Av. Nazaré, 31."},
  {"c":"p","n":"Delegacia de São Brás","p":[-1.45151,-48.47049],"b":"São Brás","t":"Seccional da Polícia Civil em prédio incluído no roteiro da Estrada de Nazaré. Av. Magalhães Barata."},
  {"c":"p","n":"Sede do Paysandu","p":[-1.45314,-48.48926],"b":"Nazaré","t":"Sede social do Paysandu Sport Club. Av. Nazaré, 404."},
+ {"c":"p","n":"Sede Náutica do Clube do Remo","p":[-1.45585,-48.50576],"b":"Cidade Velha","t":"O clube abriu sua primeira sede na Rua Siqueira Mendes em 1905, em prédio alugado. A sede náutica foi comprada em 1923, reinaugurada em 1925 e é tombada. Rua Siqueira Mendes, 252."},
  {"c":"p","n":"Sede do Clube do Remo","p":[-1.45245,-48.4843],"b":"Nazaré","t":"Sede social do Clube do Remo. Av. Nazaré, 962."},
  {"c":"p","n":"Fábrica Phebo (Granado)","p":[-1.44622,-48.49069],"b":"Reduto","t":"Fábrica de sabonetes e perfumes que nasceu no Reduto nos anos 1930, hoje da Granado. Tv. Quintino Bocaiúva."},
  {"c":"v","n":"Praça Floriano Peixoto","p":[-1.45136,-48.46881],"b":"São Brás","t":"Praça em frente ao Mercado de São Brás."},
