@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4a1440">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 331 locais em dezoito categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Um campo de busca encontra locais, categorias, bairros, ilhas e roteiros. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual inspirado na cidade, com cores do açaí e da manga, azulejos e os prédios históricos no topo, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 314 locais em dezoito categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Um campo de busca encontra locais, categorias, bairros, ilhas e roteiros. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual inspirado na cidade, com cores do açaí e da manga, azulejos e os prédios históricos no topo, em modo claro ou escuro.">
 <style>@font-face{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(fontes/alfa-slab-one.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fontes/figtree.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -100,6 +100,7 @@ main:has(.cred [aria-expanded=true]) .leaflet-bottom.leaflet-left{visibility:hid
 .leaflet-control-scale-line{text-shadow:none;background:color-mix(in srgb,var(--panel) 85%,transparent);color:var(--ink);border-color:var(--ink);font:600 12px var(--ui)}
 .leaflet-touch .leaflet-bar,.leaflet-bar{border:0;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
 .leaflet-touch .leaflet-bar a,.leaflet-bar a{background:var(--panel);color:var(--ink);border-color:var(--line);width:44px;height:44px;line-height:44px}
+#grade{display:grid;place-items:center;width:44px;height:44px;border-radius:22px;background:var(--panel)}#grade svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8}#grade[aria-pressed=true]{background:var(--manga);color:#2b1027}
 .leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--sel);color:var(--ink)}
 .leaflet-container .cred{display:flex;align-items:flex-start;gap:8px;max-width:calc(100cqw - var(--il) - var(--ir) - 8px);margin:0;padding:0 8px;font-size:12px;line-height:1.5;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--soft);border-radius:8px 0 0 0}@container (max-width:900px){.leaflet-bottom.leaflet-left{bottom:26px}}
 .cred i{font-style:normal}.cred a{color:var(--ink)}.cred span{padding:4px 0}.cred button{flex:none;min-height:26px;padding:0 4px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
@@ -334,7 +335,7 @@ const PTS=[{"c":"a","n":"Vida Caboca Turismo","p":[-1.4519,-48.49674],"b":"Campi
  {"c":"u","n":"Museu do Bonde","p":[-1.45498,-48.50207],"b":"Campina","t":"Indicado no mapa dos roteiros da UFPA, na Av. 16 de Novembro. Confirme se está aberto antes de ir."},
  {"c":"c","n":"Forte de São Pedro Nolasco","p":[-1.45004,-48.50143],"b":"Campina","t":"Ruínas do antigo forte, hoje anfiteatro da Estação das Docas."},
  {"c":"c","n":"Vila Gomes Ferreira","p":[-1.44575,-48.49533],"b":"Reduto","t":"Vila de casas do Reduto, na Rua Municipalidade. Posição aproximada."},
- {"c":"c","n":"Prédio Moderno do Reduto","p":[-1.44665,-48.49057],"b":"Reduto","t":"Residência que representa a arquitetura moderna no roteiro do Reduto. Posição aproximada."},
+ {"c":"c","o":1,"n":"Prédio Moderno do Reduto","p":[-1.44665,-48.49057],"b":"Reduto","t":"Residência que representa a arquitetura moderna no roteiro do Reduto. Posição aproximada."},
  {"c":"c","n":"Vilas da Rua Ó de Almeida","p":[-1.44764,-48.49204],"b":"Reduto","t":"Conjunto de vilas de casas do antigo bairro industrial. Posição aproximada."},
  {"c":"c","n":"Vila Aurora","p":[-1.4485,-48.49185],"b":"Reduto","t":"Vila de casas na Rua Aristides Lobo, no Reduto. Posição aproximada."},
  {"c":"p","n":"Edifício Manoel Pinto da Silva","p":[-1.45423,-48.49259],"b":"Nazaré","t":"Arranha-céu de 26 andares e 108 metros, concluído em 1960, em frente à Praça da República. Av. Serzedelo Corrêa, 15."},
@@ -347,21 +348,21 @@ const PTS=[{"c":"a","n":"Vida Caboca Turismo","p":[-1.4519,-48.49674],"b":"Campi
  {"c":"c","n":"Loja Paris n'América","p":[-1.45097,-48.49954],"b":"Campina","t":"Antiga loja de luxo da época da borracha. Rua Santo Antônio, 132."},
  {"c":"p","n":"Espaço Palmeira","p":[-1.45169,-48.49799],"b":"Campina","t":"Área de comércio popular no lugar da antiga Fábrica Palmeira."},
  {"c":"p","n":"Tabaqueira","p":[-1.44353,-48.49101],"b":"Reduto","t":"Antiga indústria de tabaco, parte da história industrial do Reduto. Perto da Av. Visconde de Souza Franco."},
- {"c":"p","n":"Prédio da Unimed","p":[-1.44658,-48.49192],"b":"Reduto","t":"Prédio do Reduto indicado no roteiro do bairro. Rua Senador Manoel Barata com Tv. Rui Barbosa."},
- {"c":"p","n":"Casa Salomão","p":[-1.45147,-48.47705],"b":"São Brás","t":"Comércio em frente ao Museu Goeldi. Av. Magalhães Barata."},
+ {"c":"p","o":1,"n":"Prédio da Unimed","p":[-1.44658,-48.49192],"b":"Reduto","t":"Prédio do Reduto indicado no roteiro do bairro. Rua Senador Manoel Barata com Tv. Rui Barbosa."},
+ {"c":"p","o":1,"n":"Casa Salomão","p":[-1.45147,-48.47705],"b":"São Brás","t":"Comércio em frente ao Museu Goeldi. Av. Magalhães Barata."},
  {"c":"c","n":"Fórum Landi","p":[-1.45838,-48.5059],"b":"Cidade Velha","t":"Espaço da UFPA dedicado à obra do arquiteto Antônio Landi, junto à Praça do Carmo. Rua Siqueira Mendes, 60."},
- {"c":"p","n":"Loja Maçônica Renascença","p":[-1.45932,-48.49217],"b":"Batista Campos","t":"Sede maçônica no caminho para a Praça Batista Campos. Tv. Padre Eutíquio."},
+ {"c":"p","o":1,"n":"Loja Maçônica Renascença","p":[-1.45932,-48.49217],"b":"Batista Campos","t":"Sede maçônica no caminho para a Praça Batista Campos. Tv. Padre Eutíquio."},
  {"c":"p","n":"Fábrica Perseverança (Esamaz)","p":[-1.44463,-48.4932],"b":"Reduto","t":"Antiga fábrica de cordas e sacos, com origem em 1895 e fechada em 1983. Hoje abriga a faculdade Esamaz. Rua Municipalidade, 530."},
  {"c":"p","n":"Instituto de Educação do Pará","p":[-1.45451,-48.49286],"b":"Batista Campos","t":"Escola em conjunto arquitetônico tombado pelo Estado. Rua Gama Abreu, 256."},
- {"c":"p","n":"Colégio Marista Nazaré","p":[-1.45264,-48.48525],"b":"Nazaré","t":"Colégio tradicional da avenida. Av. Nazaré, 902."},
+ {"c":"p","o":1,"n":"Colégio Marista Nazaré","p":[-1.45264,-48.48525],"b":"Nazaré","t":"Colégio tradicional da avenida. Av. Nazaré, 902."},
  {"c":"p","n":"Colégio Gentil Bittencourt","p":[-1.45125,-48.47967],"b":"Nazaré","t":"Colégio em conjunto arquitetônico tombado pelo Estado. Av. Magalhães Barata, 137."},
  {"c":"c","n":"Arquivo Público do Pará","p":[-1.45249,-48.50018],"b":"Campina","t":"Arquivo histórico do Estado, em prédio tombado na Tv. Campos Sales."},
  {"c":"p","n":"Companhia Docas do Pará (CDP)","p":[-1.44797,-48.49829],"b":"Campina","t":"Autoridade portuária, com sede no Palácio das Docas, prédio tombado pelo Estado. Av. Presidente Vargas, 41."},
  {"c":"p","n":"Secretaria de Turismo (Setur)","p":[-1.44626,-48.49652],"b":"Reduto","t":"Sede da Secretaria de Estado de Turismo e ponto de partida do roteiro do Reduto. Em frente à Praça Waldemar Henrique."},
- {"c":"p","n":"Batalhão da Polícia Militar","p":[-1.44735,-48.49577],"b":"Reduto","t":"Quartel do 2º Batalhão, no início do roteiro do Reduto. Rua Gaspar Viana com Av. Assis de Vasconcelos."},
+ {"c":"p","o":1,"n":"Batalhão da Polícia Militar","p":[-1.44735,-48.49577],"b":"Reduto","t":"Quartel do 2º Batalhão, no início do roteiro do Reduto. Rua Gaspar Viana com Av. Assis de Vasconcelos."},
  {"c":"p","n":"Centro de Memória da Amazônia","p":[-1.44709,-48.49173],"b":"Reduto","t":"Acervo de documentos históricos da UFPA. Tv. Rui Barbosa, 491."},
  {"c":"c","n":"Casa da Linguagem","p":[-1.45366,-48.49243],"b":"Nazaré","t":"Casarão que abriga oficinas de leitura, escrita e artes. Av. Nazaré, 31."},
- {"c":"p","n":"Delegacia de São Brás","p":[-1.45151,-48.47049],"b":"São Brás","t":"Seccional da Polícia Civil em prédio incluído no roteiro da Estrada de Nazaré. Av. Magalhães Barata."},
+ {"c":"p","o":1,"n":"Delegacia de São Brás","p":[-1.45151,-48.47049],"b":"São Brás","t":"Seccional da Polícia Civil em prédio incluído no roteiro da Estrada de Nazaré. Av. Magalhães Barata."},
  {"c":"p","n":"Sede do Paysandu","p":[-1.45314,-48.48926],"b":"Nazaré","t":"Sede social do Paysandu Sport Club. Av. Nazaré, 404."},
  {"c":"p","n":"Sede Náutica do Clube do Remo","p":[-1.45585,-48.50576],"b":"Cidade Velha","t":"O clube abriu sua primeira sede na Rua Siqueira Mendes em 1905, em prédio alugado. A sede náutica foi comprada em 1923, reinaugurada em 1925 e é tombada. Rua Siqueira Mendes, 252."},
  {"c":"p","n":"Sede do Clube do Remo","p":[-1.45245,-48.4843],"b":"Nazaré","t":"Sede social do Clube do Remo. Av. Nazaré, 962."},
@@ -380,7 +381,6 @@ const PTS=[{"c":"a","n":"Vida Caboca Turismo","p":[-1.4519,-48.49674],"b":"Campi
  {"c":"v","n":"Largo do Redondo","p":[-1.45214,-48.48635],"b":"Nazaré","t":"Pequeno largo na Av. Nazaré, parada do roteiro da Estrada de Nazaré."},
  {"c":"u","n":"Museu Memória de Nazaré","p":[-1.45327,-48.48171],"b":"Nazaré","t":"Memorial do Círio, com exposição sobre a devoção a Nossa Senhora de Nazaré. Fica ao lado da Casa de Plácido, no Centro Social de Nazaré."},
  {"c":"u","n":"Museu de Arte Urbana de Belém (MAUB)","p":[-1.43661,-48.49373],"b":"Umarizal","t":"Museu a céu aberto com grandes murais no complexo Ver-o-Rio, aberto em 2024. Gratuito."},
- {"c":"u","n":"Campus de Pesquisa do Museu Goeldi","p":[-1.45111,-48.44576],"b":"Universitário","t":"Unidade científica do Museu Goeldi, separada do parque zoobotânico. Confirme se há visitação antes de ir. Av. Perimetral, 1901."},
  {"c":"c","n":"Marco do Tratado de Tordesilhas","p":[-1.45538,-48.50377],"b":"Cidade Velha","t":"Marco na área da Praça Dom Pedro II, ligado à antiga divisão de terras entre Portugal e Espanha. Posição do guia da Carta Amazônia."},
  {"c":"c","n":"Ladeira do Castelo","p":[-1.45425,-48.50469],"b":"Cidade Velha","t":"Rua histórica ao lado do Forte do Presépio, que desce até a Feira do Açaí. Reaberta em junho de 2025, depois de uma reforma."},
  {"c":"c","n":"Vila Container","p":[-1.45231,-48.47992],"b":"Nazaré","t":"Centro cultural. Confira a programação antes de ir. Av. Governador Magalhães Barata, 62."},
@@ -391,7 +391,6 @@ const PTS=[{"c":"a","n":"Vida Caboca Turismo","p":[-1.4519,-48.49674],"b":"Campi
  {"c":"c","n":"Casa do Fauno","p":[-1.44826,-48.49185],"b":"Reduto","t":"Espaço cultural do Reduto, com música, feiras e oficinas. Rua Aristides Lobo, 1061."},
  {"c":"c","n":"Casa Preta Amazônia","p":[-1.25776,-48.46231],"b":"São João do Outeiro","t":"Espaço de cultura negra, agroecologia e tecnologia na Ilha de Caratateua, fundado em 2008. Posição aproximada; combine a visita antes."},
  {"c":"p","n":"Assembleia Paraense (Sede Social)","p":[-1.45294,-48.49494],"b":"Campina","t":"Clube social que recebe exposições em edições do Projeto Circular. Av. Presidente Vargas, 762."},
- {"c":"p","n":"Escola Bosque (Funbosque)","p":[-1.26257,-48.46846],"b":"São João do Outeiro","t":"Fundação municipal de educação ambiental na Ilha de Caratateua. Av. Nossa Senhora da Conceição."},
  {"c":"r","n":"Retiro da Sé","p":[-1.45572,-48.50441],"b":"Cidade Velha","t":"Restaurante da Cidade Velha, perto da Catedral da Sé. Rua Dr. Malcher, 21."},
  {"c":"c","n":"Centro Cultural Banco da Amazônia","p":[-1.45338,-48.49458],"b":"Campina","t":"Aberto em outubro de 2025 na sede do banco, com galerias, biblioteca e oficinas. Av. Presidente Vargas, 800."},
  {"c":"c","n":"Centro Cultural Bienal das Amazônias","p":[-1.45281,-48.49954],"b":"Campina","t":"Espaço de arte contemporânea com exposições e atividades. Rua Senador Manoel Barata, 400."},
@@ -430,9 +429,8 @@ const PTS=[{"c":"a","n":"Vida Caboca Turismo","p":[-1.4519,-48.49674],"b":"Campi
  {"c":"c","n":"Centur","p":[-1.45678,-48.4865],"b":"Batista Campos","t":"Centro Cultural e Turístico Tancredo Neves, sede da Fundação Cultural do Pará. Av. Gentil Bittencourt, 650."},
  {"c":"k","n":"Cine Olympia","p":[-1.45377,-48.49384],"b":"Campina","t":"Cinema de 1912, tido como o mais antigo do Brasil, ao lado do Theatro da Paz. Em novembro de 2026, ainda estava fechado para reforma."},
  {"c":"k","n":"Cine Líbero Luxardo","p":[-1.4563,-48.4861],"b":"Batista Campos","t":"Cinema de arte de 1986, dentro do Centur, com 98 lugares. Av. Gentil Bittencourt, 650."},
- {"c":"k","n":"Cine Ópera","p":[-1.4521,-48.48238],"b":"Nazaré","t":"Cinema de rua de 1961, perto da Basílica, ainda em atividade. Desde 1985, a programação é adulta."},
- {"c":"k","n":"Antigo Cine Palácio","p":[-1.4507,-48.49685],"b":"Campina","t":"Funcionou de 1959 aos anos 1990 no térreo do Edifício Palácio do Rádio. A fachada foi mantida, e hoje é uma igreja evangélica."},
- {"c":"k","n":"Antigos cines Nazaré e Iracema","p":[-1.45186,-48.48226],"b":"Nazaré","t":"Dois cinemas de rua da Av. Nazaré, vendidos em 2007 a uma rede de lojas. Posição aproximada."},
+ {"c":"k","o":1,"n":"Cine Ópera","p":[-1.4521,-48.48238],"b":"Nazaré","t":"Cinema de rua de 1961, perto da Basílica, ainda em atividade. Desde 1985, a programação é adulta."},
+ {"c":"k","o":1,"n":"Antigo Cine Palácio","p":[-1.4507,-48.49685],"b":"Campina","t":"Funcionou de 1959 aos anos 1990 no térreo do Edifício Palácio do Rádio. A fachada foi mantida, e hoje é uma igreja evangélica."},
  {"c":"k","n":"Cine Alexandrino Moreira","p":[-1.45309,-48.48098],"b":"Nazaré","t":"Sala pública aberta em 2026 na Casa das Artes, ao lado da Basílica de Nazaré."},
  {"c":"k","n":"Cine Estação","p":[-1.44784,-48.49951],"b":"Campina","t":"Sessões de cinema no Teatro Maria Sylvia Nunes, no Armazém 3 da Estação das Docas."},
  {"c":"b","n":"Cervejaria Cabôca","p":[-1.44961,-48.50011],"b":"Campina","t":"Cervejaria artesanal num casarão restaurado. Blvd. Castilhos França, 550."},
@@ -488,12 +486,8 @@ const PTS=[{"c":"a","n":"Vida Caboca Turismo","p":[-1.4519,-48.49674],"b":"Campi
  {"c":"a","n":"Turvicam Aeroporto","p":[-1.38978,-48.47975],"b":"Val-de-Cães","t":"Câmbio e turismo no aeroporto. Av. Júlio César, s/n, loja 26."},
  {"c":"a","n":"Gekos Receptivo","p":[-1.45234,-48.49094],"b":"Nazaré","t":"Agência de turismo receptivo. Tv. Dr. Moraes, 21, sala 202."},
  {"c":"a","n":"Amazon Star Turismo","p":[-1.45058,-48.49182],"b":"Nazaré","t":"No Hotel Le Massilia. Rua Henrique Gurjão, 236."},
- {"c":"a","n":"CVC Braz de Aguiar","p":[-1.45468,-48.48801],"b":"Nazaré","t":"Av. Comandante Brás de Aguiar, 431, loja 1."},
- {"c":"a","n":"CVC Boulevard","p":[-1.44611,-48.4892],"b":"Reduto","t":"No Boulevard Shopping. Av. Visconde de Souza Franco, 776."},
- {"c":"a","n":"CVC Pátio Belém","p":[-1.45789,-48.49543],"b":"Batista Campos","t":"No Shopping Pátio Belém. Tv. Padre Eutíquio, 1078."},
  {"c":"a","n":"Famtur Turismo","p":[-1.44286,-48.4825],"b":"Umarizal","t":"Rua Diogo Móia, 740."},
  {"c":"a","n":"D'Hages Turismo","p":[-1.41625,-48.47915],"b":"Sacramenta","t":"No It Center. Av. Senador Lemos, 3153."},
- {"c":"a","n":"Azul Viagens","p":[-1.37013,-48.44641],"b":"Parque Verde","t":"Loja na região do Parque Shopping, na Rod. Augusto Montenegro."},
  {"c":"i","n":"Igreja de Santo Alexandre","p":[-1.45473,-48.50445],"b":"Cidade Velha","t":"Antiga igreja jesuítica de São Francisco Xavier, do século XVII. Abriga o Museu de Arte Sacra."},
  {"c":"i","n":"Igreja de São João Batista","p":[-1.45743,-48.50267],"b":"Cidade Velha","t":"Pequena igreja histórica da Cidade Velha, perto do Fórum Cível."},
  {"c":"i","n":"Capela da Ordem Terceira do Carmo","p":[-1.45872,-48.50606],"b":"Cidade Velha","t":"Capela histórica ao lado da Igreja do Carmo."},
@@ -522,7 +516,6 @@ const PTS=[{"c":"a","n":"Vida Caboca Turismo","p":[-1.4519,-48.49674],"b":"Campi
  {"c":"i","n":"Capela da Soledade","p":[-1.45722,-48.48972],"b":"Batista Campos","t":"Capela central do Cemitério da Soledade, de 1850, restaurada. Hoje abriga o memorial do parque. Av. Serzedelo Corrêa, 514."},
  {"c":"c","n":"Ruínas do Engenho Murutucu","p":[-1.44639,-48.42778],"b":"Curió-Utinga","t":"Antigo engenho tombado pelo Iphan, com as ruínas da capela de Nossa Senhora da Conceição, de 1711. Fica na mata, perto da Estrada da Ceasa. Confirme o acesso antes de ir."},
  {"c":"i","n":"Igreja dos Capuchinhos","p":[-1.4564,-48.47008],"b":"Guamá","t":"Paróquia São Francisco de Assis, tombada pelo Estado. Tv. Castelo Branco, 1541."},
- {"c":"i","n":"Capela de São Pedro","p":[-1.2275,-48.36889],"b":"Ilha de São Pedro","t":"Capela do século XIX numa ilha do norte de Belém, listada como bem de interesse histórico. Visitação não confirmada."},
  {"c":"v","n":"Praça Dalcídio Jurandir","p":[-1.46368,-48.47572],"b":"Cremação","t":"Guarda a chaminé e parte do forno da usina de queima de lixo de 1901, que deu nome ao bairro. Av. Alcindo Cacela."},
  {"c":"c","n":"Cemitério de Santa Izabel","p":[-1.461,-48.46779],"b":"Guamá","t":"Tem túmulos de santos populares, como Severa Romana e o médico Camilo Salgado. Confirme o horário. Av. José Bonifácio."},
  {"c":"m","n":"Mercado da Farinha","p":[-1.46757,-48.46853],"b":"Guamá","t":"Farinha, comida e serviços em mais de 110 boxes. Reinaugurado em 2025. Rua Barão de Igarapé-Miri, esquina com Av. José Bonifácio."},
@@ -612,10 +605,8 @@ const SERV=[
  {"g":"Sabores e experiências","n":"Sabores do jambu","v":"Vida Caboca","p":"R$ 60","d":"1 h","t":"Degustação de cachaça de jambu no Meu Garoto. Só para maiores de 18 anos.","u":"https://vidacabocaturismo.com.br/passeio/meu-garotonbspsabores-do-jambu-e-da-cachacaria-meu-garoto","s":["Meu Garoto"]},
  {"g":"Sabores e experiências","n":"Visita à Blaus Sorvetes","v":"Vida Caboca","p":"R$ 60","d":"1 h","t":"Produção e degustação. Confirme em qual loja é o encontro.","u":"https://vidacabocaturismo.com.br/passeio/blaus-sorvetes-a-sorveteria-do-norte-e-o-sabor-irresistivel-da-amazonia","s":["Blaus Sorvetes"]},
  {"g":"Sabores e experiências","n":"Raízes do Cumaru","v":"Vida Caboca","p":"R$ 70","d":"1 h 30","t":"Caminhada no bosque da UFPA e degustação. O encontro é no Universitec.","u":"https://vidacabocaturismo.com.br/passeio/raizes-do-cumaru-a-baunilha-da-amazonia","s":[],"a":"universitario"},
- {"g":"Sabores e experiências","n":"Da Cruz Chocolates","v":"Vida Caboca","p":"R$ 75","d":"1 h","t":"Degustação com café da manhã. Fica em Ananindeua, fora do mapa.","u":"https://vidacabocaturismo.com.br/passeio/da-cruz-chocolates-o-chocolate-da-familia-paraense","s":[]},
  {"g":"Sabores e experiências","n":"Curso de bombons regionais","v":"Vida Caboca","p":"R$ 175","d":"4 h","t":"Oficina na Filha do Combu, com lancha inclusa.","u":"https://vidacabocaturismo.com.br/passeio/curso-de-bombons-regionais","s":["Filha do Combu"]},
  {"g":"Sabores e experiências","n":"Belém, Gastronomia da Amazônia","v":"Vida Caboca","p":"R$ 180","d":"1 h","t":"Pratos em três etapas, na Ilha do Combu. Transporte à parte.","u":"https://vidacabocaturismo.com.br/passeio/belem-gastronomia-na-amazonia","s":[],"a":"ilha-do-combu"},
- {"g":"Sabores e experiências","n":"Cacauaré: meditação com cacau","v":"Vida Caboca","p":"R$ 450","d":"5 h 30","t":"Vivência em Santa Bárbara do Pará, fora do mapa, com transporte dos hotéis do centro.","u":"https://vidacabocaturismo.com.br/passeio/cacauare","s":[]},
  {"g":"Sabores e experiências","n":"Escola de destilação","v":"Vida Caboca","p":"R$ 590","d":"4 h","t":"Na AMZ Tropical: o visitante produz e leva o próprio gin. Só para maiores de 18 anos. Confirme o local.","u":"https://vidacabocaturismo.com.br/passeio/amz-tropical-escola-de-destilacao-da-amazonia","s":["AMZ Tropical"]},
  {"g":"Trilhas no Utinga","n":"Trilha da Mariana","v":"Amazônia Aventura","p":"R$ 50","d":"3 h","t":"Trilha de 2 km até uma nascente. Sai às 8h.","u":"https://vendas.amazoniaventura.com.br/p/trilha-da-mariana","s":["Amazônia Aventura"]},
  {"g":"Trilhas no Utinga","n":"Caminho das Águas","v":"Amazônia Aventura","p":"R$ 80","d":"4 h","t":"Trilha de 1,5 km, lago e boia cross.","u":"https://vendas.amazoniaventura.com.br/p/trilha-caminho-das-aguas","s":["Amazônia Aventura"]},
@@ -866,10 +857,10 @@ function drawPts(){
   p.m.bindPopup(`${foto(p)}<b>${esc(p.n)}</b><small>${CATS[p.c][0]} · ${esc(p.b)}</small>${esc(p.t)}${credito(p)}`,{maxWidth:270,minWidth:FOTOS[p.n]?270:200,offset:[0,-6],className:FOTOS[p.n]?'cf':''});
   p.m.on('popupopen',()=>{state.pt=p.id;p.m.closeTooltip();markPt();history.replaceState(null,'','#'+p.id)});
   p.m.on('popupclose',()=>{if(state.pt===p.id){state.pt=null;markPt();if(location.hash==='#'+p.id)history.replaceState(null,'',state.rt?'#'+state.rt.id:state.sv?'#'+state.sv.id:state.sel?'#'+state.sel:location.pathname+location.search)}});}
- $('cats').innerHTML=Object.entries(CATS).map(([k,[n]])=>grp('c-'+k,n,`var(--p-${k})`,`<i>${ico(k)}</i>`,PTS.filter(p=>p.c===k).map(p=>`<li><button class="it" type="button" id="b-${p.id}" aria-pressed="false">${esc(p.n)}</button></li>`).join(''))).join('')+grp('c-sv','Serviços','var(--p-sv)',`<i>${SVI}</i>`,SERV.map((v,i)=>(i&&SERV[i-1].g===v.g?'':`<li class="sh">${esc(v.g)}</li>`)+`<li><button class="it" type="button" id="b-${v.id}" aria-pressed="false"><i>${v.l?'<svg viewBox="0 0 28 6" aria-hidden="true"><path d="M3 3h23"/></svg>':''}</i><span>${esc(v.n)}<small>${esc([v.v,v.p].filter(Boolean).join(' · '))}</small></span></button></li>`).join(''));
+ $('cats').innerHTML=Object.entries(CATS).map(([k,[n]])=>grp('c-'+k,n,`var(--p-${k})`,`<i>${ico(k)}</i>`,PTS.filter(p=>p.c===k&&!p.o).map(p=>`<li><button class="it" type="button" id="b-${p.id}" aria-pressed="false">${esc(p.n)}</button></li>`).join(''))).join('')+grp('c-sv','Serviços','var(--p-sv)',`<i>${SVI}</i>`,SERV.map((v,i)=>(i&&SERV[i-1].g===v.g?'':`<li class="sh">${esc(v.g)}</li>`)+`<li><button class="it" type="button" id="b-${v.id}" aria-pressed="false"><i>${v.l?'<svg viewBox="0 0 28 6" aria-hidden="true"><path d="M3 3h23"/></svg>':''}</i><span>${esc(v.n)}<small>${esc([v.v,v.p].filter(Boolean).join(' · '))}</small></span></button></li>`).join(''));
  wire('cats');
  for(const v of SERV)$('b-'+v.id).onclick=()=>{const o=state.sv===v?null:v;if(o)shutSmall();goServ(o)};
- for(const p of PTS)$('b-'+p.id).onclick=()=>{shutSmall();goPt(p)};
+ for(const p of PTS)if(!p.o)$('b-'+p.id).onclick=()=>{shutSmall();goPt(p)};
  $('f-todos').onclick=()=>{goRot(null);goServ(null);for(const k of HL)opn('c-'+k,false);HL.clear();markHL()};
  for(const k of[...Object.keys(CATS),'sv'])$('b-c-'+k).onclick=()=>{const on=!HL.has(k);if(state.rt)goRot(null);if(state.sv)goServ(null);on?HL.add(k):HL.delete(k);opn('c-'+k,on,true);markHL()};
  $('rots').innerHTML=ROT.map((r,i)=>(i?r.k&&!ROT[i-1].k?'<h3>Cortejos e procissões</h3>':'':'<h3>Roteiros Geo-Turísticos</h3>')+grp(r.id,r.n,`var(--r${i})`,'<i class="ln"></i>',r.s.map(n=>`<li><button class="it" type="button" data-p="ponto-${slug(n)}" aria-pressed="false">${esc(n)}</button></li>`).join(''))).join('');
@@ -902,13 +893,14 @@ function goServ(v){const a=state.sv;if(a===v)return;if(v&&state.rt)goRot(null);
  markHL();style()}
 // tipos em destaque; vazio = todos
 const HL=new Set(),lit=p=>state.rt?state.rt.P.has(p.n):state.sv&&(state.sv.P.size||state.sv.l)?state.sv.P.has(p.n):!HL.size||HL.has(p.c)||HL.has('sv')&&SP.has(p.n);
-function markHL(){$('f-todos').disabled=!HL.size&&!state.rt&&!state.sv;for(const k of[...Object.keys(CATS),'sv'])$('b-c-'+k).setAttribute('aria-pressed',HL.has(k));for(const p of PTS)p.el.classList.toggle('dim',!lit(p));sizePts()}
-function markPt(){for(const p of PTS){const on=p.id===state.pt;p.el.classList.toggle('on',on);$('b-'+p.id).setAttribute('aria-pressed',on)}document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===state.pt))}
-function goPt(p){const z=Math.max(map.getZoom(),17);map.closePopup();map.once('moveend',()=>p.m.openPopup());map.setView(centro(p.p,z,Math.min(FOTOS[p.n]?300:150,map.getSize().y*.45)),z,{animate:!calmo.matches})}
+const some=p=>p.o&&!(state.rt&&state.rt.P.has(p.n));
+function markHL(){$('f-todos').disabled=!HL.size&&!state.rt&&!state.sv;for(const k of[...Object.keys(CATS),'sv'])$('b-c-'+k).setAttribute('aria-pressed',HL.has(k));for(const p of PTS){p.el.classList.toggle('dim',!lit(p));if(p.o)p.m.getElement().style.display=some(p)?'none':''}sizePts()}
+function markPt(){for(const p of PTS){const on=p.id===state.pt;p.el.classList.toggle('on',on);if(!p.o)$('b-'+p.id).setAttribute('aria-pressed',on)}document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===state.pt))}
+function goPt(p){if(some(p)){const r=ROT.find(r=>r.s.includes(p.n));if(!r)return;goRot(r);map.stop();state.fly=null}const z=Math.max(map.getZoom(),17);map.closePopup();map.once('moveend',()=>p.m.openPopup());map.setView(centro(p.p,z,Math.min(FOTOS[p.n]?300:150,map.getSize().y*.45)),z,{animate:!calmo.matches})}
 // cada ponto fica no lugar exato em qualquer zoom; de longe eles se cobrem. Só quem divide o mesmo lugar (até 20 m) fica lado a lado, em volta dele
 // ícone cheio só onde não cobre outro local; de perto, todos
 function sizePts(){const z=map.getZoom(),big=[],G=[];
- for(const p of PTS){if(!p.el)continue;if(!lit(p)){p.el.classList.remove('big');p.m.setZIndexOffset(-1000);putPt(p,p.p);continue}
+ for(const p of PTS){if(!p.el||some(p))continue;if(!lit(p)){p.el.classList.remove('big');p.m.setZIndexOffset(-1000);putPt(p,p.p);continue}
   const g=G.find(g=>map.distance(g[0].p,p.p)<20);g?g.push(p):G.push([p])}
  for(const g of G)g.O=g.map(p=>map.project(p.p,z));
  for(const g of G){const O=g.O,n=g.length,cx=O.reduce((a,o)=>a+o.x,0)/n,cy=O.reduce((a,o)=>a+o.y,0)/n,ord=g.map((_,i)=>i).sort((a,b)=>O[a].x-O[b].x||a-b),
@@ -926,11 +918,11 @@ let IDX=[],RES=[],cur=-1;
 function indexar(){
  const add=(n,s,i,x,go,w)=>{const a=nrm(n);IDX.push({n,s,i,go,w,a,b:a.replace(/^(ilha|distrito) (d[aeo]s? )?/,''),j:a.replace(/ /g,''),nw:a.split(' '),xw:[...new Set(nrm(s+' '+x).split(' '))]})};
  for(const it of ITEMS){const d=it.k==='d',b=it.k==='b';add(d?'Distrito '+it.n:it.n,d?'Distrito administrativo':b?'Bairro · Distrito '+it.d:'Ilha',`<i class="sw" style="--pc:var(--${it.k==='i'?'brown':'d'+DORDER.indexOf(d?it.n:it.d)})"></i>`,'',()=>select(it.id),b?0:1)}
- for(const k in CATS){const P=PTS.filter(p=>p.c===k);add(CATS[k][0],`Categoria · ${P.length} locais`,`<i style="--pc:var(--p-${k})">${ico(k)}</i>`,'',()=>{$('f-todos').onclick();$('b-c-'+k).onclick();abreRot(false);ver($('b-c-'+k));fly(L.latLngBounds(P.map(p=>p.p)),56)},0)}
+ for(const k in CATS){const P=PTS.filter(p=>p.c===k&&!p.o);add(CATS[k][0],`Categoria · ${P.length} locais`,`<i style="--pc:var(--p-${k})">${ico(k)}</i>`,'',()=>{$('f-todos').onclick();$('b-c-'+k).onclick();abreRot(false);ver($('b-c-'+k));fly(L.latLngBounds(P.map(p=>p.p)),56)},0)}
  ROT.forEach((r,i)=>add(r.n,'Roteiro',`<i class="ln" style="--pc:var(--r${i})"></i>`,r.s.join(' '),()=>{if(state.rt===r)goRot(null);goRot(r)},2));
  add('Serviços',`Categoria · ${SERV.length} passeios à venda`,`<i style="--pc:var(--p-sv)">${SVI}</i>`,'passeios tours',()=>{$('f-todos').onclick();$('b-c-sv').onclick();abreRot(false);ver($('b-c-sv'))},0);
  for(const v of SERV)add(v.n,'Serviço · '+v.v,`<i style="--pc:var(--p-sv)">${SVI}</i>`,v.t+' '+v.s.join(' '),()=>{if(state.sv===v)goServ(null);goServ(v)},3);
- for(const p of PTS)add(p.n,CATS[p.c][0]+' · '+p.b,`<i style="--pc:var(--p-${p.c})">${ico(p.c)}</i>`,p.t,()=>goPt(p),1);
+ for(const p of PTS)if(!p.o)add(p.n,CATS[p.c][0]+' · '+p.b,`<i style="--pc:var(--p-${p.c})">${ico(p.c)}</i>`,p.t,()=>goPt(p),1);
  if($('q').value)buscar()}
 // distância de edição com teto: até 1 erro em palavras curtas, 2 nas longas
 function perto(a,b){const m=a.length>7?2:1;if(a.length<4||Math.abs(a.length-b.length)>m)return false;let p=[...Array(b.length+1).keys()];
@@ -984,10 +976,13 @@ ${[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0-36 L6-6 L0 0 Z" fi
 <text y="48" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">S</text>
 <text x="-43" y="4" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">O</text></svg>`;return d}});
 new Rose().addTo(map);
+let grade=false;try{grade=localStorage.getItem('mapa-belem-grade')==='1'}catch(e){}
+const gradeC=L.control({position:'bottomright'});gradeC.onAdd=()=>{const d=L.DomUtil.create('div','leaflet-bar');d.innerHTML='<button id="grade" type="button" aria-label="Grade de coordenadas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg></button>';L.DomEvent.disableClickPropagation(d);const b=d.firstChild,
+ pinta=()=>{b.setAttribute('aria-pressed',grade);b.title=grade?'Ocultar grade de coordenadas':'Mostrar grade de coordenadas'};b.onclick=()=>{grade=!grade;try{localStorage.setItem('mapa-belem-grade',grade?'1':'0')}catch(e){}pinta();drawGrid()};pinta();return d};gradeC.addTo(map);
 const gridR=L.svg({padding:.1}),grid=L.layerGroup().addTo(map);
 const dms=(v,ax)=>{const h=ax==='lat'?(v<0?'S':'N'):(v<0?'O':'L');let t=Math.abs(v),dg=Math.floor(t+1e-9),mf=(t-dg)*60,m=Math.floor(mf+1e-6),sc=Math.round((mf-m)*60);if(sc===60){sc=0;m++}if(m===60){m=0;dg++}return `${dg}°${String(m).padStart(2,'0')}′${sc?String(sc).padStart(2,'0')+'″':''} ${h}`};
 function drawGrid(){
- grid.clearLayers();if(!state.box)return;
+ grid.clearLayers();if(!state.box||!grade)return;
  const z=map.getZoom(),st=(z<11.5?5:z<12.5?2:z<14?1:z<15.5?.5:.25)/60;
  const vb=vis(),b=vb.intersects(state.box)?L.latLngBounds([[Math.max(vb.getSouth(),state.box.getSouth()),Math.max(vb.getWest(),state.box.getWest())],[Math.min(vb.getNorth(),state.box.getNorth()),Math.min(vb.getEast(),state.box.getEast())]]):null;
  if(!b)return;
