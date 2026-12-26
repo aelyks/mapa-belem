@@ -741,18 +741,17 @@ const HL=new Set(),lit=p=>state.rt?state.rt.P.has(p.n):!HL.size||HL.has(p.c);
 function markHL(){$('f-todos').disabled=!HL.size&&!state.rt;for(const k in CATS)$('b-c-'+k).setAttribute('aria-pressed',HL.has(k));for(const p of PTS)p.el.classList.toggle('dim',!lit(p));sizePts()}
 function markPt(){for(const p of PTS){const on=p.id===state.pt;p.el.classList.toggle('on',on);$('b-'+p.id).setAttribute('aria-pressed',on)}document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===state.pt))}
 function goPt(p){const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;map.closePopup();map.once('moveend',()=>p.m.openPopup());map.setView(p.p,Math.max(map.getZoom(),17),{animate:!calm});}
-// ícone cheio só onde cabe; de perto, todos. Quem se sobrepõe na tela é afastado e fica lado a lado (p.p guarda o lugar real)
-function sizePts(){const z=map.getZoom(),big=[],N=[],cap=z<13?6:z<14?14:40;
- for(const p of PTS){if(!p.el)continue;const o=map.project(p.p,z),on=lit(p),ok=on&&(z>=(state.rt?15:16)||(z>=13&&big.every(b=>b.distanceTo(o)>25)));
-  if(ok)big.push(o);p.el.classList.toggle('big',ok);p.m.setZIndexOffset(!on?-1000:ok?0:1000);
-  if(on)N.push({p,o,x:o.x,y:o.y,r:ok?13:6.5});else putPt(p,p.p)}
- for(let k=0,mv=1;mv&&k<80;k++){mv=0;
-  for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],m=a.r+b.r;let dx=b.x-a.x,dy=b.y-a.y;
-   if(Math.abs(dx)>=m||Math.abs(dy)>=m)continue;let d=Math.hypot(dx,dy);if(d>m-.2)continue;
-   const e=m-d;if(d<2){dx=1;dy=0;d=1}
-   const w=a.r===b.r?.5:a.r>b.r?0:1;a.x-=dx/d*e*w;a.y-=dy/d*e*w;b.x+=dx/d*e*(1-w);b.y+=dy/d*e*(1-w);mv=1}
-  for(const n of N){const dx=n.x-n.o.x,dy=n.y-n.o.y,d=Math.hypot(dx,dy);if(d>cap){n.x=n.o.x+dx/d*cap;n.y=n.o.y+dy/d*cap}}}
- for(const n of N)putPt(n.p,n.x===n.o.x&&n.y===n.o.y?n.p.p:map.unproject([n.x,n.y],z))}
+// cada ponto fica no lugar exato em qualquer zoom; de longe eles se cobrem. Só quem divide o mesmo lugar (até 20 m) fica lado a lado, em volta dele
+// ícone cheio só onde não cobre outro local; de perto, todos
+function sizePts(){const z=map.getZoom(),big=[],G=[];
+ for(const p of PTS){if(!p.el)continue;if(!lit(p)){p.el.classList.remove('big');p.m.setZIndexOffset(-1000);putPt(p,p.p);continue}
+  const g=G.find(g=>map.distance(g[0].p,p.p)<20);g?g.push(p):G.push([p])}
+ for(const g of G)g.O=g.map(p=>map.project(p.p,z));
+ for(const g of G){const O=g.O,n=g.length,cx=O.reduce((a,o)=>a+o.x,0)/n,cy=O.reduce((a,o)=>a+o.y,0)/n,ord=g.map((_,i)=>i).sort((a,b)=>O[a].x-O[b].x||a-b),
+   pos=w=>O.every((a,i)=>O.every((b,j)=>j<=i||a.distanceTo(b)>=w))?O:g.map((_,i)=>L.point(cx+(ord.indexOf(i)-(n-1)/2)*w,cy)),
+   B=pos(26),ok=z>=18||z>=13&&B.every(o=>big.every(b=>b.distanceTo(o)>25)&&G.every(h=>h===g||h.O.every(q=>q.distanceTo(o)>13))),Q=ok?B:pos(12);
+  if(ok)big.push(...B);
+  g.forEach((p,i)=>{p.el.classList.toggle('big',ok);p.m.setZIndexOffset(ok?0:1000);putPt(p,Q[i]===O[i]?p.p:map.unproject(Q[i],z))})}}
 // move o ícone (e a ficha aberta) sem arrastar o mapa
 function putPt(p,ll){if(p.m.getLatLng().equals(ll,1e-7))return;const o=p.m.getPopup().options,ap=o.autoPan;o.autoPan=false;p.m.setLatLng(ll);o.autoPan=ap}
 map.on('zoomend',sizePts);
