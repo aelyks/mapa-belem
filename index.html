@@ -36,6 +36,9 @@ h2{margin:0;font:400 clamp(20px,3.4vw,32px)/1.15 'Alfa Slab One',Rockwell,Georgi
 .go{width:28px;height:28px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 @media(hover:hover){a.it:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}a.it:hover .go{transform:translateX(4px)}a.it:hover .mini{box-shadow:0 0 0 2px var(--mag)}}
 @media(max-width:560px){.go{display:none}.it{grid-template-columns:minmax(0,46%) minmax(0,1fr)}}
+/* os três mapas cabem na tela: lado a lado; no celular, em linhas baixas */
+@media(min-width:701px){.w{max-width:1640px;padding-inline:clamp(20px,4vw,64px)}body{min-height:100dvh}main{flex:1;display:grid;align-items:center}ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px);padding-block:20px}li+li{border:0}.it{grid-template-columns:minmax(0,1fr) auto;gap:16px 10px;align-items:start;padding:0}.mini{grid-column:1/-1;aspect-ratio:4/3;max-height:calc(100dvh - 330px);min-height:120px}h2{font-size:clamp(20px,2.1vw,32px)}}
+@media(max-width:700px){ul{padding-block:4px}.it{padding-block:12px}.mini{max-height:max(84px,calc((100dvh - 296px)/3))}footer .w{padding-block:8px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.go{transition:none}}
 footer{margin-top:auto;border-top:1px solid var(--line);color:var(--soft);font-size:14px}footer .w{padding-block:14px}footer a{color:inherit}
 .land{fill:var(--bg)}.water{fill:var(--sea)}.park{fill:var(--park)}.r4,.r3,.r1,.mu{fill:none;stroke-linecap:round;stroke-linejoin:round}
