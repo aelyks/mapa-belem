@@ -90,7 +90,6 @@ nav svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8}
 #perto{padding:0 18px 16px;font-size:15px}#perto p{margin:0 0 10px;color:var(--soft);line-height:1.45}#perto p[role=alert]{color:var(--ink)}
 #perto ol{list-style:none;margin:0 -8px;padding:0}#perto li button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:5px 8px;text-align:left;font-weight:600;line-height:1.25}#perto li i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc)}#perto li svg{width:17px;height:17px;stroke:#fff;stroke-width:1.6}#perto li span{flex:1}#perto li small{flex:none;font-size:14px;font-weight:500;color:var(--soft)}
 #eu{width:100%;min-height:44px;margin:0 0 14px;border-radius:22px;background:var(--btn);color:#fff;font-weight:600}#eu:disabled{opacity:.65}#eu.de{background:none;color:var(--act);margin:6px 0 0}
-main:has(.cred [aria-expanded=true]) .leaflet-bottom.leaflet-left{visibility:hidden}
 /* controles do mapa */
 .leaflet-container{font-family:var(--ui);background:var(--land)}
 .leaflet-left{left:var(--il);transition:left .36s var(--mola)}.leaflet-right{right:var(--ir);transition:right .36s var(--mola)}main:has(.arr) :is(.leaflet-left,.leaflet-right){transition:none}
@@ -105,6 +104,7 @@ main:has(.cred [aria-expanded=true]) .leaflet-bottom.leaflet-left{visibility:hid
 #grade{display:grid;place-items:center;width:44px;height:44px;border-radius:22px;background:var(--panel)}#grade svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8}#grade[aria-pressed=true]{background:var(--manga);color:#2b1027}
 .leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--sel);color:var(--ink)}
 .leaflet-container .cred{display:flex;align-items:flex-start;gap:8px;max-width:calc(100cqw - var(--il) - var(--ir) - 8px);margin:0;padding:0 8px;font-size:12px;line-height:1.5;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--soft);border-radius:8px 0 0 0}@container (max-width:900px){.leaflet-bottom.leaflet-left{bottom:26px}}
+#dcred{width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:18px;background:var(--panel);color:var(--ink);box-shadow:var(--sombra)}#dcred[open]{animation:sobe .28s var(--mola)}#dcred::backdrop{background:#1f061a80}#dcred>div{position:relative;padding:20px 22px 22px}#dcred .x{position:absolute;top:8px;right:8px}#dcred h2{padding-right:40px}#dcred dl{margin:14px 0 0;font-size:15px;line-height:1.4}#dcred dt{color:var(--soft);font-size:14px}#dcred dd{margin:0 0 10px;font-weight:600}#dcred dd:last-child{margin:0}#dcred a{color:var(--act)}
 .cred i{font-style:normal}.cred a{color:var(--ink)}.cred span{padding:4px 0}.cred button{flex:none;min-height:26px;padding:0 4px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .leaflet-tooltip{font:600 13px var(--ui);background:var(--ink);color:var(--land);border:0;border-radius:8px;box-shadow:none}
 .leaflet-tooltip:before{display:none}
@@ -194,6 +194,16 @@ main:has(.cred [aria-expanded=true]) .leaflet-bottom.leaflet-left{visibility:hid
   <div><button type="button" id="t-hoods" aria-expanded="true" aria-controls="m-hoods"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20zM9 4v13.500M15 6.500V20"/></svg>Bairros</button><button type="button" id="t-perto" aria-expanded="false" aria-controls="m-perto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500"/></svg>Perto de mim</button></div>
   <div><button type="button" id="t-pts" aria-expanded="true" aria-controls="m-pts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-5 7-8.300 7-11.500a7 7 0 1 0-14 0C5 12.700 7.500 16 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Locais</button><button type="button" id="t-rots" aria-expanded="false" aria-controls="m-rots"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="18.500" r="2.500"/><circle cx="18.500" cy="5.500" r="2.500"/><path d="M8 18.500h8a3.300 3.300 0 0 0 0-6.500H8a3.300 3.300 0 0 1 0-6.500h8"/></svg>Roteiros</button></div>
  </nav>
+ <dialog id="dcred" aria-labelledby="h-cred"><div>
+  <button class="x" type="button" aria-label="Fechar créditos" title="Fechar créditos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="h-cred">Créditos</h2>
+  <dl><dt>Mapa base</dt><dd>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></dd>
+  <dt>Ruas e rios</dt><dd><a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a></dd>
+  <dt>Bairros e distritos</dt><dd>IBGE 2022</dd>
+  <dt>Limite municipal</dt><dd>IBGE 2024, via <a href="https://github.com/ipeaGIT/geobr" target="_blank" rel="noopener">geobr</a></dd>
+  <dt>Roteiros Geo-Turísticos</dt><dd>GGEOTUR/UFPA, mapa de Thayse Azevedo Moreira</dd>
+  <dt>Fotos</dt><dd>Autor e licença aparecem na ficha de cada local</dd></dl>
+ </div></dialog>
  <div id="load">Carregando mapa… <span id="pct"></span></div>
 </main>
 <script src="leaflet.js"></script>
@@ -713,8 +723,9 @@ const css=()=>{const p=document.createElement('i');document.body.appendChild(p);
 let C=css();
 const map=L.map('map',{zoomControl:false,preferCanvas:true,maxZoom:19,zoomSnap:.25,attributionControl:false,maxBoundsViscosity:1});
 // créditos: versão curta sempre à vista, completa num toque
-const cred=L.control({position:'bottomright'});cred.onAdd=()=>{const d=L.DomUtil.create('div','cred');let ab=false;L.DomEvent.disableClickPropagation(d);
- const pinta=()=>{d.innerHTML=`<span>${ab?'Bairros e distritos: IBGE 2022 · Limite municipal: IBGE 2024, via <a href="https://github.com/ipeaGIT/geobr">geobr</a> · Roteiros Geo-Turísticos: GGEOTUR/UFPA, mapa de Thayse Azevedo Moreira · Ruas e rios: <a href="https://overturemaps.org">Overture Maps</a> · © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>':'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · IBGE · Overture Maps<i> · GGEOTUR/UFPA</i>'}</span><button type="button" aria-expanded="${ab}">${ab?'Fechar':'Créditos'}</button>`;d.lastChild.onclick=()=>{ab=!ab;pinta();d.lastChild.focus()}};pinta();return d};cred.addTo(map);
+const cred=L.control({position:'bottomright'});cred.onAdd=()=>{const d=L.DomUtil.create('div','cred');L.DomEvent.disableClickPropagation(d);
+ d.innerHTML='<span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · IBGE · Overture Maps<i> · GGEOTUR/UFPA</i></span><button type="button" aria-haspopup="dialog">Créditos</button>';d.lastChild.onclick=()=>$('dcred').showModal();return d};cred.addTo(map);
+$('dcred').onclick=e=>{if(e.target===e.currentTarget||e.target.closest('.x'))e.currentTarget.close()};
 const R=L.canvas({padding:.3});
 const L_={},state={sel:null};let ITEMS=[];
 const W=z=>Math.max(.4,(z-11.5)*0.8);
