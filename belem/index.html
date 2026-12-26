@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4a1440">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 328 locais em dezenove categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels, chegada e transporte e apoio ao turista. Os dois menus podem ser ocultados. Um campo de busca encontra locais, categorias, bairros, ilhas e roteiros. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual inspirado na cidade, com cores do açaí e da manga, azulejos e os prédios históricos no topo, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o de Locais lista 328 locais em dezenove categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels, chegada e transporte e apoio ao turista. Os menus Bairros, Perto de mim, Locais e Roteiros ficam em botões fixos na tela. Um campo de busca encontra locais, categorias, bairros, ilhas e roteiros. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual inspirado na cidade, com cores do açaí e da manga, azulejos e os prédios históricos no topo, em modo claro ou escuro.">
 <style>@font-face{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(fontes/alfa-slab-one.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fontes/figtree.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -52,23 +52,20 @@ h1{position:relative;flex:1;margin:0;font:400 27px/1 var(--tit);letter-spacing:.
 main{position:relative;overflow:hidden;container-type:size}
 #map{height:calc(100% - var(--nav));background:var(--land)}
 #load{position:absolute;inset:0;display:grid;place-items:center;z-index:900;color:var(--soft);pointer-events:none}
-aside{--x:-1;position:absolute;z-index:1100;top:12px;bottom:12px;width:var(--w);display:flex;flex-direction:column;background:var(--panel);border-radius:16px;box-shadow:var(--sombra);transition:transform .36s var(--mola),visibility 0s;will-change:transform;touch-action:pan-y}
-#m-hoods{--w:var(--wl,272px);left:12px}#m-pts{--w:var(--wr,300px);--x:1;right:12px}
+aside{--x:-1;position:absolute;z-index:1080;top:66px;bottom:12px;width:var(--w);display:flex;flex-direction:column;background:var(--panel);border-radius:16px;box-shadow:var(--sombra);transition:transform .36s var(--mola),visibility 0s;will-change:transform;touch-action:pan-y}
+#m-hoods,#m-perto{--w:var(--wl,272px);left:12px}#m-pts,#m-rots{--w:var(--wr,300px);--x:1;right:12px}
 aside[inert]{transform:translateX(calc(var(--x)*(100% + 30px)));visibility:hidden;transition:transform .3s var(--mola),visibility 0s .3s}
 aside.arr,aside.arr *{transition:none!important;user-select:none;-webkit-user-select:none}
 .ph{display:flex;align-items:center;gap:4px;min-height:56px;padding:6px 6px 6px 18px;flex:none;touch-action:none;cursor:grab}.arr .ph{cursor:grabbing}
 h2{flex:1;margin:0;font:400 20px/1.2 var(--tit)}
-.tabs{flex:1;display:flex;margin-left:-8px;padding:3px;gap:3px;border-radius:13px;background:light-dark(#f3e8ef,#3a243a)}
-.tabs button{flex:1;min-height:38px;font-size:15px;font-weight:600;color:var(--soft)}
-.tabs button[aria-pressed=true]{background:var(--btn);color:#fff}
 .x{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--soft);border-radius:50%}
 .x svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.9}
 .lk{min-height:44px;padding:4px 10px;font-size:15px;font-weight:600;color:var(--act)}
-#f-todos{flex:none;margin:8px 12px 12px;background:var(--btn);color:#fff;border-radius:22px}#f-todos:disabled{display:none}
+.todos{flex:none;margin:8px 12px 12px;background:var(--btn);color:#fff;border-radius:22px}.todos:disabled{display:none}
 .sc{position:relative;flex:1;overflow-y:auto;padding:0 8px 14px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:light-dark(#d9c3d2,#5d4259) transparent;border-radius:0 0 16px 16px}
 /* alça lateral: muda a largura */
 .al{position:absolute;z-index:3;top:0;bottom:0;width:18px;cursor:ew-resize;touch-action:none;display:grid;place-items:center}
-#m-hoods .al{right:-9px}#m-pts .al{left:-9px}
+:is(#m-hoods,#m-perto) .al{right:-9px}:is(#m-pts,#m-rots) .al{left:-9px}
 .al::after{content:"";width:5px;height:44px;border-radius:3px;background:light-dark(#b795ae,#8a6884);transition:height .2s var(--mola),background .2s}
 .al:hover::after,.arr .al::after,.al:focus-visible::after{height:84px;background:var(--manga)}.al:focus-visible{outline:0}
 .gh{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 44px;border-radius:10px;background:var(--panel)}
@@ -79,16 +76,20 @@ aside ul{list-style:none;margin:0 0 0 23px;padding:0 0 8px 13px;border-left:2px 
 #qr{list-style:none}
 .it{width:100%;min-height:40px;padding:6px 10px;text-align:left;line-height:1.25;font-size:15px}
 .it[aria-pressed=true]{background:var(--sel);font-weight:600}
-@media(hover:hover){.gb:hover,.tg:hover,.it:not([aria-pressed=true]):hover,.lk:hover,.x:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}#f-todos:hover{background:var(--bar2)}.hm:hover,#modo:hover{background:var(--bar2)}}
+@media(hover:hover){.gb:hover,.tg:hover,.it:not([aria-pressed=true]):hover,.lk:hover,.x:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}.todos:hover{background:var(--bar2)}.hm:hover,#modo:hover{background:var(--bar2)}}
 #rots h3{margin:0;padding:12px 10px 4px;font-size:14px;font-weight:600;color:var(--soft)}
 #info,#rinfo{margin:0;padding:2px 10px 12px;font-size:14px;line-height:1.45;color:var(--soft)}
 #g-c-sv{margin-left:0;padding-left:0;border:0}#g-c-sv li.sh{padding:10px 10px 4px 50px;font-size:14px;font-weight:600;color:var(--soft)}#g-c-sv .it{display:flex;align-items:center;gap:12px;padding-left:10px}#g-c-sv .it>i{flex:none;width:28px}#g-c-sv .it>i svg{display:block;width:28px;height:6px;stroke:var(--sv);stroke-width:4;stroke-dasharray:.1 7.500}#g-c-sv small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
-/* botões que reabrem os menus */
-nav button{position:absolute;z-index:1090;top:12px;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 14px;border-radius:23px;background:var(--btn);color:#fff;font-weight:600;box-shadow:var(--sombra);transition:transform .3s var(--mola),opacity .2s}
+/* botões dos menus: sempre na tela; o menu aberto fica em destaque */
+nav div{position:absolute;z-index:1090;top:12px;left:12px;display:flex;gap:6px}nav div+div{left:auto;right:12px}
+nav button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:22px;background:var(--btn);color:#fff;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:var(--sombra);transition:background .2s,color .2s}
+nav button[aria-expanded=true]{background:var(--manga);color:#2b1027}
 nav button:focus-visible{outline-color:var(--manga)}
 nav svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8}
-#t-hoods{left:12px}#t-pts{right:12px}#t-rt{display:none}
-@media(min-width:701px){nav button[aria-expanded=true]{opacity:0;visibility:hidden;transform:scale(.9)}main:has(#m-pts[inert]) .leaflet-top.leaflet-right{top:58px}main:has(#m-hoods[inert]) #sc{top:70px}}
+@media(min-width:701px){main:has(#m-pts[inert]):has(#m-rots[inert]) .leaflet-top.leaflet-right{top:54px}main:has(#m-hoods[inert]):has(#m-perto[inert]) #sc{top:66px}}
+#perto{padding:0 18px 16px;font-size:15px}#perto p{margin:0 0 10px;color:var(--soft);line-height:1.45}#perto p[role=alert]{color:var(--ink)}
+#perto ol{list-style:none;margin:0 -8px;padding:0}#perto li button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:5px 8px;text-align:left;font-weight:600;line-height:1.25}#perto li i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc)}#perto li svg{width:17px;height:17px;stroke:#fff;stroke-width:1.6}#perto li span{flex:1}#perto li small{flex:none;font-size:14px;font-weight:500;color:var(--soft)}
+#eu{width:100%;min-height:44px;margin:0 0 14px;border-radius:22px;background:var(--btn);color:#fff;font-weight:600}#eu:disabled{opacity:.65}#eu.de{background:none;color:var(--act);margin:6px 0 0}
 main:has(.cred [aria-expanded=true]) .leaflet-bottom.leaflet-left{visibility:hidden}
 /* controles do mapa */
 .leaflet-container{font-family:var(--ui);background:var(--land)}
@@ -100,9 +101,8 @@ main:has(.cred [aria-expanded=true]) .leaflet-bottom.leaflet-left{visibility:hid
 .leaflet-control-scale-line{text-shadow:none;background:color-mix(in srgb,var(--panel) 85%,transparent);color:var(--ink);border-color:var(--ink);font:600 12px var(--ui)}
 .leaflet-touch .leaflet-bar,.leaflet-bar{border:0;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
 .leaflet-touch .leaflet-bar a,.leaflet-bar a{background:var(--panel);color:var(--ink);border-color:var(--line);width:44px;height:44px;line-height:44px}
-#eu.busy svg{animation:gira 1s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#eu.busy svg{animation:none;opacity:.5}}.eu{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 7px #1a73e83d,0 1px 5px #0006}
-#sc li button small{color:var(--soft);font-size:14px}
-#eu,#grade{display:grid;place-items:center;width:44px;height:44px;border-radius:22px;background:var(--panel)}#eu svg,#grade svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8}#grade[aria-pressed=true]{background:var(--manga);color:#2b1027}
+.eu{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 7px #1a73e83d,0 1px 5px #0006}
+#grade{display:grid;place-items:center;width:44px;height:44px;border-radius:22px;background:var(--panel)}#grade svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8}#grade[aria-pressed=true]{background:var(--manga);color:#2b1027}
 .leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--sel);color:var(--ink)}
 .leaflet-container .cred{display:flex;align-items:flex-start;gap:8px;max-width:calc(100cqw - var(--il) - var(--ir) - 8px);margin:0;padding:0 8px;font-size:12px;line-height:1.5;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--soft);border-radius:8px 0 0 0}@container (max-width:900px){.leaflet-bottom.leaflet-left{bottom:26px}}
 .cred i{font-style:normal}.cred a{color:var(--ink)}.cred span{padding:4px 0}.cred button{flex:none;min-height:26px;padding:0 4px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
@@ -141,10 +141,11 @@ main:has(.cred [aria-expanded=true]) .leaflet-bottom.leaflet-left{visibility:hid
  #busca{position:absolute;top:70px;left:10px;width:calc(100% - 20px)}.bx{height:46px;box-shadow:var(--sombra)}#qr{max-height:min(360px,calc(100dvh - 190px))}
  .cred i{display:none}.leaflet-top.leaflet-right{top:58px}.rose svg{width:60px;height:60px}
  nav{position:absolute;z-index:1150;inset:auto 0 0;display:flex;height:var(--nav);padding:0 8px env(safe-area-inset-bottom,0px);background:var(--panel);box-shadow:0 -1px 0 var(--line)}
- nav button,#t-rt{position:static;flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;height:60px;padding:0;background:none;box-shadow:none;color:var(--soft);font-size:13px;line-height:1.1;border-radius:0}
+ nav div,nav div+div{display:contents}
+ nav button{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;height:60px;padding:0;background:none;box-shadow:none;color:var(--soft);font-size:13px;line-height:1.1;border-radius:0}
  nav svg{width:44px;height:26px;padding:3px 11px;border-radius:13px;transition:background .2s}
- nav button[aria-expanded=true]{color:var(--ink)}nav button[aria-expanded=true] svg{background:var(--manga);color:#2b1027}
- aside,#m-hoods,#m-pts{left:0;right:0;top:auto;bottom:var(--nav);width:auto;height:var(--h,50%);border-radius:18px 18px 0 0;touch-action:none}
+ nav button[aria-expanded=true]{color:var(--ink);background:none}nav button[aria-expanded=true] svg{background:var(--manga);color:#2b1027}
+ aside:is(#m-hoods,#m-perto,#m-pts,#m-rots){left:0;right:0;top:auto;bottom:var(--nav);width:auto;height:var(--h,50%);border-radius:18px 18px 0 0;touch-action:none}
  aside[inert]{transform:translateY(calc(100% + 80px))}
  .ph{position:relative;min-height:66px;padding-top:16px}.ph::before{content:"";position:absolute;top:7px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:light-dark(#d9c3d2,#6b4d66)}
  .al{display:none}.sc{border-radius:0;touch-action:pan-y}
@@ -175,15 +176,23 @@ main:has(.cred [aria-expanded=true]) .leaflet-bottom.leaflet-left{visibility:hid
   <div class="ph"><h2 id="h-hoods">Bairros</h2><button class="lk" type="button" id="all">Ver tudo</button><button class="x" type="button" id="x-hoods" aria-label="Ocultar bairros" title="Ocultar bairros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="sc" id="list"></div><div class="al" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largura do menu de bairros" title="Arraste para mudar a largura"></div>
  </aside>
- <aside id="m-pts" aria-label="Locais e roteiros">
-  <div class="ph"><div class="tabs"><button type="button" id="t-loc" aria-pressed="true">Locais</button><button type="button" id="t-rot" aria-pressed="false">Roteiros</button></div><button class="x" type="button" id="x-pts" aria-label="Ocultar locais" title="Ocultar locais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="sc" id="cats"></div><div class="sc" id="rots" hidden></div>
-  <button class="lk" type="button" id="f-todos">Mostrar todos</button><div class="al" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largura do menu de locais" title="Arraste para mudar a largura"></div>
+ <aside id="m-perto" aria-labelledby="h-perto" inert>
+  <div class="ph"><h2 id="h-perto">Perto de mim</h2><button class="x" type="button" id="x-perto" aria-label="Ocultar perto de mim" title="Ocultar perto de mim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sc" id="perto" aria-live="polite"></div><div class="al" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largura do menu perto de mim" title="Arraste para mudar a largura"></div>
+ </aside>
+ <aside id="m-pts" aria-labelledby="h-pts">
+  <div class="ph"><h2 id="h-pts">Locais</h2><button class="x" type="button" id="x-pts" aria-label="Ocultar locais" title="Ocultar locais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sc" id="cats"></div>
+  <button class="lk todos" type="button">Mostrar todos</button><div class="al" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largura do menu de locais" title="Arraste para mudar a largura"></div>
+ </aside>
+ <aside id="m-rots" aria-labelledby="h-rots" inert>
+  <div class="ph"><h2 id="h-rots">Roteiros</h2><button class="x" type="button" id="x-rots" aria-label="Ocultar roteiros" title="Ocultar roteiros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sc" id="rots"></div>
+  <button class="lk todos" type="button">Mostrar todos</button><div class="al" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largura do menu de roteiros" title="Arraste para mudar a largura"></div>
  </aside>
  <nav aria-label="Menus">
-  <button type="button" id="t-hoods" aria-expanded="true" aria-controls="m-hoods"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20zM9 4v13.500M15 6.500V20"/></svg>Bairros</button>
-  <button type="button" id="t-pts" aria-expanded="true" aria-controls="m-pts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-5 7-8.300 7-11.500a7 7 0 1 0-14 0C5 12.700 7.500 16 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Locais</button>
-  <button type="button" id="t-rt" aria-expanded="false" aria-controls="m-pts"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="18.500" r="2.500"/><circle cx="18.500" cy="5.500" r="2.500"/><path d="M8 18.500h8a3.300 3.300 0 0 0 0-6.500H8a3.300 3.300 0 0 1 0-6.500h8"/></svg>Roteiros</button>
+  <div><button type="button" id="t-hoods" aria-expanded="true" aria-controls="m-hoods"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20zM9 4v13.500M15 6.500V20"/></svg>Bairros</button><button type="button" id="t-perto" aria-expanded="false" aria-controls="m-perto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500"/></svg>Perto de mim</button></div>
+  <div><button type="button" id="t-pts" aria-expanded="true" aria-controls="m-pts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-5 7-8.300 7-11.500a7 7 0 1 0-14 0C5 12.700 7.500 16 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Locais</button><button type="button" id="t-rots" aria-expanded="false" aria-controls="m-rots"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="18.500" r="2.500"/><circle cx="18.500" cy="5.500" r="2.500"/><path d="M8 18.500h8a3.300 3.300 0 0 0 0-6.500H8a3.300 3.300 0 0 1 0-6.500h8"/></svg>Roteiros</button></div>
  </nav>
  <div id="load">Carregando mapa… <span id="pct"></span></div>
 </main>
@@ -712,7 +721,7 @@ const W=z=>Math.max(.4,(z-11.5)*0.8);
 const rankW=[4,3.2,2.6,2,1.3,1,.6,.7];
 const lab=(ll,cls,t,extra='')=>L.marker(ll,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="${cls}" ${extra}>${esc(t)}</div>`,iconSize:[0,0]})}).addTo(map);
 
-// grupo que abre e fecha, usado nos dois menus
+// grupo que abre e fecha, usado nos menus
 const grp=(id,n,c,i,lis)=>`<section style="--pc:${c}"><div class="gh"><button class="gb" type="button" id="b-${id}" aria-pressed="false">${i}${esc(n)}</button><button class="tg" type="button" data-g="${id}" aria-expanded="false" aria-controls="g-${id}" aria-label="Lista de ${esc(n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></div><ul id="g-${id}" hidden>${lis}</ul></section>`;
 const opn=(id,on,anima)=>{const u=$('g-'+id);document.querySelector(`[data-g="${id}"]`).setAttribute('aria-expanded',on);
  if(u.an){u.an.onfinish=null;u.an.cancel();u.an=null}else if(u.hidden===!on)return;
@@ -725,7 +734,9 @@ const wire=id=>$(id).querySelectorAll('.tg').forEach(b=>b.onclick=()=>opn(b.data
 // menus flutuantes: dois no computador, um por vez em tela estreita. O mapa não muda de tamanho; "ins" guarda o que os menus cobrem
 const small=matchMedia('(max-width:700px)'),mid=matchMedia('(max-width:1080px)'),calmo=matchMedia('(prefers-reduced-motion: reduce)');
 const casa=document.querySelector('main'),aberto=m=>!$('m-'+m).inert,LARG={hoods:['--wl',272],pts:['--wr',300]};
-const ins=()=>small.matches?{l:0,r:0,b:['hoods','pts'].some(aberto)?state.fh||0:0}:{l:aberto('hoods')?$('m-hoods').offsetWidth+12:0,r:aberto('pts')?$('m-pts').offsetWidth+12:0,b:0};
+// quatro menus, dois de cada lado; cada lado mostra um por vez e guarda uma largura só
+const LADO={hoods:1,perto:1,pts:-1,rots:-1},MENUS=Object.keys(LADO),lg=m=>LADO[m]>0?'hoods':'pts',noLado=v=>MENUS.find(m=>LADO[m]===v&&aberto(m));
+const ins=()=>{const w=v=>{const m=noLado(v);return m?$('m-'+m).offsetWidth+12:0};return small.matches?{l:0,r:0,b:MENUS.some(aberto)?state.fh||0:0}:{l:w(1),r:w(-1),b:0}};
 const vis=()=>{const i=ins(),s=map.getSize();return L.latLngBounds(map.containerPointToLatLng([i.l,s.y-i.b]),map.containerPointToLatLng([s.x-i.r,0]))};
 // centro do mapa que deixa o ponto no meio da área livre
 const centro=(ll,z,sobe=0)=>{const i=ins();return map.unproject(map.project(ll,z).add([(i.r-i.l)/2,(i.b-sobe)/2]),z)};
@@ -741,32 +752,31 @@ function fly(bx,pad,card){const i=ins(),m=map.getSize(),a=[i.l+pad,pad+(small.ma
  const o={paddingTopLeft:a,paddingBottomRight:b};if(calmo.matches){map.fitBounds(bx,{...o,animate:false});return}
  state.fly=null;map.stop();state.fly=[bx,o];map.flyToBounds(bx,{...o,duration:.8})}
 map.on('moveend',()=>{state.fly=null});
-function resz(){const f=state.fly,a=map.getSize();map.invalidateSize({animate:false,pan:!f});if(f&&!map.getSize().equals(a)){state.fly=null;map.stop();map.fitBounds(f[0],{...f[1],animate:false})}if(small.matches)for(const m of['hoods','pts'])if(aberto(m))folha(m,state.cheia,true);ajusta()}
-function menu(m,on){const p=$('m-'+m);if(on)for(const k of['hoods','pts'])if(k!==m&&mid.matches&&aberto(k))menu(k,false);p.style.transform='';p.inert=!on;if(on&&small.matches)folha(m,false,true);marcaNav();ajusta()}
-function marcaNav(){const r=!$('rots').hidden,p=aberto('pts');$('t-hoods').setAttribute('aria-expanded',aberto('hoods'));$('t-pts').setAttribute('aria-expanded',p&&!(small.matches&&r));$('t-rt').setAttribute('aria-expanded',p&&r)}
-const shutSmall=()=>{if(small.matches)for(const m of['hoods','pts'])if(aberto(m))menu(m,false)};
-$('t-hoods').onclick=()=>menu('hoods',!aberto('hoods'));
-$('t-pts').onclick=()=>{const f=small.matches&&aberto('pts')&&!$('rots').hidden;if(small.matches)abreRot(false);menu('pts',f||!aberto('pts'))};
-$('t-rt').onclick=()=>{const f=aberto('pts')&&$('rots').hidden;abreRot(true);menu('pts',f||!aberto('pts'))};
-for(const m of['hoods','pts'])$('x-'+m).onclick=()=>{menu(m,false);$('t-'+m).focus()};
+function resz(){const f=state.fly,a=map.getSize();map.invalidateSize({animate:false,pan:!f});if(f&&!map.getSize().equals(a)){state.fly=null;map.stop();map.fitBounds(f[0],{...f[1],animate:false})}if(small.matches)for(const m of MENUS)if(aberto(m))folha(m,state.cheia,true);ajusta()}
+function menu(m,on){const p=$('m-'+m);if(on)for(const k of MENUS)if(k!==m&&(mid.matches||LADO[k]===LADO[m])&&aberto(k))menu(k,false);p.style.transform='';p.inert=!on;if(on&&small.matches)folha(m,false,true);marcaNav();ajusta()}
+function marcaNav(){for(const m of MENUS)$('t-'+m).setAttribute('aria-expanded',aberto(m))}
+const shutSmall=()=>{if(small.matches)for(const m of MENUS)if(aberto(m))menu(m,false)};
+for(const m of MENUS)$('t-'+m).onclick=()=>{const on=!aberto(m);menu(m,on);if(on&&m==='perto'&&!state.me)achaEu()};
+for(const m of MENUS)$('x-'+m).onclick=()=>{menu(m,false);$('t-'+m).focus()};
 // celular: a folha para em meia altura ou quase cheia. A altura só muda parada; no arrasto, só a posição
 const altura=ch=>{const h=map.getSize().y;return Math.round(ch?h-60:Math.min(h-60,Math.max(300,h*.56)))};
 function folha(m,ch,ja){const p=$('m-'+m),h=altura(ch);state.cheia=ch;state.fh=h;clearTimeout(p.tt);
  const fim=()=>{p.style.transition='none';p.style.setProperty('--h',h+'px');p.style.transform='';p.offsetHeight;p.style.transition='';};
  if(ja){p.style.setProperty('--h',h+'px');return}
  p.style.transform=`translateY(${altura(true)-h}px)`;p.tt=setTimeout(fim,calmo.matches?0:370);ajusta()}
-const LG='mapa-belem-larguras';try{const g=JSON.parse(localStorage.getItem(LG))||{};for(const m in LARG)if(g[m]>=230&&g[m]<=460){LARG[m][1]=g[m];casa.style.setProperty(LARG[m][0],g[m]+'px')}}catch(e){}
+const MIN={hoods:264,pts:236}; // largura dos dois botões de cada lado
+const LG='mapa-belem-larguras';try{const g=JSON.parse(localStorage.getItem(LG))||{};for(const m in LARG)if(g[m]>=MIN[m]&&g[m]<=460){LARG[m][1]=g[m];casa.style.setProperty(LARG[m][0],g[m]+'px')}}catch(e){}
 const guarda=(m,w)=>{LARG[m][1]=w;casa.style.setProperty(LARG[m][0],w+'px');try{localStorage.setItem(LG,JSON.stringify({hoods:LARG.hoods[1],pts:LARG.pts[1]}))}catch(e){}};
-for(const m of['hoods','pts']){const p=$('m-'+m),ph=p.querySelector('.ph'),al=p.querySelector('.al'),lado=m==='hoods'?1:-1;let g=null,raf=0;
+for(const m of MENUS){const p=$('m-'+m),ph=p.querySelector('.ph'),al=p.querySelector('.al'),lado=LADO[m];let g=null,raf=0;
  const pinta=()=>{raf=0;if(!g)return;
-  if(g.t==='larg'){const w=g.w0+g.d*lado,v=w<230?230-(230-w)*.35:w>460?460+(w-460)*.2:w;casa.style.setProperty(LARG[m][0],Math.round(v)+'px');casa.style.setProperty(m==='hoods'?'--il':'--ir',Math.round(v)+12+'px');g.w=w}
+  if(g.t==='larg'){const w=g.w0+g.d*lado,mn=MIN[lg(m)],v=w<mn?mn-(mn-w)*.35:w>460?460+(w-460)*.2:w;casa.style.setProperty(LARG[lg(m)][0],Math.round(v)+'px');casa.style.setProperty(lado>0?'--il':'--ir',Math.round(v)+12+'px');g.w=w}
   else if(g.t==='lado')p.style.transform=`translateX(${g.d*lado<0?g.d:g.d*.12}px)`;
   else{const y=g.y0+g.d;p.style.transform=`translateY(${y<0?y*.15:y}px)`;g.y=y}};
  const ini=(t,v)=>{clearTimeout(p.tt);g={t,v0:v,d:0,h:[[performance.now(),v]]};p.classList.add('arr');
   if(t==='larg')g.w0=g.w=p.offsetWidth;if(t==='folha'){const H=altura(true);g.y0=g.y=H-p.offsetHeight+new DOMMatrix(getComputedStyle(p).transform).m42;p.style.setProperty('--h',H+'px');pinta()}};
  const move=v=>{g.d=v-g.v0;g.h.push([performance.now(),v]);if(g.h.length>6)g.h.shift();if(!raf)raf=requestAnimationFrame(pinta)};
  const solta=()=>{if(!g)return;if(raf){cancelAnimationFrame(raf);pinta()}const q=g,[t0,v0]=q.h[0],[t1,v1]=q.h.at(-1),vel=t1>t0&&performance.now()-t1<80?(v1-v0)/(t1-t0):0;g=null;p.offsetWidth;p.classList.remove('arr');
-  if(q.t==='larg'){if(q.w<170){guarda(m,LARG[m][1]);menu(m,false)}else guarda(m,Math.round(Math.min(460,Math.max(230,q.w))));ajusta()}
+  if(q.t==='larg'){if(q.w<170){guarda(lg(m),LARG[lg(m)][1]);menu(m,false)}else guarda(lg(m),Math.round(Math.min(460,Math.max(MIN[lg(m)],q.w))));ajusta()}
   else if(q.t==='lado'){if((q.d+vel*180)*lado<-p.offsetWidth*.35)menu(m,false);else p.style.transform=''}
   else{const H=altura(true),alvo=q.y+vel*200,op=[0,H-altura(false),H],k=op.reduce((a,o,i)=>Math.abs(o-alvo)<Math.abs(op[a]-alvo)?i:a,0);if(k===2)menu(m,false);else folha(m,k===0)}};
  // só vira arrasto depois de 5 px, então os botões do topo do menu continuam clicáveis
@@ -775,15 +785,15 @@ for(const m of['hoods','pts']){const p=$('m-'+m),ph=p.querySelector('.ph'),al=p.
   e.addEventListener('pointermove',v=>{const t=small.matches?'folha':e===al?'larg':'lado',c=t==='folha'?v.clientY:v.clientX;if(g&&e.hasPointerCapture(v.pointerId)){move(c);return}
    if(!d0||d0[2]!==v.pointerId)return;if(!v.buttons){d0=null;return}const i=t==='folha'?1:0;if(Math.abs(c-d0[i])<5)return;e.setPointerCapture(v.pointerId);ini(t,d0[i]);move(c);d0=null});
   for(const k of['pointerup','pointercancel'])e.addEventListener(k,()=>{d0=null;solta()})}
- al.onkeydown=v=>{const d=v.key==='ArrowRight'?16:v.key==='ArrowLeft'?-16:0;if(!d)return;v.preventDefault();guarda(m,Math.min(460,Math.max(230,LARG[m][1]+d*lado)));ajusta()};
- al.ondblclick=()=>{guarda(m,m==='hoods'?272:300);ajusta()};
+ al.onkeydown=v=>{const d=v.key==='ArrowRight'?16:v.key==='ArrowLeft'?-16:0;if(!d)return;v.preventDefault();guarda(lg(m),Math.min(460,Math.max(MIN[lg(m)],LARG[lg(m)][1]+d*lado)));ajusta()};
+ al.ondblclick=()=>{guarda(lg(m),lado>0?272:300);ajusta()};
  // arrastar a lista: em meia altura move a folha; cheia, rola a lista; no topo, puxar para baixo desce a folha
  p.addEventListener('touchstart',v=>{const s=v.target.closest('.sc');g||(p.tq=s&&small.matches&&v.touches.length===1?{s,y:v.touches[0].clientY,x:v.touches[0].clientX,on:0}:null)},{passive:true});
  p.addEventListener('touchmove',v=>{const q=p.tq;if(!q)return;const y=v.touches[0].clientY;if(!q.on){const d=y-q.y;if(Math.abs(d)<3)return;if(q.s.scrollTop>0&&(state.cheia||d>0)||state.cheia&&d<0){p.tq=null;return}q.on=1;ini('folha',y)}v.preventDefault();move(y)},{passive:false});
  for(const e of['touchend','touchcancel'])p.addEventListener(e,()=>{if(p.tq&&p.tq.on)solta();p.tq=null})}
 if(mid.matches){$('m-hoods').inert=true;if(small.matches)$('m-pts').inert=true}marcaNav();ajusta();
-mid.addEventListener('change',()=>{if(mid.matches&&aberto('pts'))menu('hoods',false);ajusta()});
-small.addEventListener('change',()=>{for(const m of['hoods','pts']){$('m-'+m).style.transform='';if(small.matches&&aberto(m))folha(m,false,true)}marcaNav();ajusta()});
+mid.addEventListener('change',()=>{const d=noLado(-1),e=noLado(1);if(mid.matches&&d&&e)menu(e,false);ajusta()});
+small.addEventListener('change',()=>{for(const m of MENUS){$('m-'+m).style.transform='';if(small.matches&&aberto(m))folha(m,false,true)}marcaNav();ajusta()});
 map.setView(centro([-1.44,-48.47],13),13,{animate:false});
 
 function draw(d){
@@ -882,18 +892,17 @@ function drawPts(){
  wire('cats');
  for(const v of SERV)$('b-'+v.id).onclick=()=>{const o=state.sv===v?null:v;if(o)shutSmall();goServ(o)};
  for(const p of PTS)if(!p.o)$('b-'+p.id).onclick=()=>{shutSmall();goPt(p)};
- $('f-todos').onclick=()=>{goRot(null);goServ(null);for(const k of HL)opn('c-'+k,false);HL.clear();markHL()};
+ document.querySelectorAll('.todos').forEach(b=>b.onclick=limpa);
  for(const k of[...Object.keys(CATS),'sv'])$('b-c-'+k).onclick=()=>{const on=!HL.has(k);if(state.rt)goRot(null);if(state.sv)goServ(null);on?HL.add(k):HL.delete(k);opn('c-'+k,on,true);markHL()};
  $('rots').innerHTML=ROT.map((r,i)=>(i?r.k&&!ROT[i-1].k?'<h3>Cortejos e procissões</h3>':'':'<h3>Roteiros Geo-Turísticos</h3>')+grp(r.id,r.n,`var(--r${i})`,'<i class="ln"></i>',r.s.map(n=>`<li><button class="it" type="button" data-p="ponto-${slug(n)}" aria-pressed="false">${esc(n)}</button></li>`).join(''))).join('');
  wire('rots');
  for(const r of ROT){r.P=new Set(r.s);r.l=[0,1].map(()=>L.polyline(r.g,{renderer:R,interactive:false,lineCap:'round',lineJoin:'round'}));$('b-'+r.id).onclick=()=>{const v=state.rt===r?null:r;if(v)shutSmall();goRot(v)}}
  $('rots').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{shutSmall();goPt(PTS.find(p=>p.id===b.dataset.p))});
- $('t-rot').onclick=()=>abreRot(true);$('t-loc').onclick=()=>abreRot(false);
  markHL();
  sizePts();
 }
 // roteiros: um por vez; desenha o caminho e deixa em destaque só as paradas
-function abreRot(on){$('rots').hidden=!on;$('cats').hidden=on;$('t-rot').setAttribute('aria-pressed',on);$('t-loc').setAttribute('aria-pressed',!on);marcaNav()}
+function abreRot(on){const a=on?'pts':'rots';if(!small.matches&&aberto(a))menu(on?'rots':'pts',true)}
 const rinfo=document.createElement('p');rinfo.id='rinfo';rinfo.setAttribute('aria-live','polite');
 function goRot(r){const a=state.rt;if(a===r)return;if(r&&state.sv)goServ(null);
  if(a){a.l.forEach(l=>l.remove());$('b-'+a.id).setAttribute('aria-pressed',false);opn(a.id,false);rinfo.remove()}
@@ -902,7 +911,7 @@ function goRot(r){const a=state.rt;if(a===r)return;if(r&&state.sv)goServ(null);
  const h=r?'#'+r.id:state.sel?'#'+state.sel:'';if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search);
  markHL();style()}
 // serviços: um por vez; a ficha fica sobre o mapa e o trajeto, quando publicado, sai em linha pontilhada
-function goServ(v){const a=state.sv;if(a===v)return;if(v){fechaEu();if(state.rt)goRot(null)}
+function goServ(v){const a=state.sv;if(a===v)return;if(v&&state.rt)goRot(null);
  if(a){if(a.ln)a.ln.forEach(l=>l.remove());$('b-'+a.id).setAttribute('aria-pressed',false);$('sc').hidden=true}
  state.sv=v;map.closePopup();map.setMaxBounds(limites());
  if(v){for(const k of HL)if(k!=='sv')opn('c-'+k,false);HL.clear();if(v.ln)v.ln.forEach(l=>l.addTo(map));abreRot(false);opn('c-sv',true);const b=$('b-'+v.id);b.setAttribute('aria-pressed',true);ver(b);
@@ -913,27 +922,28 @@ function goServ(v){const a=state.sv;if(a===v)return;if(v){fechaEu();if(state.rt)
  const h=v?'#'+v.id:state.sel?'#'+state.sel:'';if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search);
  markHL();style()}
 // perto de mim: a posição fica só no navegador; a lista respeita a categoria ou o roteiro em destaque
-let euM=null;
+let euM=null,euB=false;
 const km=d=>d<1000?Math.max(10,Math.round(d/10)*10)+' m':(d/1000).toFixed(1).replace('.',',')+' km';
-function fechaEu(){if(euM)euM.remove();euM=null;if(state.me){state.me=null;$('sc').hidden=true}}
-function cartaoEu(h){$('sc').innerHTML=`<button class="x" type="button" aria-label="Fechar" title="Fechar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h3 id="sct">Perto de mim</h3>${h}`;$('sc').hidden=false;$('sc').firstChild.onclick=fechaEu}
-function listaEu(){const q=PTS.filter(p=>lit(p)&&!some(p)).map(p=>[map.distance(state.me.ll,p.p),p]).sort((a,b)=>a[0]-b[0]).slice(0,8);
- cartaoEu(`<p class="sm">Distância em linha reta.${state.me.ac>150?` Sua posição pode variar cerca de ${km(state.me.ac)}.`:''} Escolha uma categoria no menu para filtrar.</p><ol>${q.map(([d,p])=>`<li><button type="button" data-i="${p.id}">${esc(p.n)} <small>${km(d)}</small></button></li>`).join('')}</ol>`);
- $('sc').querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>goPt(PTS.find(p=>p.id===e.dataset.i)));return q}
-function achaEu(){const b=$('eu');if(b.classList.contains('busy'))return;
- const erro=t=>{b.classList.remove('busy');if(state.sv)goServ(null);fechaEu();state.me={};cartaoEu(`<p role="alert">${t}</p>`)};
+function listaEu(aviso){const e=state.me,nome=state.rt?'do roteiro '+state.rt.n:state.sv&&(state.sv.P.size||state.sv.l)?'do serviço '+state.sv.n:[...HL].map(k=>k==='sv'?'Serviços':CATS[k][0]).join(', '),
+  q=e?PTS.filter(p=>lit(p)&&!some(p)).map(p=>[map.distance(e.ll,p.p),p]).sort((a,b)=>a[0]-b[0]).slice(0,10):[];
+ $('perto').innerHTML=(aviso?`<p role="alert">${aviso}</p>`:'')+(e?`<p>${nome?`Só ${esc(nome)}. `:''}Distância em linha reta.${e.ac>150?` Sua posição pode variar cerca de ${km(e.ac)}.`:''}</p><ol>${q.map(([d,p])=>`<li><button type="button" data-i="${p.id}"><i style="--pc:var(--p-${p.c})">${ico(p.c,p.k)}</i><span>${esc(p.n)}</span><small>${km(d)}</small></button></li>`).join('')}</ol>`:aviso||euB?'':'<p>Veja os locais mais próximos de você. Sua posição fica só neste aparelho.</p>')
+  +`<button type="button" id="eu"${e?' class="de"':''}${euB?' disabled':''}>${euB?'Procurando sua posição…':e?'Atualizar minha posição':aviso?'Tentar de novo':'Usar minha localização'}</button>`;
+ $('eu').onclick=achaEu;$('perto').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{shutSmall();goPt(PTS.find(p=>p.id===b.dataset.i))});return q}
+function achaEu(){if(euB)return;
+ const erro=t=>{euB=false;if(euM)euM.remove();euM=state.me=null;listaEu(t)};
  if(!navigator.geolocation)return erro('Este navegador não informa a localização.');
- b.classList.add('busy');
+ euB=true;listaEu();
  navigator.geolocation.getCurrentPosition(g=>{const ll=L.latLng(g.coords.latitude,g.coords.longitude);
-  if(state.box&&!state.box.contains(ll))return erro('Você parece estar fora de Belém. Este botão só funciona dentro da cidade.');
-  b.classList.remove('busy');if(state.sv)goServ(null);fechaEu();shutSmall();map.closePopup();state.me={ll,ac:g.coords.accuracy};
+  if(state.box&&!state.box.contains(ll))return erro('Você parece estar fora de Belém. Esta lista só funciona dentro da cidade.');
+  euB=false;if(euM)euM.remove();state.me={ll,ac:g.coords.accuracy};
   euM=L.marker(ll,{interactive:false,keyboard:false,zIndexOffset:3000,icon:L.divIcon({className:'',html:'<div class="eu"></div>',iconSize:[0,0]})}).addTo(map);
-  fly(L.latLngBounds([ll,...listaEu().map(x=>x[1].p)]),50,true)},
+  const q=listaEu();if(aberto('perto')){map.closePopup();fly(L.latLngBounds([ll,...q.map(x=>x[1].p)]),50)}},
  e=>erro(e.code===1?'A localização está bloqueada. Libere o acesso nas permissões do navegador e tente de novo.':'Não foi possível achar sua localização. Verifique se ela está ligada no aparelho e tente de novo.'),{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}
 // tipos em destaque; vazio = todos
 const HL=new Set(),lit=p=>state.rt?state.rt.P.has(p.n):state.sv&&(state.sv.P.size||state.sv.l)?state.sv.P.has(p.n):!HL.size||HL.has(p.c)||HL.has('sv')&&SP.has(p.n);
 const some=p=>p.o&&!(state.rt&&state.rt.P.has(p.n));
-function markHL(){$('f-todos').disabled=!HL.size&&!state.rt&&!state.sv;for(const k of[...Object.keys(CATS),'sv'])$('b-c-'+k).setAttribute('aria-pressed',HL.has(k));for(const p of PTS){p.el.classList.toggle('dim',!lit(p));if(p.o)p.m.getElement().style.display=some(p)?'none':''}sizePts();if(state.me&&state.me.ll)listaEu()}
+function limpa(){goRot(null);goServ(null);for(const k of HL)opn('c-'+k,false);HL.clear();markHL()}
+function markHL(){const nd=!HL.size&&!state.rt&&!state.sv;document.querySelectorAll('.todos').forEach(b=>b.disabled=nd);for(const k of[...Object.keys(CATS),'sv'])$('b-c-'+k).setAttribute('aria-pressed',HL.has(k));for(const p of PTS){p.el.classList.toggle('dim',!lit(p));if(p.o)p.m.getElement().style.display=some(p)?'none':''}sizePts();listaEu()}
 function markPt(){for(const p of PTS){const on=p.id===state.pt;p.el.classList.toggle('on',on);if(!p.o)$('b-'+p.id).setAttribute('aria-pressed',on)}document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===state.pt))}
 function goPt(p){if(some(p)){const r=ROT.find(r=>r.s.includes(p.n));if(!r)return;goRot(r);map.stop();state.fly=null}const z=Math.max(map.getZoom(),17);map.closePopup();map.once('moveend',()=>p.m.openPopup());map.setView(centro(p.p,z,Math.min(FOTOS[p.n]?300:150,map.getSize().y*.45)),z,{animate:!calmo.matches})}
 // cada ponto fica no lugar exato em qualquer zoom; de longe eles se cobrem. Só quem divide o mesmo lugar (até 20 m) fica lado a lado, em volta dele
@@ -957,9 +967,9 @@ let IDX=[],RES=[],cur=-1;
 function indexar(){
  const add=(n,s,i,x,go,w)=>{const a=nrm(n);IDX.push({n,s,i,go,w,a,b:a.replace(/^(ilha|distrito) (d[aeo]s? )?/,''),j:a.replace(/ /g,''),nw:a.split(' '),xw:[...new Set(nrm(s+' '+x).split(' '))]})};
  for(const it of ITEMS){const d=it.k==='d',b=it.k==='b';add(d?'Distrito '+it.n:it.n,d?'Distrito administrativo':b?'Bairro · Distrito '+it.d:'Ilha',`<i class="sw" style="--pc:var(--${it.k==='i'?'brown':'d'+DORDER.indexOf(d?it.n:it.d)})"></i>`,'',()=>select(it.id),b?0:1)}
- for(const k in CATS){const P=PTS.filter(p=>p.c===k&&!p.o);add(CATS[k][0],`Categoria · ${P.length} locais`,`<i style="--pc:var(--p-${k})">${ico(k)}</i>`,'',()=>{$('f-todos').onclick();$('b-c-'+k).onclick();abreRot(false);ver($('b-c-'+k));fly(L.latLngBounds(P.map(p=>p.p)),56)},0)}
+ for(const k in CATS){const P=PTS.filter(p=>p.c===k&&!p.o);add(CATS[k][0],`Categoria · ${P.length} locais`,`<i style="--pc:var(--p-${k})">${ico(k)}</i>`,'',()=>{limpa();$('b-c-'+k).onclick();abreRot(false);ver($('b-c-'+k));fly(L.latLngBounds(P.map(p=>p.p)),56)},0)}
  ROT.forEach((r,i)=>add(r.n,'Roteiro',`<i class="ln" style="--pc:var(--r${i})"></i>`,r.s.join(' '),()=>{if(state.rt===r)goRot(null);goRot(r)},2));
- add('Serviços',`Categoria · ${SERV.length} passeios à venda`,`<i style="--pc:var(--p-sv)">${SVI}</i>`,'passeios tours',()=>{$('f-todos').onclick();$('b-c-sv').onclick();abreRot(false);ver($('b-c-sv'))},0);
+ add('Serviços',`Categoria · ${SERV.length} passeios à venda`,`<i style="--pc:var(--p-sv)">${SVI}</i>`,'passeios tours',()=>{limpa();$('b-c-sv').onclick();abreRot(false);ver($('b-c-sv'))},0);
  for(const v of SERV)add(v.n,'Serviço · '+v.v,`<i style="--pc:var(--p-sv)">${SVI}</i>`,v.t+' '+v.s.join(' '),()=>{if(state.sv===v)goServ(null);goServ(v)},3);
  for(const p of PTS)if(!p.o)add(p.n,CATS[p.c][0]+' · '+p.b,`<i style="--pc:var(--p-${p.c})">${ico(p.c,p.k)}</i>`,p.t,()=>goPt(p),1);
  if($('q').value)buscar()}
@@ -1018,7 +1028,6 @@ new Rose().addTo(map);
 let grade=false;try{grade=localStorage.getItem('mapa-belem-grade')==='1'}catch(e){}
 const gradeC=L.control({position:'bottomright'});gradeC.onAdd=()=>{const d=L.DomUtil.create('div','leaflet-bar');d.innerHTML='<button id="grade" type="button" aria-label="Grade de coordenadas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg></button>';L.DomEvent.disableClickPropagation(d);const b=d.firstChild,
  pinta=()=>{b.setAttribute('aria-pressed',grade);b.title=grade?'Ocultar grade de coordenadas':'Mostrar grade de coordenadas'};b.onclick=()=>{grade=!grade;try{localStorage.setItem('mapa-belem-grade',grade?'1':'0')}catch(e){}pinta();drawGrid()};pinta();return d};gradeC.addTo(map);
-const euC=L.control({position:'bottomright'});euC.onAdd=()=>{const d=L.DomUtil.create('div','leaflet-bar');d.innerHTML='<button id="eu" type="button" aria-label="Perto de mim" title="Perto de mim"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500"/></svg></button>';L.DomEvent.disableClickPropagation(d);d.firstChild.onclick=achaEu;return d};euC.addTo(map);
 const gridR=L.svg({padding:.1}),grid=L.layerGroup().addTo(map);
 const dms=(v,ax)=>{const h=ax==='lat'?(v<0?'S':'N'):(v<0?'O':'L');let t=Math.abs(v),dg=Math.floor(t+1e-9),mf=(t-dg)*60,m=Math.floor(mf+1e-6),sc=Math.round((mf-m)*60);if(sc===60){sc=0;m++}if(m===60){m=0;dg++}return `${dg}°${String(m).padStart(2,'0')}′${sc?String(sc).padStart(2,'0')+'″':''} ${h}`};
 function drawGrid(){
