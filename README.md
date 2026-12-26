@@ -16,13 +16,13 @@ Depois de ativar o GitHub Pages, cole este código na página do site:
 - `index.html`: a página inicial, com a lista de mapas
 - `belem/index.html`: o mapa turístico e a lista de pontos
 - `belem/data.json`: bairros, ruas, rios e limites
-- `belem/leaflet.js`, `belem/leaflet.css` e `belem/fontes/`: biblioteca do mapa e fonte
+- `belem/leaflet.js`, `belem/leaflet.css` e `belem/fontes/`: biblioteca do mapa e fontes
 
 ## Créditos
 
 Bairros e distritos: IBGE 2022. Limite municipal: IBGE 2024, via [geobr](https://github.com/ipeaGIT/geobr). Ruas e rios: [Overture Maps](https://overturemaps.org) e © [colaboradores do OpenStreetMap](https://www.openstreetmap.org/copyright). Mantenha esses créditos visíveis no mapa.
 
-Leaflet e a fonte Overpass têm licenças próprias, incluídas no repositório.
+Leaflet e as fontes Alfa Slab One e Figtree têm licenças próprias, incluídas no repositório.
 
 ## Fotos
 
