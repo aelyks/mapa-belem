@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 279 locais em dezoito categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA), com trajeto e paradas. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 289 locais em dezoito categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA), com trajeto e paradas. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
 <style>@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fontes/overpass-400.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fontes/overpass-600.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fontes/overpass-800.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -309,7 +309,7 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"v","n":"Praça Dom Pedro II","p":[-1.45511,-48.5032],"b":"Cidade Velha","t":"Praça em frente ao Museu do Estado e ao Museu de Arte de Belém."},
  {"c":"v","n":"Praça das Mercês","p":[-1.45107,-48.50065],"b":"Campina","t":"Praça Visconde do Rio Branco, tombada pelo Estado, junto à Igreja das Mercês."},
  {"c":"v","n":"Praça do Pescador","p":[-1.45026,-48.50157],"b":"Campina","t":"Praça à beira da baía, entre a feira do Ver-o-Peso e a Estação das Docas."},
- {"c":"v","n":"Praça dos Estivadores","p":[-1.44908,-48.49916],"b":"Campina","t":"Praça em frente à Estação das Docas. Boulevard Castilhos França."},
+ {"c":"v","n":"Praça dos Estivadores","p":[-1.44871,-48.49915],"b":"Campina","t":"Praça em frente à Estação das Docas. Boulevard Castilhos França."},
  {"c":"v","n":"Praça das Sereias","p":[-1.45409,-48.49334],"b":"Campina","t":"Pequena praça em frente ao Cine Olympia, conhecida pelo chafariz das sereias."},
  {"c":"v","n":"Praça da Trindade","p":[-1.4559,-48.49405],"b":"Batista Campos","t":"Praça da Igreja da Santíssima Trindade."},
  {"c":"v","n":"Horto Municipal","p":[-1.45811,-48.4871],"b":"Batista Campos","t":"Praça Milton Trindade, área verde de 1897 tombada pelo município. Entrada pela Rua dos Mundurucus."},
@@ -319,7 +319,8 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"u","n":"Campus de Pesquisa do Museu Goeldi","p":[-1.45111,-48.44576],"b":"Universitário","t":"Unidade científica do Museu Goeldi, separada do parque zoobotânico. Confirme se há visitação antes de ir. Av. Perimetral, 1901."},
  {"c":"c","n":"Marco do Tratado de Tordesilhas","p":[-1.45538,-48.50377],"b":"Cidade Velha","t":"Marco na área da Praça Dom Pedro II, ligado à antiga divisão de terras entre Portugal e Espanha. Posição do guia da Carta Amazônia."},
  {"c":"c","n":"Ladeira do Castelo","p":[-1.45425,-48.50469],"b":"Cidade Velha","t":"Rua histórica ao lado do Forte do Presépio, que desce até a Feira do Açaí. Reaberta em junho de 2025, depois de uma reforma."},
- {"c":"c","n":"Sesc Boulevard (Sesc Ver-o-Peso)","p":[-1.44992,-48.50022],"b":"Campina","t":"Centro de cultura e turismo em dois casarões. Boulevard Castilhos França, 522 e 523."},
+ {"c":"c","n":"Sesc Doca","p":[-1.44506,-48.49068],"b":"Reduto","t":"Unidade do Sesc perto da Doca. Confira a programação antes de ir. Rua Senador Manoel Barata, 1873."},
+ {"c":"c","n":"Sesc Ver-o-Peso","p":[-1.44992,-48.50022],"b":"Campina","t":"Centro de cultura e turismo em dois casarões. Boulevard Castilhos França, 522 e 523."},
  {"c":"c","n":"Centro Cultural da Justiça Eleitoral","p":[-1.45613,-48.50065],"b":"Campina","t":"Casarão histórico com exposições sobre a Justiça Eleitoral e de artistas locais. Rua João Diogo."},
  {"c":"c","n":"Coletivo Aparelho","p":[-1.45996,-48.50563],"b":"Cidade Velha","t":"Espaço de arte no Mercado do Porto do Sal. Abre em eventos, como o Projeto Circular. Rua São Boaventura."},
  {"c":"c","n":"Casa do Fauno","p":[-1.44826,-48.49185],"b":"Reduto","t":"Espaço cultural do Reduto, com música, feiras e oficinas. Rua Aristides Lobo, 1061."},
@@ -360,7 +361,7 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"h","n":"Bristol Umarizal","p":[-1.43963,-48.48414],"b":"Umarizal","t":"Rede Bristol. Tv. Dom Pedro I, 1104."},
  {"c":"h","n":"Bristol Marambaia","p":[-1.40888,-48.44614],"b":"Souza","t":"Rede Bristol. Tem centro de convenções para até 700 pessoas. Av. Pedro Álvares Cabral, 9031."},
  {"c":"m","n":"Porto da Palha","p":[-1.47399,-48.4719],"b":"Condor","t":"Porto e feira à beira do Guamá, conhecido pelo açaí que chega das ilhas. Em dezembro de 2025, a ponte de acesso caiu, e não encontrei notícia da reconstrução."},
- {"c":"r","n":"Boulevard da Gastronomia","p":[-1.44916,-48.49929],"b":"Campina","t":"Corredor de restaurantes e bares em casarões do Boulevard Castilhos França, entre a Av. Presidente Vargas e a Tv. Frutuoso Guimarães, em frente à Estação das Docas. Ponto nos casarões junto à Praça dos Estivadores."},
+ {"c":"r","n":"Boulevard da Gastronomia","p":[-1.44871,-48.49925],"b":"Campina","t":"Corredor de restaurantes e bares em casarões do Boulevard Castilhos França, entre a Av. Presidente Vargas e a Tv. Frutuoso Guimarães, em frente à Estação das Docas. Ponto no meio da Praça dos Estivadores."},
  {"c":"c","n":"Centur","p":[-1.45678,-48.4865],"b":"Batista Campos","t":"Centro Cultural e Turístico Tancredo Neves, sede da Fundação Cultural do Pará. Av. Gentil Bittencourt, 650."},
  {"c":"k","n":"Cine Olympia","p":[-1.45377,-48.49384],"b":"Campina","t":"Cinema de 1912, tido como o mais antigo do Brasil, ao lado do Theatro da Paz. Em novembro de 2026, ainda estava fechado para reforma."},
  {"c":"k","n":"Cine Líbero Luxardo","p":[-1.4563,-48.4861],"b":"Batista Campos","t":"Cinema de arte de 1986, dentro do Centur, com 98 lugares. Av. Gentil Bittencourt, 650."},
@@ -386,6 +387,15 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"b","n":"Bar do Parque","p":[-1.4531,-48.49417],"b":"Campina","t":"Bar de 1904 na Praça da República, ao lado do Theatro da Paz."},
  {"c":"b","n":"Meu Garoto","p":[-1.44969,-48.49614],"b":"Campina","t":"Boteco famoso pela cachaça de jambu. Rua Senador Manoel Barata, 928."},
  {"c":"b","n":"Palafita","p":[-1.45583,-48.50641],"b":"Cidade Velha","t":"Bar e restaurante sobre a baía. Rua Siqueira Mendes, 264."},
+ {"c":"b","n":"Igreja do Rock","p":[-1.45898,-48.49917],"b":"Batista Campos","t":"Bar de rock. Confira se está aberto antes de ir. Av. Almirante Tamandaré, 680."},
+ {"c":"h","n":"Hotel Amazônico (Beira Rio)","p":[-1.47574,-48.46469],"b":"Guamá","t":"Antigo Beira Rio Hotel, à beira do Rio Guamá, com vista para as ilhas. Av. Bernardo Sayão, 4804."},
+ {"c":"m","n":"Espaço Náutico Marine Club","p":[-1.47617,-48.45958],"b":"Guamá","t":"Marina e espaço de shows e festas à beira do Rio Guamá, perto da UFPA. Av. Bernardo Sayão, 5232."},
+ {"c":"r","n":"Afluar","p":[-1.46034,-48.50564],"b":"Cidade Velha","t":"Restaurante com ingredientes amazônicos, à beira do rio, na Cidade Velha. Rua São Boaventura, 104."},
+ {"c":"v","n":"Aquapraça","p":[-1.45486,-48.50621],"b":"Cidade Velha","t":"Praça flutuante trazida pela Itália para a COP30, atrás da Casa das Onze Janelas. Estava fechada ao público em dezembro de 2026."},
+ {"c":"v","n":"Praça dos Escoteiros","p":[-1.44768,-48.49802],"b":"Campina","t":"Praça do Monumento ao Escoteiro, de 1938. A estátua foi furtada em 2018. Av. Marechal Hermes."},
+ {"c":"v","n":"Praça Magalhães Barata","p":[-1.44932,-48.49999],"b":"Campina","t":"Praça em frente à Estação das Docas. Boulevard Castilhos França."},
+ {"c":"v","n":"Praça Samambaia","p":[-1.44572,-48.49631],"b":"Reduto","t":"Praça do Reduto, perto do porto."},
+ {"c":"v","n":"Praça General Magalhães","p":[-1.44468,-48.49586],"b":"Reduto","t":"Praça junto ao porto, na área da antiga Doca do Reduto, com coreto de ferro. Av. Marechal Hermes."},
  {"c":"v","n":"Praça Waldemar Henrique","p":[-1.447,-48.49739],"b":"Campina","t":"Praça com o nome do maestro e compositor paraense, perto da Setur e da Estação das Docas."},
  {"c":"m","n":"Orla da UFPA","p":[-1.4779,-48.4568],"b":"Universitário","t":"Beira do Rio Guamá dentro do campus da universidade, perto do prédio Mirante do Rio. Rua Augusto Corrêa, 1. Posição aproximada."},
  {"c":"f","n":"Palácio dos Bares","p":[-1.47596,-48.47851],"b":"Condor","t":"Casa tradicional da Condor, que recebe aparelhagens e tecnobrega com frequência. Confira a programação antes de ir. Praça Princesa Isabel."},
