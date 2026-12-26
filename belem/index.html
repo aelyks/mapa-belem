@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 289 locais em dezoito categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA), com trajeto e paradas. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 294 locais em dezoito categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA), com trajeto e paradas. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
 <style>@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fontes/overpass-400.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fontes/overpass-600.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fontes/overpass-800.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -319,6 +319,7 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"u","n":"Campus de Pesquisa do Museu Goeldi","p":[-1.45111,-48.44576],"b":"Universitário","t":"Unidade científica do Museu Goeldi, separada do parque zoobotânico. Confirme se há visitação antes de ir. Av. Perimetral, 1901."},
  {"c":"c","n":"Marco do Tratado de Tordesilhas","p":[-1.45538,-48.50377],"b":"Cidade Velha","t":"Marco na área da Praça Dom Pedro II, ligado à antiga divisão de terras entre Portugal e Espanha. Posição do guia da Carta Amazônia."},
  {"c":"c","n":"Ladeira do Castelo","p":[-1.45425,-48.50469],"b":"Cidade Velha","t":"Rua histórica ao lado do Forte do Presépio, que desce até a Feira do Açaí. Reaberta em junho de 2025, depois de uma reforma."},
+ {"c":"c","n":"Vila Container","p":[-1.45231,-48.47992],"b":"Nazaré","t":"Centro cultural. Confira a programação antes de ir. Av. Governador Magalhães Barata, 62."},
  {"c":"c","n":"Sesc Doca","p":[-1.44506,-48.49068],"b":"Reduto","t":"Unidade do Sesc perto da Doca. Confira a programação antes de ir. Rua Senador Manoel Barata, 1873."},
  {"c":"c","n":"Sesc Ver-o-Peso","p":[-1.44992,-48.50022],"b":"Campina","t":"Centro de cultura e turismo em dois casarões. Boulevard Castilhos França, 522 e 523."},
  {"c":"c","n":"Centro Cultural da Justiça Eleitoral","p":[-1.45613,-48.50065],"b":"Campina","t":"Casarão histórico com exposições sobre a Justiça Eleitoral e de artistas locais. Rua João Diogo."},
@@ -387,6 +388,9 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"b","n":"Bar do Parque","p":[-1.4531,-48.49417],"b":"Campina","t":"Bar de 1904 na Praça da República, ao lado do Theatro da Paz."},
  {"c":"b","n":"Meu Garoto","p":[-1.44969,-48.49614],"b":"Campina","t":"Boteco famoso pela cachaça de jambu. Rua Senador Manoel Barata, 928."},
  {"c":"b","n":"Palafita","p":[-1.45583,-48.50641],"b":"Cidade Velha","t":"Bar e restaurante sobre a baía. Rua Siqueira Mendes, 264."},
+ {"c":"b","n":"Café com Arte","p":[-1.45422,-48.48703],"b":"Nazaré","t":"Bar e casa de festas. Confira a programação antes de ir. Tv. Rui Barbosa, 1437."},
+ {"c":"b","n":"Baron Club","p":[-1.45234,-48.48758],"b":"Nazaré","t":"Casa noturna e bar. Confira a programação antes de ir. Av. Nazaré, 579."},
+ {"c":"b","n":"Move Club","p":[-1.44136,-48.49017],"b":"Umarizal","t":"Casa noturna LGBT+. Confira a programação antes de ir. Tv. Almirante Wandenkolk, 362."},
  {"c":"b","n":"Igreja do Rock","p":[-1.45898,-48.49917],"b":"Batista Campos","t":"Bar de rock. Confira se está aberto antes de ir. Av. Almirante Tamandaré, 680."},
  {"c":"h","n":"Hotel Amazônico (Beira Rio)","p":[-1.47574,-48.46469],"b":"Guamá","t":"Antigo Beira Rio Hotel, à beira do Rio Guamá, com vista para as ilhas. Av. Bernardo Sayão, 4804."},
  {"c":"m","n":"Espaço Náutico Marine Club","p":[-1.47617,-48.45958],"b":"Guamá","t":"Marina e espaço de shows e festas à beira do Rio Guamá, perto da UFPA. Av. Bernardo Sayão, 5232."},
@@ -415,6 +419,7 @@ const PTS=[{"c":"m","n":"Ver-o-Peso","p":[-1.45241,-48.50375],"b":"Campina","t":
  {"c":"b","n":"Roxy Bar","p":[-1.44122,-48.48965],"b":"Umarizal","t":"Bar e restaurante conhecido do Umarizal. Av. Senador Lemos, 231."},
  {"c":"a","n":"Valeverde Turismo – Estação das Docas","p":[-1.45005,-48.50124],"b":"Campina","t":"Loja da Estação das Docas. Blvd. Castilhos França, 707."},
  {"c":"a","n":"Valeverde Turismo – Alcindo Cacela","p":[-1.4374,-48.4793],"b":"Umarizal","t":"Av. Alcindo Cacela, 104."},
+ {"c":"a","n":"Startour","p":[-1.46372,-48.48671],"b":"Batista Campos","t":"Agência de viagens e turismo. Tv. Padre Eutíquio, 2154."},
  {"c":"a","n":"Turvicam","p":[-1.45234,-48.49557],"b":"Campina","t":"Câmbio e turismo. Av. Presidente Vargas, 640."},
  {"c":"a","n":"Turvicam Aeroporto","p":[-1.38978,-48.47975],"b":"Val-de-Cães","t":"Câmbio e turismo no aeroporto. Av. Júlio César, s/n, loja 26."},
  {"c":"a","n":"Gekos Receptivo","p":[-1.45234,-48.49094],"b":"Nazaré","t":"Agência de turismo receptivo. Tv. Dr. Moraes, 21, sala 202."},
