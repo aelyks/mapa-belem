@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 318 locais em dezoito categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o da direita lista 318 locais em dezoito categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels e terminais fluviais. Os dois menus podem ser ocultados. Um campo de busca encontra locais, categorias, bairros, ilhas e roteiros. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual de carta topográfica, em modo claro ou escuro.">
 <style>@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fontes/overpass-400.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fontes/overpass-600.woff2) format('woff2')}@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fontes/overpass-800.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -92,6 +92,23 @@ main{position:relative;grid-area:2/2;container-type:size}
  #m-hoods,#m-pts{grid-area:3/1;width:auto;height:52vh;height:52dvh;border:0;border-top:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){.tg svg{transition:none}}
+#busca{position:absolute;top:10px;left:10px;z-index:1100;width:min(360px,calc(100% - 122px))}
+.bx{display:flex;align-items:center;height:48px;padding-left:14px;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;box-shadow:0 1px 5px #0003}
+.bx:focus-within{border-color:var(--act);outline:2px solid var(--act);outline-offset:-1px}
+.bx>svg{width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;flex:none}
+#q{flex:1;width:0;height:100%;padding:0 6px 0 10px;border:0;outline:0;background:none;color:inherit;font:inherit;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:var(--soft);opacity:1}#q::-webkit-search-cancel-button{display:none}
+#qr{margin:6px 0 0;padding:6px;max-height:min(440px,calc(100cqh - 90px));overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 16px #0004}
+#qr li{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px;border-radius:8px;cursor:pointer;line-height:1.2}
+#qr li[aria-selected=true]{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+#qr li i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc)}
+#qr li svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#qr li i.sw{width:20px;height:20px;margin:0 4px;border-radius:5px;border:2px solid var(--pc);background:color-mix(in srgb,var(--pc) 30%,transparent)}
+#qr li i.ln{height:6px;border-radius:3px}
+#qr b{display:block;font-weight:600}#qr small{display:block;margin-top:2px;font-size:14px;color:var(--soft)}
+#qn{margin:6px 0 0;padding:12px 14px;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 16px #0004}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (max-width:480px){#qr,#qn{width:calc(100cqw - 20px)}#qr{max-height:min(330px,calc(100cqh - 90px))}}
 .pt{--pc:var(--p-m);position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:20px;height:20px;cursor:pointer}
 .pt i{display:grid;place-items:center;width:11px;height:11px;border-radius:50%;background:var(--pc);border:1.5px solid #fff;box-shadow:0 0 2px #0009}
 .pt svg{display:none}
@@ -129,6 +146,10 @@ main{position:relative;grid-area:2/2;container-type:size}
  <section class="rot"><button type="button" id="t-rot" aria-expanded="false" aria-controls="rots"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="18.500" r="2.500"/><circle cx="18.500" cy="5.500" r="2.500"/><path d="M8 18.500h8a3.300 3.300 0 0 0 0-6.500H8a3.300 3.300 0 0 1 0-6.500h8"/></svg><h2>Roteiros</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="sc" id="rots" hidden></div></section>
 </aside>
 <main>
+ <div id="busca" role="search">
+  <div class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20 20"/></svg><input id="q" type="search" placeholder="Buscar no mapa" aria-label="Buscar locais, bairros, ilhas e roteiros" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qr" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="x" type="button" id="qx" aria-label="Limpar busca" title="Limpar busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <ul id="qr" role="listbox" aria-label="Resultados da busca" hidden></ul><p id="qn" hidden></p><span class="vh" id="qs" role="status"></span>
+ </div>
  <div id="map" role="application" aria-label="Mapa turístico de Belém"></div>
  <div id="load">Carregando mapa… <span id="pct"></span></div>
 </main>
@@ -640,7 +661,7 @@ function draw(d){
  for(const it of ITEMS)$('b-'+it.id).onclick=()=>{const v=state.sel===it.id?null:it.id;if(v)shutSmall();select(v)};
  const il=$('b-ilhas');il.removeAttribute('aria-pressed');il.onclick=()=>opn('ilhas',$('g-ilhas').hidden);
  $('all').onclick=()=>{shutSmall();select(null)};
- drawPts();style();route();drawGrid();placeW();
+ drawPts();indexar();style();route();drawGrid();placeW();
 }
 function style(){
  if(!L_.water)return;
@@ -690,7 +711,7 @@ function drawPts(){
   p.m=L.marker(p.p,{riseOnHover:true,riseOffset:2000,icon:L.divIcon({className:'',html:`<div class="pt" style="--pc:var(--p-${p.c})"><i>${ico(p.c)}</i></div>`,iconSize:[0,0]})}).addTo(map);
   p.el=p.m.getElement().firstChild;p.m.getElement().setAttribute('aria-label',p.n);
   p.m.bindTooltip(`<b>${esc(p.n)}</b>`,{direction:'top',offset:[0,-14],className:'htip'});
-  p.m.bindPopup(`${foto(p)}<b>${esc(p.n)}</b><small>${CATS[p.c][0]} · ${esc(p.b)}</small>${esc(p.t)}${credito(p)}`,{maxWidth:270,minWidth:FOTOS[p.n]?270:200,offset:[0,-6],className:FOTOS[p.n]?'cf':''});
+  p.m.bindPopup(`${foto(p)}<b>${esc(p.n)}</b><small>${CATS[p.c][0]} · ${esc(p.b)}</small>${esc(p.t)}${credito(p)}`,{autoPanPaddingTopLeft:[10,68],maxWidth:270,minWidth:FOTOS[p.n]?270:200,offset:[0,-6],className:FOTOS[p.n]?'cf':''});
   p.m.on('popupopen',()=>{state.pt=p.id;p.m.closeTooltip();markPt();history.replaceState(null,'','#'+p.id)});
   p.m.on('popupclose',()=>{if(state.pt===p.id){state.pt=null;markPt();if(location.hash==='#'+p.id)history.replaceState(null,'',state.rt?'#'+state.rt.id:state.sel?'#'+state.sel:location.pathname+location.search)}});}
  $('cats').innerHTML=Object.entries(CATS).map(([k,[n]])=>grp('c-'+k,n,`var(--p-${k})`,`<i>${ico(k)}</i>`,PTS.filter(p=>p.c===k).map(p=>`<li><button class="it" type="button" id="b-${p.id}" aria-pressed="false">${esc(p.n)}</button></li>`).join(''))).join('');
@@ -735,6 +756,48 @@ function sizePts(){const z=map.getZoom(),big=[],N=[],cap=z<13?6:z<14?14:40;
 // move o ícone (e a ficha aberta) sem arrastar o mapa
 function putPt(p,ll){if(p.m.getLatLng().equals(ll,1e-7))return;const o=p.m.getPopup().options,ap=o.autoPan;o.autoPan=false;p.m.setLatLng(ll);o.autoPan=ap}
 map.on('zoomend',sizePts);
+
+// busca: locais, categorias, bairros, ilhas, distritos e roteiros; ignora acentos, hífens e pequenos erros de digitação
+const nrm=t=>slug(t).replace(/-/g,' '),VAZ=new Set(['a','o','e','as','os','de','da','do','das','dos','em','no','na']);
+let IDX=[],RES=[],cur=-1;
+function indexar(){
+ const add=(n,s,i,x,go,w)=>{const a=nrm(n);IDX.push({n,s,i,go,w,a,b:a.replace(/^(ilha|distrito) (d[aeo]s? )?/,''),j:a.replace(/ /g,''),nw:a.split(' '),xw:[...new Set(nrm(s+' '+x).split(' '))]})};
+ for(const it of ITEMS){const d=it.k==='d',b=it.k==='b';add(d?'Distrito '+it.n:it.n,d?'Distrito administrativo':b?'Bairro · Distrito '+it.d:'Ilha',`<i class="sw" style="--pc:var(--${it.k==='i'?'brown':'d'+DORDER.indexOf(d?it.n:it.d)})"></i>`,'',()=>select(it.id),b?0:1)}
+ for(const k in CATS){const P=PTS.filter(p=>p.c===k);add(CATS[k][0],`Categoria · ${P.length} locais`,`<i style="--pc:var(--p-${k})">${ico(k)}</i>`,'',()=>{$('f-todos').onclick();$('b-c-'+k).onclick();$('b-c-'+k).scrollIntoView({block:'nearest'});fly(L.latLngBounds(P.map(p=>p.p)),56)},0)}
+ ROT.forEach((r,i)=>add(r.n,'Roteiro',`<i class="ln" style="--pc:var(--r${i})"></i>`,r.s.join(' '),()=>{if(state.rt===r)goRot(null);goRot(r)},2));
+ for(const p of PTS)add(p.n,CATS[p.c][0]+' · '+p.b,`<i style="--pc:var(--p-${p.c})">${ico(p.c)}</i>`,p.t,()=>goPt(p),1);
+ if($('q').value)buscar()}
+// distância de edição com teto: até 1 erro em palavras curtas, 2 nas longas
+function perto(a,b){const m=a.length>7?2:1;if(a.length<4||Math.abs(a.length-b.length)>m)return false;let p=[...Array(b.length+1).keys()];
+ for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
+ return p[b.length]<=m}
+function achar(q){const s=nrm(q);if(!s)return[];const all=s.split(' '),t=all.filter(w=>!VAZ.has(w)),T=t.length?t:all,j=s.replace(/ /g,'');
+ const nota=f=>{const out=[];for(const e of IDX){let v;
+   if(e.a===s||e.b===s||e.j===j)v=0;else if(e.a.startsWith(s))v=1;else if(T.every(w=>e.nw.some(n=>f(w,n))))v=2;
+   else if(j.length>3&&e.j.includes(j))v=3;else if(T.every(w=>e.nw.some(n=>f(w,n))||e.xw.some(n=>f(w,n))))v=T.some(w=>e.nw.some(n=>f(w,n)))?4:5;else continue;
+   out.push([v,e])}
+  return out.sort((a,b)=>a[0]-b[0]||a[1].w-b[1].w||a[1].a.length-b[1].a.length||a[1].n.localeCompare(b[1].n,'pt')).map(x=>x[1])};
+ const r=nota((w,n)=>n.startsWith(w));return r.length?r:nota((w,n)=>n.startsWith(w)||perto(w,n))}
+function fechar(){$('qr').hidden=$('qn').hidden=true;$('q').setAttribute('aria-expanded',false);$('q').removeAttribute('aria-activedescendant');cur=-1}
+function buscar(){const q=$('q').value.trim();$('qx').hidden=!$('q').value;fechar();RES=IDX.length?achar(q):[];
+ if(!nrm(q)||!IDX.length){$('qs').textContent='';return}
+ const n=RES.length;$('qs').textContent=n?n+(n>1?' resultados':' resultado'):'';
+ if(!n){$('qn').textContent=`Nada encontrado para “${q}”. Tente outro nome, um bairro ou uma categoria.`;$('qn').hidden=false;$('qs').textContent='Nada encontrado';return}
+ RES=RES.slice(0,60);$('qr').innerHTML=RES.map((e,i)=>`<li role="option" id="qr-${i}" data-i="${i}" aria-selected="false">${e.i}<span><b>${esc(e.n)}</b><small>${esc(e.s)}</small></span></li>`).join('');
+ $('qr').hidden=false;$('qr').scrollTop=0;$('q').setAttribute('aria-expanded',true);marca(0)}
+function marca(i){const u=$('qr').children;if(u[cur])u[cur].setAttribute('aria-selected',false);cur=i;u[i].setAttribute('aria-selected',true);$('q').setAttribute('aria-activedescendant','qr-'+i)}
+function ir(e){$('q').value=e.n;$('qx').hidden=false;fechar();if(small.matches)$('q').blur();shutSmall();map.closePopup();e.go()}
+$('q').oninput=buscar;
+$('q').onfocus=()=>{shutSmall();if($('q').value){buscar();$('q').select()}};
+$('q').onblur=fechar;
+$('q').onkeydown=v=>{const n=RES.length,ab=!$('qr').hidden;if(v.isComposing)return;
+ if((v.key==='ArrowDown'||v.key==='ArrowUp')&&n){v.preventDefault();if(!ab){buscar();return}marca((cur+(v.key==='ArrowDown'?1:n-1))%n);$('qr').children[cur].scrollIntoView({block:'nearest'})}
+ else if(v.key==='Enter'){v.preventDefault();if(ab&&cur>=0)ir(RES[cur]);else buscar()}
+ else if(v.key==='Escape'){v.preventDefault();if(ab||!$('qn').hidden)fechar();else{$('q').value='';buscar()}}};
+$('qr').onpointerdown=$('qr').onmousedown=v=>v.preventDefault();
+$('qr').onmousemove=v=>{const l=v.target.closest('li');if(l&&+l.dataset.i!==cur)marca(+l.dataset.i)};
+$('qr').onclick=v=>{const l=v.target.closest('li');if(l)ir(RES[l.dataset.i])};
+$('qx').onclick=()=>{$('q').value='';buscar();$('q').focus()};
 
 // grade geográfica, rosa dos ventos e escala
 L.control.zoom({position:'bottomright'}).addTo(map);
