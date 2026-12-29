@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4a1440">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o de Locais lista 348 locais em dezenove categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels, chegada e transporte e apoio ao turista. Os menus Bairros, Perto de mim, Locais e Roteiros ficam em botões fixos na tela. Um campo de busca encontra locais, categorias, bairros, ilhas e roteiros. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual inspirado na cidade, com cores do açaí e da manga, azulejos e os prédios históricos no topo, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o de Locais lista 349 locais em dezenove categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels, chegada e transporte e apoio ao turista. Os menus Bairros, Perto de mim, Locais e Roteiros ficam em botões fixos na tela. Um campo de busca encontra locais, categorias, bairros, ilhas e roteiros. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual inspirado na cidade, com cores do açaí e da manga, azulejos e os prédios históricos no topo, em modo claro ou escuro.">
 <style>@font-face{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(fontes/alfa-slab-one.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fontes/figtree.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -110,6 +110,7 @@ nav svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8}
 .leaflet-tooltip:before{display:none}
 .htip{font-weight:500;line-height:1.35}.htip b{font-weight:700}
 .wlbl{font:italic 600 15px var(--ui);letter-spacing:.12em;text-shadow:0 0 3px var(--sea),0 0 3px var(--sea);color:light-dark(#22707a,#86c3cc);white-space:nowrap;pointer-events:none}
+.wlbl.ig{letter-spacing:.04em;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
 .pt{--pc:var(--p-m);position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:20px;height:20px;cursor:pointer}
 .pt i{display:grid;place-items:center;width:11px;height:11px;border-radius:50%;background:var(--pc);border:1.5px solid #fff;box-shadow:0 0 2px #0009}
 .pt svg{display:none}
@@ -248,7 +249,9 @@ const DESC={
 };
 const DIST={'Belém':'DABEL','Guamá':'DAGUA','Sacramenta':'DASAC','Entroncamento':'DAENT','Bengui':'DABEN','Icoaraci':'DAICO','Outeiro':'DAOUT','Mosqueiro':'DAMOS'};
 const CATS={m:['Mercados e orla','<path d="M2.5 7h11l-1.3 6H3.8zM5 7l2-4M11 7 9 3"/>'],r:['Comida regional','<path d="M2.5 8h11a5.5 5.5 0 0 1-11 0zM6 5.5c-1-1 1-1.6 0-3M10 5.5c-1-1 1-1.6 0-3"/>'],u:['Museus e ciência','<path d="M2.5 6 8 2.5 13.5 6zM4 6v6M8 6v6M12 6v6M2.5 13.2h11"/>'],i:['Igrejas históricas','<path d="M8 2v12M4.5 5.8h7"/>'],c:['Casarões, ruínas e cultura','<path d="M3 13.5V7l5-4 5 4v6.5zM6.5 13.5V10h3v3.5"/>'],o:['Teatros','<path d="M3 3.500c3.300 1 6.700 1 10 0v4.500c0 3-2.300 5-5 5.700C5.300 13 3 11 3 8zM5.500 7h1.500M9 7h1.500M6 9.800c1.300 1 2.700 1 4 0"/>'],n:['Praias e balneários','<path d="M2 7c1.5-1.6 2.5-1.6 4 0s2.500 1.600 4 0 2.500-1.600 4 0M2 11c1.500-1.600 2.500-1.600 4 0s2.500 1.600 4 0 2.500-1.600 4 0"/>'],v:['Praças e áreas verdes','<path d="M8 14V8M8 10.5a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>'],g:['Centros de convenções','<path d="M2.500 4h11v6.500h-11zM8 10.500v1.500M5.500 13.500 8 11.500l2.500 2M5.500 8.300V7M8 8.300V6M10.500 8.300V7"/>'],e:['Estádios e arenas','<path d="M5 2.500h6v4a3 3 0 0 1-6 0zM5 3.500H2.800c0 2 .8 3 2.400 3.200M11 3.500h2.200c0 2-.8 3-2.400 3.200M8 9.500v3.500M5.500 13.300h5"/>'],h:['Hotéis','<path d="M2.500 3.500v9.500M2.500 11h11v2M13.500 11V8.500a2 2 0 0 0-2-2H7V11M4.700 8.300h.1"/>'],l:['Hostels','<path d="M3 2.500v11M13 2.500v11M3 6.500h10M3 11.500h10M5 4.700h2.500M5 9.700h2.500"/>'],t:['Chegada e transporte','<path d="M2.500 9.500h11l-1.800 3.500H4.300zM8 9.500V2.500l4 4.500H8"/>'],s:['Apoio ao turista','<circle cx="8" cy="8" r="5.500"/><path d="M8 7.500v3.500M8 5h.01"/>'],p:['Prédios e instituições','<path d="M3.500 13.500v-11h9v11zM6 5.500h1M9 5.500h1M6 8.500h1M9 8.500h1M7 13.500v-2.500h2v2.500"/>'],k:['Cinemas','<path d="M2.5 4h11v8h-11zM5 4v8M11 4v8M2.5 6.7H5M2.5 9.300H5M11 6.700h2.500M11 9.300h2.500"/>'],b:['Bares e cervejarias','<path d="M3.500 5.500h7v8h-7zM10.500 7.500h2v4h-2M3.500 5.500c0-3 2-3 3.500-2 1.500-1 3.500-.5 3.500 2M6 8v3M8.200 8v3"/>'],f:['Festas de aparelhagem','<path d="M4 2.500h8v11H4zM8 5h.1M8 12a2.200 2.200 0 1 0 0-4.400A2.200 2.200 0 0 0 8 12z"/>'],a:['Agências de viagem','<path d="M2.500 5.500h11v7.500h-11zM6 5.500V3h4v2.500M2.500 9h11"/>']};
-const PTS=[{"c":"a","n":"Vida Caboca Turismo","p":[-1.4519,-48.49674],"b":"Campina","t":"Agência com visitas a produtores locais, à fábrica da Dona Nena e trilhas na Ilha do Combu, onde também tem um ponto. Em Belém: Rua Aristides Lobo, 362. Confirme o atendimento antes de ir. WhatsApp: (91) 99331-7843. Instagram: @vidacabocaturismo."},
+const PTS=[
+ {"c":"c","n":"Sítio Seu Ladi","p":[-1.5113,-48.4186],"b":"Acará","t":"Sítio de Seu Ladi, em Boa Vista do Acará, na margem do Furo do Benedito. A visita tem caminhada na mata, com plantas medicinais e aromáticas, frutas da região e a subida no açaizeiro com peconha. Fica no município do Acará, fora de Belém. Combine a visita antes de ir. O acesso é por barco. Posição aproximada."},
+{"c":"a","n":"Vida Caboca Turismo","p":[-1.4519,-48.49674],"b":"Campina","t":"Agência com visitas a produtores locais, à fábrica da Dona Nena e trilhas na Ilha do Combu, onde também tem um ponto. Em Belém: Rua Aristides Lobo, 362. Confirme o atendimento antes de ir. WhatsApp: (91) 99331-7843. Instagram: @vidacabocaturismo."},
  {"c":"t","k":"av","n":"Aeroporto Internacional de Belém","p":[-1.3896,-48.4797],"b":"Val-de-Cães","t":"Aeroporto de Val-de-Cans, a principal chegada de avião. Tem posto de informações turísticas no térreo. Av. Júlio César, s/n."},
  {"c":"t","k":"on","n":"Terminal Rodoviário de Belém","p":[-1.44899,-48.4659],"b":"São Brás","t":"Rodoviária de Belém, perto do Mercado de São Brás. Praça do Operário, s/n. Telefone: (91) 3266-2625."},
  {"c":"s","k":"in","n":"Informações turísticas – Aeroporto","p":[-1.38979,-48.4797],"b":"Val-de-Cães","t":"Balcão da Secretaria de Turismo do Estado no térreo do aeroporto, perto do portão D. O site do aeroporto informa atendimento das 10h às 19h."},
@@ -830,6 +833,7 @@ map.setView(centro([-1.44,-48.47],13),13,{animate:false});
 function draw(d){
  const box=L.latLngBounds(d.box);state.box=box;
  L_.water=L.polygon(d.water,{renderer:R,stroke:false,fillOpacity:1,interactive:false}).addTo(map);
+ L_.ig=L.polyline(IGARAPE.l,{renderer:R,interactive:false}).addTo(map);
  L_.park=L.polygon(d.lu.p||[],{renderer:R,stroke:false,fillOpacity:1,interactive:false}).addTo(map);
  L_.sq=L.polygon(d.lu.s||[],{renderer:R,stroke:false,fillOpacity:1,interactive:false}).addTo(map);
  L_.rw=L.polyline(d.rw,{renderer:R,interactive:false,lineCap:'butt'}).addTo(map);
@@ -848,7 +852,7 @@ function draw(d){
   else L_.st.push({k,role:'f',l:L.polyline(rows.map(r=>r[1]),{renderer:R,interactive:false,lineCap:'round'}).addTo(map)})}
  for(const it of ITEMS){it.line=L.polygon(it.g,{renderer:R,fill:false,interactive:false}).addTo(map);
 }
- L_.wl=(d.wlab||[]).map(w=>({...w,m:L.marker(w.c[0],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="wlbl">${esc(w.n)}</div>`,iconSize:[0,0]})}).addTo(map)}));
+ L_.wl=[...(d.wlab||[]),IGARAPE].map(w=>({...w,m:L.marker(w.c[0],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="wlbl${w.l?' ig':''}">${esc(w.n)}</div>`,iconSize:[0,0]})}).addTo(map)}));
  L_.muni=L.polyline(d.muni||[],{renderer:R,interactive:false,dashArray:'10 5 2 5',lineCap:'butt'}).addTo(map);
  const b=d.box;L_.mask=L.polygon([[[-90,-180],[-90,180],[90,180],[90,-180]],[[b[0][0],b[0][1]],[b[1][0],b[0][1]],[b[1][0],b[1][1]],[b[0][0],b[1][1]]]],{renderer:R,fillOpacity:1,weight:1.5,interactive:false}).addTo(map);
  state.d=d;
@@ -863,7 +867,7 @@ function draw(d){
 function style(){
  if(!L_.water)return;
  const z=map.getZoom(),w=W(z),s=ITEMS.find(x=>x.id===state.sel);
- L_.water.setStyle({fillColor:C.sea});L_.rw.setStyle({color:C.soft,weight:Math.max(2,(z-11)*3),opacity:.6});
+ L_.water.setStyle({fillColor:C.sea});L_.ig.setStyle({color:C.sea,weight:Math.max(1.5,14*2**z/156543),opacity:z<12.5?0:1});L_.rw.setStyle({color:C.soft,weight:Math.max(2,(z-11)*3),opacity:.6});
  L_.park.setStyle({fillColor:C.park});L_.sq.setStyle({fillColor:C.sq});
  for(const x of L_.st)if(x.role==='f'&&x.k<=3)x.l.options.interactive=z>=16;
  for(const x of L_.st){const bw=rankW[x.k]*w;
@@ -906,7 +910,8 @@ const lk=(u,t)=>/^https?:/.test(u)?`<a href="${esc(u)}" target="_blank" rel="noo
 const foto=p=>FOTOS[p.n]?`<img class="ft" src="fotos/${FOTOS[p.n][0]}" alt="Foto: ${esc(p.n)}" width="270" height="170">`:'';
 const credito=p=>{const f=FOTOS[p.n];return f?`<span class="cr">Foto: ${lk(f[4],f[1])}${f[5]?', '+f[5]:''} · ${lk(f[3],f[2])}</span>`:''};
 // ilhas sem ponte: a rota vai até o terminal de onde sai o barco
-const BARCO={'Ilha do Combu':[-1.47627,-48.47538],'Ilha do Murutucu':[-1.47627,-48.47538],'Ilha Grande':[-1.47627,-48.47538],'Ilha Cotijuba':PTS.find(p=>p.n==='Terminal Hidroviário de Icoaraci').p};
+const IGARAPE={n:'Igarapé Piriquitaquara',z:14.5,c:[[-1.5029,-48.4458,-41],[-1.5012,-48.4435,-43],[-1.5046,-48.4481,-41],[-1.5066,-48.4511,-41]],l:[[-1.49842,-48.44075],[-1.49888,-48.44121],[-1.49933,-48.44166],[-1.50007,-48.4423],[-1.50045,-48.44278],[-1.50076,-48.44314],[-1.5014,-48.44361],[-1.50188,-48.44407],[-1.50212,-48.44462],[-1.50252,-48.44531],[-1.50279,-48.44565],[-1.50287,-48.44575],[-1.50319,-48.4464],[-1.50347,-48.44664],[-1.50442,-48.44773],[-1.50474,-48.44832],[-1.50502,-48.44895],[-1.50523,-48.4492],[-1.50574,-48.44949],[-1.50605,-48.4499],[-1.50614,-48.4504],[-1.50626,-48.45071],[-1.50654,-48.45109],[-1.50699,-48.45163],[-1.5074,-48.45216],[-1.5074,-48.45244],[-1.50735,-48.45263],[-1.50755,-48.45287],[-1.50778,-48.45309],[-1.50778,-48.45351],[-1.50785,-48.4538],[-1.50809,-48.45397],[-1.50843,-48.45413],[-1.50871,-48.45451],[-1.5089,-48.45496],[-1.5092,-48.4555],[-1.5094,-48.45579],[-1.50949,-48.456],[-1.50962,-48.45608]]};
+const BARCO={'Ilha do Combu':[-1.47627,-48.47538],'Ilha do Murutucu':[-1.47627,-48.47538],'Ilha Grande':[-1.47627,-48.47538],'Acará':[-1.47627,-48.47538],'Ilha Cotijuba':PTS.find(p=>p.n==='Terminal Hidroviário de Icoaraci').p};
 const vai=p=>`<a class="vai" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(p.q||(BARCO[p.b]||p.p).join(','))}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.800 14.200 8 8 14.200 1.800 8zM6 9.800V8h3.800M8.300 6.300 10 8 8.300 9.700"/></svg>${BARCO[p.b]?'Como chegar ao barco':'Como chegar'}</a>`;
 const SVI='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12v2.200a1.200 1.200 0 0 0 0 2.400V12H2V9.600a1.200 1.200 0 0 0 0-2.400zM9.500 5v1.200M9.500 8v1.200M9.500 11v1"/></svg>';
 for(const v of SERV){v.id='servico-'+slug(v.n);v.P=new Set(v.s);if(v.l)v.ln=[0,1].map(()=>L.polyline(TRA[v.l],{renderer:R,interactive:false,lineCap:'round',lineJoin:'round'}))}
@@ -1077,8 +1082,8 @@ function placeW(){
  const inner=L.latLngBounds([[vb.getSouth()+(vb.getNorth()-vb.getSouth())*.05,vb.getWest()+(vb.getEast()-vb.getWest())*.08],[vb.getNorth()-(vb.getNorth()-vb.getSouth())*.08,vb.getEast()-(vb.getEast()-vb.getWest())*.08]]);
  for(const w of L_.wl){let best=null,bd=1e9;for(const c of w.c){const ll=L.latLng(c[0],c[1]);if(!inner.contains(ll))continue;const dd=ll.distanceTo(ctr);if(dd<bd){bd=dd;best=c}}
   const el=w.m.getElement()&&w.m.getElement().firstChild;if(!el)continue;
-  if(!best){el.style.display='none';continue}
-  w.m.setLatLng([best[0],best[1]]);el.style.display='';el.style.transform=`translate(-50%,-50%) rotate(${best[2]}deg)`;el.style.fontSize=(z<11.5?13:z<14?15:17)+'px'}
+  if(!best||z<(w.z||0)){el.style.display='none';continue}
+  w.m.setLatLng([best[0],best[1]]);el.style.display='';el.style.transform=`translate(-50%,-50%) rotate(${best[2]}deg)${w.l?' translateY(19px)':''}`;el.style.fontSize=(w.l?(z<15.5?12:14):z<11.5?13:z<14?15:17)+'px'}
 }
 map.on('moveend zoomend',()=>{drawGrid();placeW()});
 addEventListener('hashchange',route);
