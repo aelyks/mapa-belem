@@ -753,7 +753,7 @@ $('dcred').onclick=e=>{if(e.target===e.currentTarget||e.target.closest('.x'))e.c
 const R=L.canvas({padding:.3});
 const L_={},state={sel:null};let ITEMS=[];
 const W=z=>Math.max(.4,(z-11.5)*0.8);
-const rankW=[4,3.2,2.6,2,1.3,1,.6,.7];
+const rankW=[4,3.2,2.6,2,1.3,1,.6,.7,1.15];
 const lab=(ll,cls,t,extra='')=>L.marker(ll,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="${cls}" ${extra}>${esc(t)}</div>`,iconSize:[0,0]})}).addTo(map);
 
 // grupo que abre e fecha, usado nos menus
@@ -847,9 +847,9 @@ function draw(d){
  const by={};
  for(const[k,ni,c]of d.streets)(by[k]=by[k]||[]).push([d.names[ni],c]);
  for(const[k,n,c]of VIAS)(by[k]=by[k]||[]).push([n,c]);
- L_.st=[];
- for(const k of[7,6,5,4,3,2,1,0]){const rows=by[k]||[];L_.st.push({k,role:'c',l:L.polyline(rows.map(r=>r[1]),{renderer:R,interactive:false,lineCap:'round',lineJoin:'round',dashArray:k==6?'2 4':null}).addTo(map)})}
- for(const k of[7,5,4,3,2,1,0]){const rows=by[k]||[];
+ L_.st=[];by[8]=(d.alca||[]).map(c=>['',c]);
+ for(const k of[7,6,5,4,8,3,2,1,0]){const rows=by[k]||[];L_.st.push({k,role:'c',l:L.polyline(rows.map(r=>r[1]),{renderer:R,interactive:false,lineCap:'round',lineJoin:'round',dashArray:k==6?'2 4':null}).addTo(map)})}
+ for(const k of[7,5,4,8,3,2,1,0]){const rows=by[k]||[];
   if(k<=3)for(const[n,c]of rows){const l=L.polyline(c,{renderer:R,lineCap:'round',lineJoin:'round'}).addTo(map);if(n)l.bindTooltip(esc(n),{sticky:true,direction:'top',offset:[0,-6]});L_.st.push({k,role:'f',l})}
   else L_.st.push({k,role:'f',l:L.polyline(rows.map(r=>r[1]),{renderer:R,interactive:false,lineCap:'round'}).addTo(map)})}
  for(const it of ITEMS){it.line=L.polygon(it.g,{renderer:R,fill:false,interactive:false}).addTo(map);
@@ -873,8 +873,8 @@ function style(){
  L_.park.setStyle({fillColor:C.park});L_.sq.setStyle({fillColor:C.sq});
  for(const x of L_.st)if(x.role==='f'&&x.k<=3)x.l.options.interactive=z>=16;
  for(const x of L_.st){const bw=rankW[x.k]*w;
-  if(x.role==='c')x.l.setStyle({color:x.k===6?C.soft:C.casing,weight:x.k===6?Math.max(1,w*.5):bw+2,opacity:x.k===6?(z>=16?.7:0):x.k>=4&&z<12.5?0:1});
-  else x.l.setStyle({color:x.k<=2?C.major:C.road,weight:bw,opacity:(x.k===7&&z<15)||(x.k>=4&&z<12.5)?0:1});}
+  if(x.role==='c')x.l.setStyle({color:x.k===6?C.soft:C.casing,weight:x.k===6?Math.max(1,w*.5):bw+2,opacity:x.k===6?(z>=16?.7:0):x.k===8&&z<14.5||x.k>=4&&z<12.5?0:1});
+  else x.l.setStyle({color:x.k<=2||x.k===8?C.major:C.road,weight:bw,opacity:(x.k===7&&z<15)||(x.k===8&&z<14.5)||(x.k>=4&&z<12.5)?0:1});}
  for(const it of ITEMS){
   const on=it.id===state.sel||(s&&s.k==='d'&&it.d===s.n&&it.k==='b'),col=it.k==='i'?C.brown:C['d'+DORDER.indexOf(it.d||it.n)];
   const hv=it.id===state.hov;
