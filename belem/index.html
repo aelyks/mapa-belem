@@ -836,6 +836,52 @@ const cred=L.control({position:'bottomright'});cred.onAdd=()=>{const d=L.DomUtil
  d.innerHTML='<span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · IBGE · Overture Maps<i> · GGEOTUR/UFPA</i></span><button type="button" aria-haspopup="dialog">Créditos</button>';d.lastChild.onclick=()=>$('dcred').showModal();return d};cred.addTo(map);
 $('dcred').onclick=e=>{if(e.target===e.currentTarget||e.target.closest('.x'))e.currentTarget.close()};
 const R=L.canvas({padding:.3});
+// fluidez: ao soltar o mapa, reaproveita o desenho pronto e pinta só a faixa nova; o que está invisível não é desenhado
+{
+ const PL=L.Polyline.prototype,CP=L.Canvas.prototype,corta=PL._clipPoints,cortaA=L.Polygon.prototype._clipPoints;
+ const caixa=r=>{let a=1/0,b=1/0,c=-1/0,d=-1/0;for(const{x,y}of r){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}return[a,b,c,d]};
+ const toca=([a,b,c,d],q,f)=>c>=q.min.x-f&&a<=q.max.x+f&&d>=q.min.y-f&&b<=q.max.y+f;
+ // só os trechos perto da tela passam pelo recorte; a linha é simplificada inteira, antes dele, para a emenda não aparecer
+ const perto=(l,f)=>{const T=l._rings;if(l._cxR!==T){l._cxR=T;l._cx=T.map(caixa);l._sm=[]}const q=R._bounds,w=l.options.weight||0;l._rings=[];T.forEach((r,i)=>{if(toca(l._cx[i],q,w))l._rings.push(l._sm[i]=l._sm[i]||L.LineUtil.simplify(r,l.options.smoothFactor))});try{f.call(l)}finally{l._rings=T}};
+ // recorte sem arredondar; no tracejado, cada trecho começa no mesmo ponto do desenho da linha inteira
+ const linha=function(){
+  const q=R._bounds,D=this.options._dashArray,P=D?D.reduce((a,b)=>a+b,0)*(D.length%2?2:1):0,S=[];this._parts=S;if(!this._pxBounds||!this._pxBounds.intersects(q))return;
+  for(const r of this._rings){let k=null,n=0;for(let j=0;j<r.length-1;j++){const a=r[j],b=r[j+1],t=P?a.distanceTo(b):0,g=L.LineUtil.clipSegment(a,b,q,j,false);
+   if(g){if(!k){const o=t?(n+a.distanceTo(g[0]))%P:0;S.push(k=[o?g[0].subtract(b.subtract(a).multiplyBy(o/t)):g[0]])}
+    if(g[1]!==b||j===r.length-2){k.push(g[1]);k=null}else k.push(g[1])}
+   n+=t}}};
+ const area=function(){const w=this.options.weight,f=L.point(w,w),q=L.bounds(R._bounds.min.subtract(f),R._bounds.max.add(f));this._parts=[];if(this._pxBounds&&this._pxBounds.intersects(q))for(const r of this._rings){const g=L.PolyUtil.clipPolygon(r,q,false);if(g.length)this._parts.push(g)}};
+ PL._clipPoints=function(){if(this._renderer!==R)return corta.call(this);if(!this._rings)return;L.Canvas.prototype._updateDashArray.call(R,this);perto(this,linha)};
+ const simp=PL._simplifyPoints;PL._simplifyPoints=function(){if(this._renderer!==R)simp.call(this)};
+ L.Polygon.prototype._clipPoints=function(){this._renderer===R?perto(this,area):cortaA.call(this)};
+ R._updatePoly=function(l,fecha){
+  if(!this._drawing)return;const o=l.options;if(!(o.fill&&o.fillOpacity>0)&&!(o.stroke&&o.weight&&o.opacity>0))return;
+  const q=this._redrawBounds,T=l._parts;if(q)l._parts=T.filter(r=>toca(caixa(r),q,(o.weight||0)+(l.options._dashArray?1:0)));
+  CP._updatePoly.call(this,l,fecha);l._parts=T};
+ const limpaPedido=()=>{if(R._redrawRequest){L.Util.cancelAnimFrame(R._redrawRequest);R._redrawRequest=null}};
+ R._updatePaths=function(){if(!this._postponeUpdatePaths)limpaPedido();CP._updatePaths.call(this)};
+ R._update=function(ev,frente){
+  const m=this._map,a=this._bounds,z=this._zoom;if(m._animatingZoom&&a)return;
+  if(!a||z!==m.getZoom()||this._postponeUpdatePaths||this._redrawRequest||!this._pronto)return tudo();
+  L.Renderer.prototype._update.call(this);
+  if(frente){const f=frente.round();this._bounds=L.bounds(this._bounds.min.add(f),this._bounds.max.add(f));this._center=m.containerPointToLatLng(m.getSize().divideBy(2).add(f))}
+  const b=this._bounds,s=b.getSize(),c=this._container,n=L.Browser.retina?2:1,d=a.min.subtract(b.min),x=this._ctx;
+  if(!a.getSize().equals(s)||Math.abs(d.x)>=s.x*.8||Math.abs(d.y)>=s.y*.8)return tudo();
+  if(!d.x&&!d.y)return;
+  L.DomUtil.setPosition(c,b.min);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='copy';x.drawImage(c,d.x*n,d.y*n);x.globalCompositeOperation='source-over';
+  x.setTransform(n,0,0,n,-b.min.x*n,-b.min.y*n);
+  for(const i in this._layers)this._layers[i]._update();
+  const F=32,faixa=(p,q)=>{this._redrawBounds=L.bounds(p,q);this._redraw()};
+  if(d.x)faixa(d.x>0?b.min:[b.max.x+d.x-F,b.min.y],d.x>0?[b.min.x+d.x+F,b.max.y]:b.max);
+  if(d.y)faixa(d.y>0?b.min:[b.min.x,b.max.y+d.y-F],d.y>0?[b.max.x,b.min.y+d.y+F]:b.max);
+ };
+ const tudo=()=>{CP._update.call(R);R._pronto=true};
+ // arraste longo: pinta a faixa seguinte, com folga na direção do movimento, antes de a borda vazia aparecer
+ map.on('move',()=>{const b=R._bounds;if(!b||!R._pronto||map._animatingZoom||R._zoom!==map.getZoom()||R._redrawRequest||R._postponeUpdatePaths)return;
+  const s=map.getSize(),p=map.containerPointToLayerPoint([0,0]),f=.05,k=R.options.padding;if(p.x-s.x*f>=b.min.x&&p.y-s.y*f>=b.min.y&&p.x+s.x*(1+f)<=b.max.x&&p.y+s.y*(1+f)<=b.max.y)return;
+  const v=p.subtract(b.min).subtract(s.multiplyBy(k)),g=(a,t)=>Math.max(-t*(k-f-.03),Math.min(t*(k-f-.03),a));R._update(null,L.point(g(v.x,s.x),g(v.y,s.y)))});
+}
 const L_={},state={sel:null};let ITEMS=[];
 const W=z=>Math.max(.4,(z-11.5)*0.8);
 const rankW=[4,3.2,2.6,2,1.3,1,.6,.7,1.15];
@@ -928,7 +974,7 @@ function draw(d){
   ...d.dists.map(h=>({...h,id:'distrito-'+slug(h.n),t:`Distrito Administrativo ${h.n==='Belém'?'de Belém':h.n==='Bengui'||h.n==='Entroncamento'||h.n==='Outeiro'||h.n==='Mosqueiro'?'do '+h.n:'da '+h.n} (${DIST[h.n]}), com ${d.hoods.filter(x=>x.d===h.n).length} bairros.`,k:'d'}))];
  for(const it of ITEMS)if(it.k!=='d'){it.fill=L.polygon(it.g,{renderer:R,stroke:false,fillOpacity:.12}).addTo(map);it.fill.on('click',()=>select(it.id));
   it.fill.bindTooltip(it.k==='b'?`<b>${esc(it.n)}</b><br>Distrito ${esc(it.d)} · ${DIST[it.d]}`:`<b>${esc(it.n)}</b>`,{sticky:true,direction:'top',offset:[0,-8],className:'htip'});
-  it.fill.on('mouseover',()=>{state.hov=it.id;style()});it.fill.on('mouseout',()=>{if(state.hov===it.id){state.hov=null;style()}})}
+  it.fill.on('mouseover',()=>passa(it));it.fill.on('mouseout',()=>{if(state.hov===it.id)passa(null)})}
  const by={};
  for(const[k,ni,c]of d.streets)(by[k]=by[k]||[]).push([d.names[ni],c]);
  for(const[k,n,c]of VIAS)(by[k]=by[k]||[]).push([n,c]);
@@ -952,8 +998,18 @@ function draw(d){
  $('all').onclick=()=>{shutSmall();select(null)};
  drawPts();indexar();style();ajusta();route();
 }
+// cor de um bairro ou ilha; ao passar o mouse, só a área apontada muda, sem redesenhar o mapa todo
+function corArea(it){
+ const s=ITEMS.find(x=>x.id===state.sel),on=it.id===state.sel||(s&&s.k==='d'&&it.d===s.n&&it.k==='b'),col=it.k==='i'?C.brown:C['d'+DORDER.indexOf(it.d||it.n)],hv=it.id===state.hov;
+ it.line.setStyle({color:on||hv?C.mag:col,weight:on?1.6:hv?1.4:.6,opacity:on||hv?.9:.45});it.fill.setStyle({fillColor:on||hv?C.mag:col,fillOpacity:on?.2:hv?.18:s?.05:.12})}
+let volta=null;
+function desce(){if(!volta)return;const{o,prev}=volta;volta=null;if(!R._layers[L.stamp(o.layer)]||!prev||!prev.next||prev===o)return;
+ if(o.prev)o.prev.next=o.next;else R._drawFirst=o.next;if(o.next)o.next.prev=o.prev;else R._drawLast=o.prev;
+ o.prev=prev;o.next=prev.next;if(o.next)o.next.prev=o;else R._drawLast=o;prev.next=o}
+function sobeArea(it){const o=it.line._order;volta={o,prev:o.prev};it.line.bringToFront()}
+function passa(it){const a=ITEMS.find(x=>x.id===state.hov);state.hov=it?it.id:null;desce();if(a)corArea(a);if(it){corArea(it);sobeArea(it)}}
 function style(){
- if(!L_.water)return;
+ if(!L_.water)return;desce();
  const z=map.getZoom(),w=W(z),s=ITEMS.find(x=>x.id===state.sel);
  L_.water.setStyle({fillColor:C.sea});L_.ig.setStyle({color:C.sea,weight:Math.max(1.5,14*2**z/156543),opacity:z<12.5?0:1});L_.rw.setStyle({color:C.soft,weight:Math.max(2,(z-11)*3),opacity:.6});
  L_.park.setStyle({fillColor:C.park});L_.sq.setStyle({fillColor:C.sq});
@@ -962,16 +1018,14 @@ function style(){
   if(x.role==='c')x.l.setStyle({color:x.k===6?C.soft:C.casing,weight:x.k===6?Math.max(1,w*.5):bw+2,opacity:x.k===6?(z>=16?.7:0):x.k===8&&z<14.5||x.k>=4&&z<12.5?0:1});
   else x.l.setStyle({color:x.k<=2||x.k===8?C.major:C.road,weight:bw,opacity:(x.k===7&&z<15)||(x.k===8&&z<14.5)||(x.k>=4&&z<12.5)?0:1});}
  for(const it of ITEMS){
-  const on=it.id===state.sel||(s&&s.k==='d'&&it.d===s.n&&it.k==='b'),col=it.k==='i'?C.brown:C['d'+DORDER.indexOf(it.d||it.n)];
-  const hv=it.id===state.hov;
   if(it.k==='d')it.line.setStyle({color:it.id===state.sel?C.mag:C.ink,weight:it.id===state.sel?2:1.1,opacity:it.id===state.sel?.9:.45});
-  else{it.line.setStyle({color:on||hv?C.mag:col,weight:on?1.6:hv?1.4:.6,opacity:on||hv?.9:.45});it.fill.setStyle({fillColor:on||hv?C.mag:col,fillOpacity:on?.2:hv?.18:s?.05:.12})}
+  else corArea(it);
  }
  for(const it of ITEMS)if(it.k==='d')it.line.bringToFront();
  L_.muni.setStyle({color:C.ink,weight:z<12?1.6:2.2,opacity:.8});L_.muni.bringToFront();
  L_.mask.setStyle({fillColor:C.mask,color:C.ink});L_.mask.bringToFront();
  if(s&&s.k!=='d')s.line.bringToFront();
- const hi=ITEMS.find(x=>x.id===state.hov);if(hi)hi.line.bringToFront();
+ const hi=ITEMS.find(x=>x.id===state.hov);if(hi)sobeArea(hi);
  triLn();
  if(state.rt){const i=ROT.indexOf(state.rt),e=z<14?3:z<16?4.5:6;state.rt.l[0].setStyle({color:C.land,weight:e+4,opacity:.95}).bringToFront();state.rt.l[1].setStyle({color:C['r'+i],weight:e,opacity:1}).bringToFront()}
  if(state.sv&&state.sv.ln){const e=z<14?5:z<16?6:7;state.sv.ln[0].setStyle({color:C.land,weight:e+4,opacity:.95,dashArray:'0.1 '+e*2.2}).bringToFront();state.sv.ln[1].setStyle({color:C.sv,weight:e,opacity:1,dashArray:'0.1 '+e*2.2}).bringToFront()}
