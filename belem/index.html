@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4a1440">
 <title>Mapa turístico de Belém</title>
-<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o de Locais lista 386 locais em dezenove categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels, chegada e transporte e apoio ao turista. Os menus Bairros, Perto de mim, Locais e Roteiros ficam em botões fixos na tela. Um campo de busca encontra locais, categorias, bairros, ilhas e roteiros. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual inspirado na cidade, com cores do açaí e da manga, azulejos e os prédios históricos no topo, em modo claro ou escuro.">
+<meta name="description" content="Mapa turístico interativo de Belém do Pará. O menu da esquerda lista os bairros oficiais por distrito, com as ilhas; o de Locais lista 402 locais em dezenove categorias, como igrejas históricas, museus, teatros, comida regional, bares, praças, praias, hotéis, hostels, chegada e transporte e apoio ao turista. Os menus Bairros, Perto de mim, Locais e Roteiros ficam em botões fixos na tela. Um campo de busca encontra locais, categorias, bairros, ilhas e roteiros. Traz os oito Roteiros Geo-Turísticos de Belém (GGEOTUR/UFPA) e os percursos do Círio de Nazaré, da Romaria Fluvial, do Arrastão do Pavulagem, do Cortejo Visagento e do Arrastão do Rancho. Tocar numa categoria destaca seus pontos; tocar num local abre uma ficha curta, muitas com foto. Visual inspirado na cidade, com cores do açaí e da manga, azulejos e os prédios históricos no topo, em modo claro ou escuro.">
 <style>@font-face{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(fontes/alfa-slab-one.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fontes/figtree.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -394,10 +394,26 @@ const PTS=[
  {"c":"n","n":"Praia do Seringal","p":[-1.21276,-48.52611],"b":"Ilha Cotijuba","t":"Praia de rio no extremo norte da ilha, perto da Vila do Poção. O acesso à ilha é por barco."},
  {"c":"c","n":"Ruínas do Educandário Nogueira de Faria","p":[-1.2701,-48.5584],"b":"Ilha Cotijuba","t":"Ruínas do reformatório para menores aberto na década de 1930, em frente ao trapiche. Ganhou um presídio em 1968 e foi fechado em 1977. Posição aproximada. O acesso à ilha é por barco."},
  {"c":"n","n":"Praia do Amor","p":[-1.25242,-48.46136],"b":"São João do Outeiro","t":"Praia de rio em Outeiro, na Ilha de Caratateua, ligada ao continente por ponte."},
- {"c":"n","n":"Praia do Farol de Mosqueiro","p":[-1.13419,-48.46515],"b":"Farol","t":"Praia de água doce na Ilha de Mosqueiro."},
- {"c":"n","n":"Praia do Chapéu Virado","p":[-1.13193,-48.45692],"b":"Chapéu Virado","t":"Uma das praias tradicionais da Ilha de Mosqueiro."},
+ {"c":"n","n":"Praia do Areão","p":[-1.16685,-48.4732],"b":"Vila","t":"Primeira praia de quem chega à Vila, no sul da Ilha de Mosqueiro. Já foi colônia de pescadores e tem vista para as ilhas de Tatuoca, Cotijuba e Outeiro."},
+ {"c":"n","n":"Praia da Ponte","p":[-1.1636,-48.4741],"b":"Vila","t":"Praia ao lado do trapiche da Vila de Mosqueiro, perto da Praça da Matriz. Boa para ver o pôr do sol. Posição aproximada."},
+ {"c":"n","n":"Praia do Bispo","p":[-1.15957,-48.4718],"b":"Vila","t":"Praia pequena entre a Vila e a Praia Grande, na Ilha de Mosqueiro."},
+ {"c":"n","n":"Praia Grande de Mosqueiro","p":[-1.15191,-48.4712],"b":"Praia Grande","t":"Praia extensa entre a do Bispo e a do Farol, na Ilha de Mosqueiro. As casas à beira da areia deixam poucos acessos."},
+ {"c":"n","n":"Prainha do Farol","p":[-1.1387,-48.4668],"b":"Farol","t":"Praia pequena, com barcos de pescadores, vizinha à Praia do Farol, na Ilha de Mosqueiro. Posição aproximada."},
+ {"c":"n","n":"Praia do Porto Arthur","p":[-1.12663,-48.44948],"b":"Porto Arthur","t":"Praia entre a do Chapéu Virado e a do Murubira, na Ilha de Mosqueiro, numa das primeiras áreas de casas de veraneio."},
+ {"c":"n","n":"Praia do Ariramba","p":[-1.11505,-48.4321],"b":"Arirambá","t":"Praia entre a do Murubira e a do São Francisco, na Ilha de Mosqueiro."},
+ {"c":"n","n":"Praia do São Francisco","p":[-1.10565,-48.4232],"b":"São Francisco","t":"Praia entre a do Ariramba e a do Carananduba, na Ilha de Mosqueiro."},
+ {"c":"n","n":"Praia do Carananduba","p":[-1.09167,-48.4109],"b":"Carananduba","t":"Praia no bairro do Carananduba, na Ilha de Mosqueiro, com mais moradores do que casas de veraneio."},
+ {"c":"n","n":"Praia do Bosque","p":[-1.07621,-48.4152],"b":"Marahú","t":"Praia em área arborizada, entre a do Carananduba e a do Marahú, na Ilha de Mosqueiro. Também chamada de Praia do Filósofo. O acesso é difícil. Posição aproximada."},
+ {"c":"n","n":"Praia do Marahú","p":[-1.07366,-48.4055],"b":"Marahú","t":"Praia procurada por surfistas, no norte da Ilha de Mosqueiro."},
+ {"c":"n","n":"Praia do Caruara","p":[-1.0685,-48.3933],"b":"Caruara","t":"Enseada entre a Praia do Marahú e a do Paraíso, na Ilha de Mosqueiro. Também chamada de Praia do Cachimbo."},
+ {"c":"n","n":"Praia Grande da Baía do Sol","p":[-1.06234,-48.3474],"b":"Baía do Sol","t":"Enseada longa na Baía do Sol, no extremo norte da Ilha de Mosqueiro."},
+ {"c":"n","n":"Praia do Bacuri","p":[-1.06216,-48.3419],"b":"Baía do Sol","t":"Praia ao lado da Praia Grande da Baía do Sol, na Ilha de Mosqueiro. Já se chamou Praia do Anselmo. Posição aproximada."},
+ {"c":"n","n":"Praia da Camboinha","p":[-1.0627,-48.3388],"b":"Baía do Sol","t":"Praia da Baía do Sol, entre a do Bacuri e a da Fazendinha, na Ilha de Mosqueiro. Posição aproximada."},
+ {"c":"n","n":"Praia da Fazendinha","p":[-1.07375,-48.3289],"b":"Baía do Sol","t":"Pequena enseada na Baía do Sol, a última praia da Ilha de Mosqueiro. Posição aproximada."},
+ {"c":"n","n":"Praia do Farol de Mosqueiro","p":[-1.1337,-48.4635],"b":"Farol","t":"Praia de água doce na Ilha de Mosqueiro."},
+ {"c":"n","n":"Praia do Chapéu Virado","p":[-1.13122,-48.4549],"b":"Chapéu Virado","t":"Uma das praias tradicionais da Ilha de Mosqueiro."},
  {"c":"n","n":"Praia do Murubira","p":[-1.12117,-48.44364],"b":"Murubira","t":"Praia de água doce na Ilha de Mosqueiro, com orla e barracas."},
- {"c":"n","n":"Praia do Paraíso","p":[-1.07284,-48.3937],"b":"Caruara","t":"Praia mais afastada, no norte da Ilha de Mosqueiro."},
+ {"c":"n","n":"Praia do Paraíso","p":[-1.06682,-48.3838],"b":"Paraíso","t":"Praia no norte da Ilha de Mosqueiro, perto da foz do Rio Sucurijuquara."},
  {"c":"e","n":"Mangueirão","p":[-1.38117,-48.44393],"b":"Mangueirão","t":"Estádio Estadual Jornalista Edgar Proença, inaugurado em 1978. É o maior estádio do Pará."},
  {"c":"e","n":"Mangueirinho","p":[-1.38263,-48.43942],"b":"Mangueirão","t":"Arena Guilherme Paraense, ginásio climatizado ao lado do Mangueirão, para esportes e shows."},
  {"c":"e","n":"Estádio da Curuzu","p":[-1.44404,-48.46288],"b":"Marco","t":"Estádio Leônidas Castro, a casa do Paysandu. Av. Almirante Barroso, 654."},
