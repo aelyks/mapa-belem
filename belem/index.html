@@ -882,6 +882,11 @@ const R=L.canvas({padding:.3});
   const s=map.getSize(),p=map.containerPointToLayerPoint([0,0]),f=.05,k=R.options.padding;if(p.x-s.x*f>=b.min.x&&p.y-s.y*f>=b.min.y&&p.x+s.x*(1+f)<=b.max.x&&p.y+s.y*(1+f)<=b.max.y)return;
   const v=p.subtract(b.min).subtract(s.multiplyBy(k)),g=(a,t)=>Math.max(-t*(k-f-.03),Math.min(t*(k-f-.03),a));R._update(null,L.point(g(v.x,s.x),g(v.y,s.y)))});
 }
+// nome que aparece ao passar o mouse: um por vez, e nunca o de um local que o mouse já deixou durante o arraste
+{const abre=L.Layer.prototype._openTooltip,fecha=L.Layer.prototype.closeTooltip;let atual=null;
+ L.Layer.include({_openTooltip(e){if(this._map&&this._map.dragging.moving()){if(!this._espera){this._espera=()=>{this._espera=null;abre.call(this,e)};this._map.once('moveend',this._espera)}return}abre.call(this,e)},
+  closeTooltip(){if(this._espera){if(this._map)this._map.off('moveend',this._espera);this._espera=null}return fecha.call(this)}});
+ map.on('tooltipopen',e=>{const a=atual;atual=e.tooltip;if(a&&a!==atual)a.close()})}
 const L_={},state={sel:null};let ITEMS=[];
 const W=z=>Math.max(.4,(z-11.5)*0.8);
 const rankW=[4,3.2,2.6,2,1.3,1,.6,.7,1.15];
