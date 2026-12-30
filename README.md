@@ -1,6 +1,6 @@
 # Mapas de Belém
 
-A página inicial lista os mapas, cada um com minimapa e título. O primeiro é o **Mapa turístico de Belém**, em `belem/`: mapa interativo dos bairros de Belém do Pará, com 426 locais em 19 categorias, mais 9 paradas que só aparecem dentro dos roteiros, e 44 passeios à venda na categoria Serviços.
+A página inicial lista os mapas, cada um com minimapa e título. O primeiro é o **Mapa turístico de Belém**, em `belem/`: mapa interativo dos bairros de Belém do Pará, com 432 locais em 19 categorias, mais 9 paradas que só aparecem dentro dos roteiros, e 44 passeios à venda na categoria Serviços.
 
 ## Colocar o mapa em outra página
 
